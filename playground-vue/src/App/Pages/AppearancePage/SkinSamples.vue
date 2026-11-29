@@ -8,6 +8,7 @@ import {
     SKIN_SAMPLE_SECTIONS,
     SKIN_SAMPLE_SECTION_BODY,
     SKIN_SAMPLE_SELECTED_TAB,
+    SKIN_SAMPLE_STATIC_ITEMS,
     SKIN_SAMPLE_TABS,
     SKIN_SAMPLE_TAB_PANEL,
 } from "@thewaver/ss-playground/App/Pages/AppearancePage/AppearancePage.const";
@@ -18,6 +19,7 @@ import PageTabPanel from "../../PageComponents/TabPanel/TabPanel.vue";
 import PageAccordionHeader from "../../StyledComponents/AccordionContent/PageAccordionHeader.vue";
 import PageAccordionPanel from "../../StyledComponents/AccordionContent/PageAccordionPanel.vue";
 import PageAccordionWrapper from "../../StyledComponents/AccordionContent/PageAccordionWrapper.vue";
+import PageSortableItemContent from "../../StyledComponents/SortableContent/PageSortableItemContent.vue";
 import PageTabContent from "../../StyledComponents/TabContent/PageTabContent.vue";
 import PageTabFloater from "../../StyledComponents/TabContent/PageTabFloater.vue";
 import PageTabGutter from "../../StyledComponents/TabContent/PageTabGutter.vue";
@@ -121,6 +123,14 @@ const tabs = computed(() =>
             <SkinBarCell state="Without floater">
                 <SkinListboxSample />
             </SkinBarCell>
+        </div>
+    </SkinSampleColumn>
+
+    <SkinSampleColumn name="Static item">
+        <div :class="styles.skinBarStack">
+            <PageSortableItemContent v-for="item in SKIN_SAMPLE_STATIC_ITEMS" :key="item.state" :flags="item.flags">
+                {{ item.state }}
+            </PageSortableItemContent>
         </div>
     </SkinSampleColumn>
 

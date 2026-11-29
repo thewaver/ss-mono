@@ -18,7 +18,9 @@ defineProps<Props>();
         :gap="gap"
         :size-anchor="sizeAnchor"
         :transition-duration-ms="transitionDurationMs"
-        :target-aspect-ratio="MosaicImages.SAMPLE_SHAPES[shapeKey]"
+        :target-aspect-ratio="MosaicImages.SAMPLE_TARGETS[shapeKey]"
+        :orientation="orientation"
+        :resizing="resizing"
     >
         <template #renderItem="{ renderImage, state }">
             <PageMosaicLink

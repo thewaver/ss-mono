@@ -23,7 +23,7 @@ export const PageMosaicsPanel = (props: Props) => {
                     "How many tiles the mosaic packs. The arrangement is recomputed from scratch each time it changes."
                 }
                 controls={
-                    "Sets the length of the slice of example items sent to ElementMosaicProps.items or ImageMosaicProps.sources"
+                    "Sets the length of the slice of example items sent to MosaicProps.items or ImageMosaicProps.sources"
                 }
             >
                 <PageNumberField
@@ -73,7 +73,7 @@ export const PageMosaicsPanel = (props: Props) => {
                 itemKey={"transitionDurationMs"}
                 label={"Glide (ms)"}
                 hint={
-                    "How long a tile takes to glide to its new place when tiles are added, taken out or resized. Resizing the mosaic itself never glides. At 0 tiles move at once, and under reduced motion they always do."
+                    "How long a tile takes to slide to its new place when the arrangement changes. Changing this value moves nothing by itself: set it, then change Items, Gap or an origin, or press a tile in the walked example, and watch the tiles travel instead of jumping. Switching the fixed side or resizing the mosaic always jumps. At 0 tiles always jump, and so they do when the system asks for less motion (on Windows, Animation effects turned off)."
                 }
                 controls={"Sets MosaicState.transitionDurationMs"}
             >

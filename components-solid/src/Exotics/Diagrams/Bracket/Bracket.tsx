@@ -249,8 +249,10 @@ export const Bracket = <T,>(props: BracketProps<T>) => {
 
     const getRovingId = createMemo(() => BracketUtils.resolveRovingId(getStops(), getLastFocusedId()));
 
-    const getIsNode = (target: EventTarget | null) =>
-        Object.values(getNodeRefs()).some((element) => element !== undefined && element === target);
+    const findNodeId = (target: EventTarget | null) =>
+        Object.entries(getNodeRefs()).find(([, element]) => element !== undefined && element === target)?.[0];
+
+    const getIsNode = (target: EventTarget | null) => findNodeId(target) !== undefined;
 
     const setNodeRef = (id: string, element: HTMLElement) => {
         setNodeRefs((previous) => ({ ...previous, [id]: element }));
@@ -281,13 +283,14 @@ export const Bracket = <T,>(props: BracketProps<T>) => {
     };
 
     const handleKeyDown = (e: KeyboardEvent) => {
-        const from = getRovingId();
+        const from = getPlacementById().get(findNodeId(e.target) ?? "");
 
-        if (from === undefined || !getIsNode(e.target) || NavigatorUtils.getHasCommandModifier(e)) return;
+        if (from === undefined || NavigatorUtils.getHasCommandModifier(e)) return;
 
         if (NavigatorUtils.getIsActivationKey(e.key)) {
             e.preventDefault();
-            activate(from);
+
+            if (!from.isDisabled) activate(from.id);
 
             return;
         }
@@ -296,7 +299,7 @@ export const Bracket = <T,>(props: BracketProps<T>) => {
 
         if (step === undefined) return;
 
-        const next = BracketUtils.computeStepId(step, from, getStops());
+        const next = BracketUtils.computeStepId(step, from.id, BracketUtils.getStepStops(getStops(), from));
 
         if (next === undefined) return;
 
@@ -323,13 +326,16 @@ export const Bracket = <T,>(props: BracketProps<T>) => {
                     ref={(element) => setNodeRef(id, element)}
                     class={styles.bracketNode}
                     role="button"
-                    tabindex={getIsNodeDisabled() ? undefined : id === getRovingId() ? 0 : -1}
+                    tabindex={id === getRovingId() ? 0 : -1}
                     aria-disabled={getIsNodeDisabled() || undefined}
                     onFocus={() => {
                         showFamilyOf(id);
                         setLastFocusedId(id);
                         setHasFocus(true);
                         revealNode(id);
+                    }}
+                    onMouseDown={(e) => {
+                        if (getIsNodeDisabled()) e.preventDefault();
                     }}
                     onBlur={(e) => {
                         if (getIsNode(e.relatedTarget)) return;

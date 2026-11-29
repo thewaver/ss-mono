@@ -63,7 +63,7 @@ export const LIBRARY: TreemapNode<string> = branch(
         branch("Accordions", leaf("Accordion", 501), leaf("Collapsible", 481)),
         leaf("Breadcrumbs", 225),
         branch("Buttons", leaf("Button", 226), leaf("SlideButton", 760)),
-        leaf("Carousel", 1732),
+        leaf("Carousel", 1740),
         leaf("EdgeFader", 281),
         leaf("Form", 167),
         branch(
@@ -134,9 +134,15 @@ export const LIBRARY: TreemapNode<string> = branch(
         leaf("CardStack", 786),
         branch("Charts", leaf("CirclePacking", 509), leaf("Icicle", 604), leaf("Sunburst", 567), leaf("Treemap", 791)),
         leaf("CornerHighlight", 176),
-        branch("Diagrams", leaf("Bracket", 1468), leaf("PatchBoard", 2181), leaf("Timeline", 1462)),
+        branch(
+            "Diagrams",
+            leaf("Bracket", 1487),
+            leaf("PatchBoard", 2181),
+            leaf("Pathways", 838),
+            leaf("Timeline", 1462),
+        ),
         branch("Menus", leaf("FanMenu", 108), leaf("WheelMenu", 274)),
-        branch("Mosaics", leaf("ElementMosaic", 79), leaf("ImageMosaic", 218)),
+        branch("Mosaics", leaf("ElementMosaic", 4), leaf("ImageMosaic", 203)),
         branch("Particles", leaf("ParticleDissolve", 552), leaf("ParticleField", 770), leaf("ParticleSpawner", 1412)),
         branch(
             "Perspective",
@@ -205,7 +211,7 @@ export const LIBRARY: TreemapNode<string> = branch(
         leaf("FormValue", 60),
         leaf("InteractionSettings", 139),
         leaf("InteractionWrapper", 314),
-        leaf("Mosaic", 1171),
+        leaf("Mosaic", 2085),
         leaf("PlacementBox", 276),
         leaf("PlacementItem", 251),
         leaf("Popover", 323),
@@ -217,7 +223,7 @@ export const LIBRARY: TreemapNode<string> = branch(
     ),
     branch(
         "Samples",
-        branch("Bracket", leaf("Connectors", 207)),
+        branch("Bracket", leaf("Connectors", 208)),
         branch("Carousel", leaf("Placements", 19)),
         branch(
             "CellAnimation",
@@ -234,7 +240,7 @@ export const LIBRARY: TreemapNode<string> = branch(
         branch("RGBAnimation", leaf("Keyframes", 140)),
         branch(
             "SVGDefs",
-            branch("Gradient", leaf("Timed", 3452), leaf("Tracked", 3791), leaf("Gradient files", 184)),
+            branch("Gradient", leaf("Timed", 3452), leaf("Tracked", 3836), leaf("Gradient files", 184)),
             leaf("Iteration", 56),
             branch("Pattern", leaf("Timed", 1057), leaf("Tracked", 853), leaf("Pattern files", 245)),
             leaf("SVGDefs files", 2025),
@@ -246,5 +252,5 @@ export const LIBRARY: TreemapNode<string> = branch(
         branch("Staircase", leaf("Indents", 49)),
     ),
     leaf("Utils", 121),
-    leaf("src files", 1312),
+    leaf("src files", 1316),
 );

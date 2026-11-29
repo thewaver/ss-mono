@@ -10,7 +10,13 @@ defineProps<Props>();
 </script>
 
 <template>
-    <ElementMosaic :items="items" :gap="gap" :size-anchor="sizeAnchor" :transition-duration-ms="transitionDurationMs">
+    <ElementMosaic
+        :items="items"
+        :gap="gap"
+        :size-anchor="sizeAnchor"
+        :transition-duration-ms="transitionDurationMs"
+        :origin="origin"
+    >
         <template #renderItem="{ item, state }">
             <PageMosaicTile :state="state" :width="item.width" :height="item.height">{{ item.name }}</PageMosaicTile>
         </template>

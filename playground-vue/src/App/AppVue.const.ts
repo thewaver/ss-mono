@@ -78,6 +78,7 @@ const ParticleDissolvePage = () => import("./Pages/ParticleDissolvePage/Particle
 const ParticleFieldPage = () => import("./Pages/ParticleFieldPage/ParticleFieldPage.vue");
 const ParticleSpawnerPage = () => import("./Pages/ParticleSpawnerPage/ParticleSpawnerPage.vue");
 const PatchBoardPage = () => import("./Pages/PatchBoardPage/PatchBoardPage.vue");
+const PathwaysPage = () => import("./Pages/PathwaysPage/PathwaysPage.vue");
 const LightCatcherPage = () => import("./Pages/PointerEffects/LightCatcherPage/LightCatcherPage.vue");
 const RGBAnimationPage = () => import("./Pages/RGBAnimationPage/RGBAnimationPage.vue");
 const ShadowCasterPage = () => import("./Pages/PointerEffects/ShadowCasterPage/ShadowCasterPage.vue");
@@ -628,6 +629,10 @@ export const MENU_CONFIGS: MenuBranchConfig[] = [
                     {
                         name: "PatchBoard",
                         component: PatchBoardPage,
+                    },
+                    {
+                        name: "Pathways",
+                        component: PathwaysPage,
                     },
                     {
                         name: "Timeline",

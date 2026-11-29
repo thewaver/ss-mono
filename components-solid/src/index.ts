@@ -237,6 +237,8 @@ export * from "./Exotics/Diagrams/Bracket/Bracket";
 export type * from "./Exotics/Diagrams/Bracket/BracketSolid.types";
 export * from "./Exotics/Diagrams/PatchBoard/PatchBoard";
 export type * from "./Exotics/Diagrams/PatchBoard/PatchBoardSolid.types";
+export * from "./Exotics/Diagrams/Pathways/Pathways";
+export type * from "./Exotics/Diagrams/Pathways/PathwaysSolid.types";
 export * from "./Exotics/Diagrams/Timeline/Timeline";
 export type * from "./Exotics/Diagrams/Timeline/TimelineSolid.types";
 export * from "./Exotics/Mosaics/ElementMosaic/ElementMosaic";

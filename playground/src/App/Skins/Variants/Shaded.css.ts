@@ -61,17 +61,8 @@ const SWITCH_SHELL: StyleRule = {
     ...INPUT_SHELL,
 } as const;
 
-const ACCORDION: StyleRule = {
-    borderRadius: themeVars.borderRadius.half,
-    backgroundColor: `color-mix(in srgb, ${LEVEL.dark} 50%, transparent)`,
-    boxShadow: SHADOW_SMALL,
-    color: LEVEL.contrast,
-    fontSize: themeVars.fontSize.medium,
-} as const;
-
 const ITEM: StyleRule = {
     borderRadius: themeVars.borderRadius.half,
-    fontSize: themeVars.fontSize.medium,
 } as const;
 
 const ITEM_FLOATER_HOVER: StyleRule = {
@@ -102,11 +93,17 @@ const TAB_FLOATER_SELECTED_VERT: StyleRule = {
     borderInlineStart: `2px solid ${themeVars.color.primary.main}`,
 };
 
+const panel = (color: SkinColorFamily): StyleRule => ({
+    borderRadius: themeVars.borderRadius.half,
+    backgroundColor: `color-mix(in srgb, ${color.dark} 50%, transparent)`,
+    boxShadow: SHADOW_SMALL,
+    color: color.contrast,
+});
+
 const surface = (color: SkinColorFamily): StyleRule => ({
     ...shade(color),
     borderRadius: themeVars.borderRadius.half,
     boxShadow: SHADOW_MEDIUM,
-    fontSize: themeVars.fontSize.medium,
 });
 
 SkinUtils.define(
@@ -121,7 +118,7 @@ SkinUtils.define(
             }),
         },
         accordionWrapper: {
-            ...ACCORDION,
+            ...panel(LEVEL),
         },
         button: {
             ...shade(themeVars.color.primary),
@@ -210,8 +207,12 @@ SkinUtils.define(
             ...ITEM_FLOATER_SELECTED,
         },
         itemStatic: {
-            ...ITEM,
-            ...ITEM_FLOATER_HOVER,
+            ...panel(LEVEL),
+            selectors: {
+                [skinSelectors.isCarried]: {
+                    ...panel(themeVars.color.primary),
+                },
+            },
         },
         pageBackground: {
             ...shade(themeVars.color.layers.level0),
@@ -220,10 +221,7 @@ SkinUtils.define(
             ...surface(LEVEL),
         },
         panel: {
-            borderRadius: themeVars.borderRadius.half,
-            backgroundColor: `color-mix(in srgb, ${LEVEL.dark} 50%, transparent)`,
-            boxShadow: SHADOW_SMALL,
-            color: LEVEL.contrast,
+            ...panel(LEVEL),
         },
         progressFill: {
             ...shade(themeVars.color.primary, skinVars.barAngle),

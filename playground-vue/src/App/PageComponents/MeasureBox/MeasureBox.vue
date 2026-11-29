@@ -15,12 +15,13 @@ const getWidth = () => {
 
 <template>
     <div
-        :class="styles.measureBoxRoot"
+        :class="[styles.measureBoxRoot, resize ? styles.measureBoxResizable : '']"
         data-measure-box=""
         :style="{
             width: getWidth(),
             height: height ? `${height}px` : height,
             padding: `${padding ?? NO_PADDING}px`,
+            resize,
         }"
     >
         <slot />

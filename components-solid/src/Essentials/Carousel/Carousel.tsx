@@ -478,7 +478,13 @@ export const Carousel = <T,>(props: CarouselProps<T>) => {
             aria-roledescription={access(props.roleDescription) ?? CAROUSEL_DEFAULTS.roleDescription}
             aria-label={access(props.ariaLabel)}
         >
-            <div ref={setViewportRef} class={styles.carouselViewport} onClick={handleViewportClick}>
+            <div
+                ref={setViewportRef}
+                class={[styles.carouselViewport, styles.carouselViewportOrientationVariants[getOrientation()]].join(
+                    " ",
+                )}
+                onClick={handleViewportClick}
+            >
                 <Index each={getRingSlides()}>
                     {(getSlide, place) => {
                         const getGroup = createMemo(() => getPlacementGroup(place));

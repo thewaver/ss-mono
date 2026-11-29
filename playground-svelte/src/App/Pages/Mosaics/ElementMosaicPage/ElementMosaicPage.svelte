@@ -6,6 +6,7 @@
     import { createMosaicsControls } from "../Mosaics.utils.svelte";
     import PageMosaicsPanel from "../MosaicsPanel.svelte";
     import ElementsExampleWrapper from "./ElementsExampleWrapper.svelte";
+    import ScaledExampleWrapper from "./ScaledExampleWrapper.svelte";
     import WalkedExampleWrapper from "./WalkedExampleWrapper.svelte";
     import {
     EXAMPLE_NAMES,
@@ -43,6 +44,14 @@
             component: walkedExample,
             path: `${EXAMPLES_ROOT}/Walked.svelte`,
         },
+        {
+            key: "scaled",
+            name: EXAMPLE_NAMES.scaled,
+            readout: () =>
+                "the same tiles, keeping only their shapes: each row is scaled to fill the fixed side, so there are no holes and the tiles end up whatever size that costs",
+            component: scaledExample,
+            path: `${EXAMPLES_ROOT}/Scaled.svelte`,
+        },
     ];
 </script>
 
@@ -52,6 +61,10 @@
 
 {#snippet walkedExample()}
     <WalkedExampleWrapper {...controls.getSharedProps()} {pickedNames} onActivate={togglePicked} />
+{/snippet}
+
+{#snippet scaledExample()}
+    <ScaledExampleWrapper {...controls.getSharedProps()} />
 {/snippet}
 
 <PageMosaicsPanel {controls} />

@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-import { example, prop, tabKey, waitUntilStill } from "./helpers";
+import { example, prop, revealProp, tabKey, waitUntilStill } from "./helpers";
 
 /**
  * Three properties of the packing can only be confirmed in a browser, because all three depend on sizes the
@@ -71,6 +71,19 @@ const pick = async (page: import("@playwright/test").Page, key: string, name: st
     await page.locator(option, { hasText: name }).click();
 };
 
+/**
+ * The origin knobs sit in the example's own knobs, and the Playground starts them in the middle. The cases about
+ * holes and reading order are about packing from the top left, so they move the origin there first.
+ */
+const setOrigin = async (page: import("@playwright/test").Page, x: string, y: string) => {
+    await revealProp(page, "originX", "elements");
+    await setField(page, "originX", x);
+    await setField(page, "originY", y);
+};
+
+const tallestOf = (placed: Box[]) =>
+    placed.reduce((tallest, tile) => (tile.bottom - tile.top > tallest.bottom - tallest.top ? tile : tallest));
+
 test.beforeEach(async ({ page }) => {
     await page.goto("/element-mosaic");
     await expect(page.locator(item(MOSAIC)).first()).toBeVisible();
@@ -92,6 +105,9 @@ test("no two items overlap, however tightly they are packed", async ({ page }) =
 test("every item rests on the top edge or one gap under another item, which is what filling a hole means", async ({
     page,
 }) => {
+    await setOrigin(page, "0", "0");
+    await waitUntilStill(page.locator(MOSAIC));
+
     const gap = Number(await page.locator(numberField("gap")).inputValue());
     const placed = await boxes(page, MOSAIC);
 
@@ -103,6 +119,9 @@ test("every item rests on the top edge or one gap under another item, which is w
 });
 
 test("items are handed over in the order they read, not the order they were given", async ({ page }) => {
+    await setOrigin(page, "0", "0");
+    await waitUntilStill(page.locator(MOSAIC));
+
     const placed = await boxes(page, MOSAIC);
 
     expect(placed[0].top, "the first thing announced is the one in the top-left corner").toBe(0);
@@ -122,6 +141,41 @@ test("the announcement never goes back up and to the left of where it already wa
         .map((tile) => tile.name);
 
     expect(backwards, "a screen reader reading these would contradict what the eye sees").toEqual([]);
+});
+
+test("with the origin at the bottom right, the tallest tile packs into that corner", async ({ page }) => {
+    await setOrigin(page, "1", "1");
+    await waitUntilStill(page.locator(MOSAIC));
+
+    const root = await rootSize(page, MOSAIC);
+    const tallest = tallestOf(await boxes(page, MOSAIC));
+
+    expect(Math.abs(tallest.right - root.width), "flush with the right edge").toBeLessThanOrEqual(1);
+    expect(Math.abs(tallest.bottom - root.height), "flush with the bottom edge").toBeLessThanOrEqual(1);
+});
+
+test("with the origin in the middle, the tallest tile sits nearer the middle than with it in a corner", async ({
+    page,
+}) => {
+    const distanceFromMiddle = async () => {
+        await waitUntilStill(page.locator(MOSAIC));
+
+        const root = await rootSize(page, MOSAIC);
+        const tallest = tallestOf(await boxes(page, MOSAIC));
+
+        return Math.hypot(
+            (tallest.left + tallest.right) * 0.5 - root.width * 0.5,
+            (tallest.top + tallest.bottom) * 0.5 - root.height * 0.5,
+        );
+    };
+
+    await setOrigin(page, "0.5", "0.5");
+    const middle = await distanceFromMiddle();
+
+    await setOrigin(page, "0", "0");
+    const corner = await distanceFromMiddle();
+
+    expect(middle).toBeLessThan(corner);
 });
 
 test("widening the gap makes the mosaic taller, since the same items need more room", async ({ page }) => {

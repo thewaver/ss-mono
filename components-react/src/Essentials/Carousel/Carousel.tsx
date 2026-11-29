@@ -469,7 +469,14 @@ export const Carousel = <T,>(props: CarouselProps<T>) => {
             aria-roledescription={props.roleDescription ?? CAROUSEL_DEFAULTS.roleDescription}
             aria-label={props.ariaLabel}
         >
-            <div ref={viewportRef} className={CarouselStyles.carouselViewport} onClick={handleViewportClick}>
+            <div
+                ref={viewportRef}
+                className={[
+                    CarouselStyles.carouselViewport,
+                    CarouselStyles.carouselViewportOrientationVariants[orientation],
+                ].join(" ")}
+                onClick={handleViewportClick}
+            >
                 {ringPlaces.map((place) => {
                     const slide = props.slides[toIndex(place)];
                     const placement = placements[place];

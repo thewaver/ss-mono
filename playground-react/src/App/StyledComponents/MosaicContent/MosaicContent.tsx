@@ -5,6 +5,8 @@ import * as styles from "@thewaver/ss-playground/App/StyledComponents/MosaicCont
 import { useLayerClass } from "../Layer/Layer.context";
 import type { PageMosaicLinkProps, PageMosaicTileProps } from "./MosaicContentReact.types";
 
+const toPixels = (length: number | undefined) => (length === undefined ? undefined : `${length}px`);
+
 export const PageMosaicTile = (props: PropsWithChildren<PageMosaicTileProps>) => {
     const layerClass = useLayerClass();
 
@@ -17,7 +19,7 @@ export const PageMosaicTile = (props: PropsWithChildren<PageMosaicTileProps>) =>
                 ],
                 layerClass,
             ].join(" ")}
-            style={{ width: `${props.width}px`, height: `${props.height}px` }}
+            style={{ width: toPixels(props.width), height: toPixels(props.height) }}
         >
             <div className={styles.mosaicTileName}>{props.children}</div>
 

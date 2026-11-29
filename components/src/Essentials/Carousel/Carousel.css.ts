@@ -1,4 +1,4 @@
-import { style } from "@vanilla-extract/css";
+import { style, styleVariants } from "@vanilla-extract/css";
 
 export const carouselRoot = style({
     display: "flex",
@@ -11,7 +11,11 @@ export const carouselViewport = style({
     display: "grid",
     flexGrow: 1,
     minHeight: 0,
-    overflow: "hidden",
+});
+
+export const carouselViewportOrientationVariants = styleVariants({
+    horizontal: { overflowX: "clip" },
+    vertical: { overflowY: "clip" },
 });
 
 export const carouselSlide = style({

@@ -5,4 +5,5 @@ export type PageMeasureBoxProps = AccessorProps<{
     height?: number;
     padding?: number;
     isFilling?: boolean;
+    resize?: "both" | "horizontal" | "vertical";
 }>;

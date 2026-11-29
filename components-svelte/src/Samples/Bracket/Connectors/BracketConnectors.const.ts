@@ -1,11 +1,11 @@
-import { type BracketConnectorDefs, BracketConnectorPaths } from "@thewaver/ss-components";
+import { type BracketConnectorLine, BracketConnectorPaths } from "@thewaver/ss-components";
 
 import { markup } from "../../../Utils/markupUtils.js";
 import BracketConnectorElement from "./BracketConnectorElement.svelte";
 import type { BracketConnectorFn } from "./BracketConnectorsSvelte.types.js";
 
 const strokeOnly =
-    (build: (defs: BracketConnectorDefs, radius: number) => string): BracketConnectorFn =>
+    (build: (defs: BracketConnectorLine, radius: number) => string): BracketConnectorFn =>
     (paint) =>
         markup(BracketConnectorElement, { paint, d: build(paint.defs, paint.radius) });
 

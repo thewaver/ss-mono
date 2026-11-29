@@ -1,29 +1,34 @@
-import { type KeyboardEvent, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { type KeyboardEvent, type ReactNode, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 
 import type { MosaicItemState } from "@thewaver/ss-components";
 import { MOSAIC_DEFAULTS, MosaicStyles, MosaicUtils, NavigatorUtils } from "@thewaver/ss-components";
 import { MosaicConst } from "@thewaver/ss-components/internal";
-import type { Rect } from "@thewaver/ss-utils";
+import { ObjectUtils, type Rect, Size2d } from "@thewaver/ss-utils";
 
 import { ElementObserverReactUtils } from "../../Abstracts/ElementObserver/ElementObserverReact.utils";
 import { MediaQueryMonitorReactUtils } from "../../Abstracts/MediaQueryMonitor/MediaQueryMonitorReact.utils";
-import { useStableList } from "../../Utils/refUtils";
+import { useStableList, useStableValue } from "../../Utils/refUtils";
 import type { MosaicProps } from "./Mosaic.types";
 
-type MosaicTileProps = Pick<MosaicProps, "isItemSized" | "renderItem"> & {
+type MosaicTileProps = {
     slot: object;
     index: number;
     readingIndex: number;
     itemCount: number;
     rect: Rect | undefined;
+    isSized: boolean;
     isWalked: boolean;
     isTabStop: boolean;
     isRepack: boolean;
     glideDurationMs: number;
+    renderTile: (index: number, state: MosaicItemState) => ReactNode;
     setButtonRef: (slot: object, element: HTMLElement | null) => void;
     onFocusSlot: (slot: object) => void;
     onActivate: (index: number) => void;
 };
+
+const isSameSizes = (previous: Size2d[], next: Size2d[]) =>
+    previous.length === next.length && previous.every((size, index) => Size2d.isSame(size, next[index]));
 
 const MosaicTile = (props: MosaicTileProps) => {
     const tileRef = useRef<HTMLDivElement | null>(null);
@@ -55,7 +60,7 @@ const MosaicTile = (props: MosaicTileProps) => {
             glide: glideRef.current,
             from,
             to: rect,
-            isSized: props.isItemSized,
+            isSized: props.isSized,
             durationMs: props.glideDurationMs,
             isRepack: props.isRepack,
         });
@@ -71,13 +76,13 @@ const MosaicTile = (props: MosaicTileProps) => {
         isFocusVisible,
     };
 
-    const content = props.renderItem(props.index, state);
+    const content = props.renderTile(props.index, state);
 
     return (
         <div
             ref={tileRef}
-            className={[MosaicStyles.mosaicItem, props.isItemSized ? MosaicStyles.mosaicSizedItem : ""].join(" ")}
-            style={MosaicUtils.computeTileStyle(rect, isPlaced, props.isItemSized)}
+            className={[MosaicStyles.mosaicItem, props.isSized ? MosaicStyles.mosaicSizedItem : ""].join(" ")}
+            style={MosaicUtils.computeTileStyle(rect, isPlaced, props.isSized)}
             role={props.isWalked ? "listitem" : undefined}
         >
             {props.isWalked ? (
@@ -106,11 +111,15 @@ const MosaicTile = (props: MosaicTileProps) => {
     );
 };
 
-export const Mosaic = (props: MosaicProps) => {
+export const Mosaic = <T,>(props: MosaicProps<T>) => {
     const sizeAnchor = props.sizeAnchor ?? MOSAIC_DEFAULTS.sizeAnchor;
     const gap = props.gap ?? MOSAIC_DEFAULTS.gap;
     const transitionDurationMs = props.transitionDurationMs ?? MOSAIC_DEFAULTS.transitionDurationMs;
     const isWalked = props.onActivate !== undefined;
+    const isScaled = (props.sizing ?? MOSAIC_DEFAULTS.sizing) === "scaled";
+    const isFitted = isScaled && (props.resizing ?? MOSAIC_DEFAULTS.resizing) === "scale";
+    const isAimedAtRoom = isScaled && props.targetAspectRatio === "container";
+    const isFillingRoom = isFitted || isAimedAtRoom;
 
     const prefersReducedMotion = MediaQueryMonitorReactUtils.useReducedMotion(
         transitionDurationMs <= MosaicConst.NO_TRANSITION_MS,
@@ -119,46 +128,105 @@ export const Mosaic = (props: MosaicProps) => {
 
     const rootRef = useRef<HTMLDivElement | null>(null);
     const buttonRefs = useRef(new Map<object, HTMLElement>());
+    const measuredByIndex = useRef(new Map<number, HTMLElement>());
     const slotIds = useRef(new WeakMap<object, number>());
     const nextSlotId = useRef(0);
     const refocusTargetRef = useRef<HTMLElement | undefined>(undefined);
-    const lastAnchoredExtentRef = useRef<number | undefined>(undefined);
+    const arrangedRef = useRef<{ key: string; room: Size2d } | undefined>(undefined);
+    const lastRepackRef = useRef<{ room: Size2d; scale: number } | undefined>(undefined);
 
     const [assignSlots] = useState(MosaicUtils.createSlotKeeper);
     const [focusedSlot, setFocusedSlot] = useState<object>();
+    const [measuredElements, setMeasuredElements] = useState<Array<HTMLElement | undefined>>([]);
 
-    const rootSize = ElementObserverReactUtils.useBorderBoxSize(rootRef);
-    const anchoredExtent = sizeAnchor === "width" ? rootSize.width : rootSize.height;
-
-    const layout = useMemo(
-        () =>
-            MosaicUtils.computeLayout({
-                sizes: props.sizes,
-                anchoredExtent,
-                sizeAnchor,
-                gap,
-                computePlacements: props.computePlacements,
-            }),
-        [props.sizes, anchoredExtent, sizeAnchor, gap, props.computePlacements],
-    );
-
-    const isRepack = lastAnchoredExtentRef.current === layout.anchoredExtent;
+    const itemCount = props.items.length;
 
     useLayoutEffect(() => {
-        lastAnchoredExtentRef.current = layout.anchoredExtent;
+        const next = isScaled
+            ? []
+            : Array.from({ length: itemCount }, (_, index) => measuredByIndex.current.get(index));
+
+        setMeasuredElements((previous) => (ObjectUtils.isSameArray(previous, next) ? previous : next));
     });
 
-    const rectByIndex = useMemo(
-        () => new Map(layout.placements.map((placement) => [placement.index, placement as Rect])),
-        [layout],
+    const measuredSizes = ElementObserverReactUtils.useBorderBoxSizes(measuredElements, isScaled);
+    const rootSize = ElementObserverReactUtils.useBorderBoxSize(rootRef);
+
+    const sizes = useStableValue(
+        isScaled
+            ? props.items.map((item) => props.computeAspectRatio?.(item) ?? MosaicConst.EMPTY_SIZE)
+            : props.items.map((_, index) => measuredSizes[index] ?? MosaicConst.EMPTY_SIZE),
+        isSameSizes,
     );
 
-    const keys = props.keys ?? props.sizes.map((_, index) => index);
-    const slots = useStableList(assignSlots(keys));
+    const settings = {
+        sizing: props.sizing,
+        contour: props.contour,
+        origin: props.origin,
+        targetAspectRatio: props.targetAspectRatio,
+        sizeAnchor,
+        orientation: props.orientation,
+        isReordered: props.isReordered,
+    };
+    const settingsKey = JSON.stringify(settings);
+    const arrangementKey = `${settingsKey}|${gap}|${sizes.map((size) => `${size.width}x${size.height}`).join(",")}`;
+
+    const arranged = arrangedRef.current;
+    const arrangedRoom =
+        isFitted && arranged !== undefined && arranged.key === arrangementKey && arranged.room.width > 0
+            ? arranged.room
+            : rootSize;
+
+    useLayoutEffect(() => {
+        arrangedRef.current = { key: arrangementKey, room: arrangedRoom };
+    });
+
+    const anchoredExtent = sizeAnchor === "width" ? arrangedRoom.width : arrangedRoom.height;
+
+    const packer = useMemo(
+        () =>
+            MosaicUtils.selectPacker({
+                ...settings,
+                targetAspectRatio:
+                    settings.targetAspectRatio === "container" ? arrangedRoom : settings.targetAspectRatio,
+            }),
+        [settingsKey, arrangedRoom.width, arrangedRoom.height],
+    );
+
+    const layout = useMemo(
+        () => MosaicUtils.computeLayout({ sizes, anchoredExtent, sizeAnchor, gap, computePlacements: packer }),
+        [sizes, anchoredExtent, sizeAnchor, gap, packer],
+    );
+
+    const fit = useMemo(
+        () => (isFillingRoom ? MosaicUtils.computeFit(layout, sizeAnchor, rootSize) : MosaicUtils.IDENTITY_FIT),
+        [isFillingRoom, layout, sizeAnchor, rootSize.width, rootSize.height],
+    );
+
+    const lastRepack = lastRepackRef.current;
+    const isRepack =
+        lastRepack !== undefined && Size2d.isSame(lastRepack.room, arrangedRoom) && lastRepack.scale === fit.scale;
+
+    useLayoutEffect(() => {
+        lastRepackRef.current = { room: arrangedRoom, scale: fit.scale };
+    });
+
+    const isRoomFlat = isFillingRoom && rootSize.width > 0 && rootSize.height <= 0;
+
+    useEffect(() => {
+        if (isRoomFlat) MosaicUtils.warnIfNoRoomHeight("Mosaic", rootSize);
+    }, [isRoomFlat]);
+
+    const rectByIndex = useMemo(
+        () => new Map(layout.placements.map((placement) => [placement.index, MosaicUtils.fitRect(placement, fit)])),
+        [layout, fit],
+    );
+
+    const slots = useStableList(assignSlots(props.items));
     const indexBySlot = useMemo(() => new Map(slots.map((slot, index) => [slot, index])), [slots]);
 
     const slotOrder = useStableList(
-        MosaicUtils.computeOrder(layout.placements, props.sizes.length).flatMap((index) => slots[index] ?? []),
+        MosaicUtils.computeOrder(layout.placements, itemCount).flatMap((index) => slots[index] ?? []),
     );
 
     const seenSlotOrderRef = useRef(slotOrder);
@@ -203,6 +271,28 @@ export const Mosaic = (props: MosaicProps) => {
         }
     };
 
+    const setMeasuredElement = (index: number, element: HTMLDivElement | null) => {
+        if (element) {
+            measuredByIndex.current.set(index, element);
+
+            return;
+        }
+
+        measuredByIndex.current.delete(index);
+    };
+
+    const renderTile = (index: number, state: MosaicItemState) => {
+        const content = props.renderItem(props.items[index], state);
+
+        if (isScaled) return content;
+
+        return (
+            <div ref={(element) => setMeasuredElement(index, element)} className={MosaicStyles.mosaicMeasuredItem}>
+                {content}
+            </div>
+        );
+    };
+
     const focusIndex = (index: number) => {
         const slot = slots[index];
 
@@ -238,7 +328,7 @@ export const Mosaic = (props: MosaicProps) => {
         <div
             ref={rootRef}
             className={MosaicStyles.mosaicRoot}
-            style={MosaicUtils.computeRootSize(sizeAnchor, layout.freeExtent)}
+            style={MosaicUtils.computeRootSize(sizeAnchor, layout.freeExtent, isFillingRoom)}
             role={isWalked ? "list" : undefined}
             aria-label={isWalked ? props.ariaLabel : undefined}
             onKeyDown={handleKeyDown}
@@ -252,14 +342,14 @@ export const Mosaic = (props: MosaicProps) => {
                         slot={slot}
                         index={index}
                         readingIndex={readingIndex}
-                        itemCount={props.sizes.length}
+                        itemCount={itemCount}
                         rect={rectByIndex.get(index)}
-                        isItemSized={props.isItemSized}
+                        isSized={isScaled}
                         isWalked={isWalked}
                         isTabStop={index === rovingIndex}
                         isRepack={isRepack}
                         glideDurationMs={glideDurationMs}
-                        renderItem={props.renderItem}
+                        renderTile={renderTile}
                         setButtonRef={setButtonRef}
                         onFocusSlot={setFocusedSlot}
                         onActivate={(activated) => props.onActivate?.(activated)}

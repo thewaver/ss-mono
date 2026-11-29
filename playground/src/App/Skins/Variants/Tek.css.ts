@@ -105,15 +105,7 @@ const SWITCH_SHELL: StyleRule = {
     ...unlitBoard(LEVEL.contrast, 25),
 } as const;
 
-const ACCORDION: StyleRule = {
-    ...litBoard(LEVEL.dark, new Set(["top", "right", "bottom", "left"]), 100),
-    borderRadius: themeVars.borderRadius.full,
-    color: LEVEL.contrast,
-} as const;
-
-const ITEM: StyleRule = {
-    fontSize: themeVars.fontSize.medium,
-} as const;
+const ITEM: StyleRule = {} as const;
 
 const ITEM_FLOATER_HOVER: StyleRule = {
     ...unlitBoard(LEVEL.contrast, 25),
@@ -136,6 +128,12 @@ const TAB_FLOATER_SELECTED: StyleRule = {
     borderBottomRightRadius: themeVars.borderRadius.full,
 };
 
+const panel = (color: SkinColorFamily): StyleRule => ({
+    ...litBoard(color.dark, new Set(["top", "right", "bottom", "left"]), 100),
+    borderRadius: themeVars.borderRadius.full,
+    color: color.contrast,
+});
+
 const surface = (color: SkinColorFamily): StyleRule => {
     const base = litBoard(color.dark, new Set(["top", "right", "bottom", "left"]), 100);
 
@@ -145,7 +143,6 @@ const surface = (color: SkinColorFamily): StyleRule => {
         boxShadow: [base.boxShadow, SHADOW_MEDIUM].join(", "),
         backdropFilter: "blur(20px)",
         color: color.contrast,
-        fontSize: themeVars.fontSize.medium,
     };
 };
 
@@ -161,7 +158,7 @@ SkinUtils.define(
             }),
         },
         accordionWrapper: {
-            ...ACCORDION,
+            ...panel(LEVEL),
         },
         button: {
             ...litBoard(themeVars.color.primary.main, new Set(["top", "right", "bottom", "left"])),
@@ -259,8 +256,13 @@ SkinUtils.define(
             ...ITEM_FLOATER_SELECTED,
         },
         itemStatic: {
-            ...ITEM,
-            ...ITEM_FLOATER_HOVER,
+            ...panel(LEVEL),
+            selectors: {
+                [skinSelectors.isCarried]: {
+                    ...panel(themeVars.color.primary),
+                    color: themeVars.color.primary.main,
+                },
+            },
         },
         pageBackground: {
             backgroundColor: themeVars.color.layers.level0.light,
@@ -271,9 +273,7 @@ SkinUtils.define(
             ...surface(LEVEL),
         },
         panel: {
-            ...litBoard(LEVEL.dark, new Set(["top", "right", "bottom", "left"]), 100),
-            borderRadius: themeVars.borderRadius.full,
-            color: LEVEL.contrast,
+            ...panel(LEVEL),
         },
         progressFill: {
             ...unlitBoard(themeVars.color.primary.main, 100),

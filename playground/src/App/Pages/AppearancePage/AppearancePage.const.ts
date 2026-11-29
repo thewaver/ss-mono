@@ -1,4 +1,4 @@
-import type { InteractionFlags, SelectOptionFlags } from "@thewaver/ss-components";
+import type { InteractionFlags, SelectOptionFlags, SortableItemFlags } from "@thewaver/ss-components";
 import type { ShapeArrowAim, Size2d } from "@thewaver/ss-utils";
 
 import type { PlaygroundSkin, PlaygroundTheme } from "../../PageComponents/NavSettings/NavSettings.types";
@@ -41,6 +41,13 @@ export const SKIN_SAMPLE_HOVERED_FLAGS: InteractionFlags<SelectOptionFlags> = {
     isHighlighted: false,
     isSelected: false,
 };
+
+export const SKIN_SAMPLE_STATIC_ITEMS: { state: string; flags: InteractionFlags<SortableItemFlags> }[] = [
+    { state: "Default", flags: { isCarried: false, isLandingBefore: false } },
+    { state: "Hovered", flags: { isCarried: false, isLandingBefore: false, isHovered: true } },
+    { state: "Carried", flags: { isCarried: true, isLandingBefore: false } },
+    { state: "Disabled", flags: { isCarried: false, isLandingBefore: false, isDisabled: true } },
+];
 
 export const SKIN_SAMPLE_INLINE_FLAGS: InteractionFlags = {};
 

@@ -86,17 +86,7 @@ export namespace SkinBaseUtils {
             color: `color-mix(in srgb, ${level.contrast} 50%, transparent)`,
         },
         itemStatic: {
-            selectors: {
-                [skinSelectors.isHovered]: {
-                    borderColor: `color-mix(in srgb, ${level.contrast} 50%, transparent)`,
-                },
-                [skinSelectors.isCarried]: {
-                    borderColor: themeVars.color.primary.main,
-                    backgroundColor: "transparent",
-                    boxShadow: "none",
-                    color: `color-mix(in srgb, ${level.contrast} 50%, transparent)`,
-                },
-            },
+            selectors: ObjectUtils.deepMerge(INTERACTIBLE_STATES, {}),
         },
         overlay: {
             backdropFilter: "blur(20px) grayscale(75%)",

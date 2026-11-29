@@ -90,15 +90,8 @@ const SWITCH_SHELL: StyleRule = {
     ...INPUT_SHELL,
 } as const;
 
-const ACCORDION: StyleRule = {
-    ...gloss(LEVEL, { outterShadow: SHADOW_SMALL }),
-    borderRadius: themeVars.borderRadius.full,
-    fontSize: themeVars.fontSize.medium,
-} as const;
-
 const ITEM: StyleRule = {
     borderRadius: themeVars.borderRadius.full,
-    fontSize: themeVars.fontSize.medium,
 } as const;
 
 const ITEM_FLOATER_HOVER: StyleRule = {
@@ -128,10 +121,14 @@ const TAB_FLOATER_SELECTED_VERT: StyleRule = {
     ...ITEM_FLOATER_SELECTED,
 };
 
+const panel = (color: SkinColorFamily): StyleRule => ({
+    ...gloss(color, { outterShadow: SHADOW_SMALL }),
+    borderRadius: themeVars.borderRadius.full,
+});
+
 const surface = (color: SkinColorFamily): StyleRule => ({
     ...gloss(color, { outterShadow: SHADOW_MEDIUM }),
     borderRadius: themeVars.borderRadius.full,
-    fontSize: themeVars.fontSize.medium,
 });
 
 SkinUtils.define(
@@ -146,7 +143,7 @@ SkinUtils.define(
             }),
         },
         accordionWrapper: {
-            ...ACCORDION,
+            ...panel(LEVEL),
         },
         button: {
             ...gloss(themeVars.color.primary, { outterShadow: SHADOW_SMALL }),
@@ -242,8 +239,12 @@ SkinUtils.define(
             ...ITEM_FLOATER_SELECTED,
         },
         itemStatic: {
-            ...ITEM,
-            ...ITEM_FLOATER_HOVER,
+            ...panel(LEVEL),
+            selectors: {
+                [skinSelectors.isCarried]: {
+                    ...panel(themeVars.color.primary),
+                },
+            },
         },
         pageBackground: {
             ...gloss(themeVars.color.layers.level0, { sheenAlphaPercent: 0 }),
@@ -252,8 +253,7 @@ SkinUtils.define(
             ...surface(LEVEL),
         },
         panel: {
-            ...gloss(LEVEL, { outterShadow: SHADOW_SMALL }),
-            borderRadius: themeVars.borderRadius.full,
+            ...panel(LEVEL),
         },
         progressFill: {
             ...gloss(themeVars.color.primary, { angle: skinVars.barAngle }),

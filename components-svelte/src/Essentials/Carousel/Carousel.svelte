@@ -433,7 +433,7 @@
     <div
         bind:this={viewport}
         {@attach (element) => on(element, "click", handleViewportClick)}
-        class={styles.carouselViewport}
+        class={[styles.carouselViewport, styles.carouselViewportOrientationVariants[orientation]].join(" ")}
     >
         {#each builtPlaces as place (place)}
             {@const item = props.slides[toIndex(place)]}

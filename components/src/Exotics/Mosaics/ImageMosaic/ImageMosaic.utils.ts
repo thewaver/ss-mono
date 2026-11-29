@@ -1,14 +1,10 @@
 import { StoreUtils } from "@thewaver/ss-utils";
 import type { Size2d, Store } from "@thewaver/ss-utils";
 
-import type { MosaicImageSource, MosaicSizeAnchor } from "../../../Primitives/Mosaic/Mosaic.types";
-import { MosaicUtils } from "../../../Primitives/Mosaic/Mosaic.utils";
+import type { MosaicImageSource } from "../../../Primitives/Mosaic/Mosaic.types";
 
 /** The shape an image that cannot be read is given: a square, since its real shape is unknowable. */
 const UNREADABLE_IMAGE_SIZE: Size2d = { width: 1, height: 1 };
-
-/** The size an image has before its shape is known, which leaves it unplaced. */
-const EMPTY_SIZE: Size2d = { width: 0, height: 0 };
 
 /** The parts of an image mosaic that are not about any framework: learning each picture's shape, and what to aim at. */
 export namespace ImageMosaicUtils {
@@ -107,26 +103,13 @@ export namespace ImageMosaicUtils {
     };
 
     /**
-     * Each picture's size, in the order the sources were given, with a picture not yet measured at zero by zero.
+     * One picture's size, once the loader has learned it.
      *
-     * @param sources The pictures.
-     * @param sizeBySrc What the loader has learned so far. Only a size stored under a source's own address counts, so
-     * an address such as `constructor` is not mistaken for one already measured.
-     * @returns One size per source.
+     * @param sizeBySrc What the loader has learned so far. Only a size stored under the address itself counts, so an
+     * address such as `constructor` is not mistaken for one already measured.
+     * @param src The picture's address.
+     * @returns Its size, or `undefined` while it is not known yet.
      */
-    export const computeSizes = (sources: MosaicImageSource[], sizeBySrc: Record<string, Size2d>) =>
-        sources.map((source) => (Object.hasOwn(sizeBySrc, source.src) ? sizeBySrc[source.src] : EMPTY_SIZE));
-
-    /**
-     * The target shape in the packer's axes.
-     *
-     * The consumer states the shape in their own axes, and the base mosaic packs with the anchored side across, so
-     * with the height anchored the shape is transposed on the way in.
-     *
-     * @param targetAspectRatio The shape the consumer aims at.
-     * @param sizeAnchor Which side is given.
-     * @returns The shape to hand the packer.
-     */
-    export const computeTargetAspectRatio = (targetAspectRatio: Size2d, sizeAnchor: MosaicSizeAnchor | undefined) =>
-        sizeAnchor === "height" ? MosaicUtils.transposeSize(targetAspectRatio) : targetAspectRatio;
+    export const findSize = (sizeBySrc: Record<string, Size2d>, src: string) =>
+        Object.hasOwn(sizeBySrc, src) ? sizeBySrc[src] : undefined;
 }

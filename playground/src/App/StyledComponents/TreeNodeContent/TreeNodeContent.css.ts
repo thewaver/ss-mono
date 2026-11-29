@@ -107,10 +107,6 @@ export const treeRadialNode = style([
             [`&.${isRootRank}.${isSelected}`]: {
                 boxShadow: `0 0 0 3px ${themeVars.color.primary.light}`,
             },
-            [`&.${isDisabled}`]: {
-                opacity: themeVars.disabled.opacity,
-                filter: themeVars.disabled.filter,
-            },
         },
     },
 ]);

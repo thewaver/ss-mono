@@ -5,5 +5,6 @@ export type PageMeasureBoxProps = {
     height?: number;
     padding?: number;
     isFilling?: boolean;
+    resize?: "both" | "horizontal" | "vertical";
     children?: Snippet;
 };

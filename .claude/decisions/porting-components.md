@@ -273,6 +273,13 @@ Part of the decisions record. Every heading is indexed in `.claude/decisions.md`
   ran too late for an Enter pressed straight after an outside write.
 - **The React `Mosaic` keeps Solid's model, one component per tile**, keyed by `createSlotKeeper` slots in reading order,
   each running its own glide in a layout effect, with focus restored in a layout effect when the slot order changes.
+- **The unified `Mosaic` (`Mosaic.md`, under _"sizing is a prop of one base"_) is one generic, unexported base in all four**,
+  with `ElementMosaic` passing everything through to it and `ImageMosaic` a thin version of it. Each framework forwards `ImageMosaic`'s props to `Mosaic` as a rest object rather
+  than prop by prop, because the sizing and contour props are a type union and only a rest object keeps its members
+  together: React and Svelte destructure, Vue destructures inside the render function, where it stays reactive. Freezing
+  the arrangement under `resizing: "scale"` reads the room without subscribing to it: Solid through `untrack`, Svelte
+  through `untrack` inside a `$derived.by` that remembers its last room, Vue through a plain variable a synchronous
+  watcher keeps current, and React through a key of everything but the room, held in a ref.
 - **React table header cells are positional, as Solid's `<Index>` keys them**, so the cell at the moved-to position keeps
   focus after a Shift-arrow move; `TableHeaderSort` and `TableHeaderReorder` register during render and the cell checks
   them in its mount effect, which runs after its children's.

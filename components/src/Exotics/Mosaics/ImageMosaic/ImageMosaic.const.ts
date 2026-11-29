@@ -1,3 +1,5 @@
+import { MOSAIC_DEFAULTS } from "../../../Primitives/Mosaic/Mosaic.const";
+
 export const IMAGE_MOSAIC_DEFAULTS = {
-    targetAspectRatio: { width: 1, height: 1 },
+    targetAspectRatio: MOSAIC_DEFAULTS.targetAspectRatio,
 };

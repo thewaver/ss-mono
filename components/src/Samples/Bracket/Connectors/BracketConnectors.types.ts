@@ -1,9 +1,11 @@
 import type { BracketConnectorDefs } from "../../../Exotics/Diagrams/Bracket/Bracket.types";
 
-export type BracketConnectorPathFn = (defs: BracketConnectorDefs, radius: number) => string;
+export type BracketConnectorLine = Pick<BracketConnectorDefs, "id" | "orientation" | "from" | "to">;
+
+export type BracketConnectorPathFn = (defs: BracketConnectorLine, radius: number) => string;
 
 export type BracketConnectorPaintDefs = {
-    defs: BracketConnectorDefs;
+    defs: BracketConnectorLine;
     radius: number;
     width: number;
     fromColor: string;

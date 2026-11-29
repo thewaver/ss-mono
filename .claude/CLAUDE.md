@@ -209,8 +209,13 @@ on a well-specified part can cost less overall, if the part outweighs the agent'
 it up.
 
 **Every turn ends by saying how loudly it should call them** — their design, carried out by
-`.claude/hooks/notify.mjs` on the `Stop` hook. As the last tool call of a turn, run
-`node .claude/hooks/notify.mjs mark <mode> <session id>`, where the session id is the folder name inside this
+`.claude/hooks/notify.mjs` on the `Stop` hook. Once the work is done and **before the reply is written**, run
+`node .claude/hooks/notify.mjs mark <mode> <session id>`, then write the whole reply — report, question, closing line
+— as the final text, with no tool call after it. **The user sees only that final text**: their interface folds
+everything written between tool calls into a summary row they cannot open, whatever the system prompt says about
+text between tool calls being visible, so a question placed there is never seen. A `guard` on the same `Stop` hook
+refuses to end a turn when text written before a tool call outweighs the text after the last one, and asks for the
+reply again. In the mark call, where the session id is the folder name inside this
 session's scratchpad path and the mode is `ask` when the reply needs their answer (three beeps), `announce` when it
 reports something finished (one beep), or `quiet` when it reports progress while work carries on (none). Left
 unmarked, a turn gets one beep. The hook stays silent within a minute of their last message, and an alert they do

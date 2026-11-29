@@ -60,16 +60,8 @@ const SWITCH_SHELL: StyleRule = {
     ...INPUT_SHELL,
 } as const;
 
-const ACCORDION: StyleRule = {
-    border: `2px solid color-mix(in srgb, ${LEVEL.contrast} 25%, transparent)`,
-    backgroundColor: LEVEL.light,
-    color: LEVEL.contrast,
-    fontSize: themeVars.fontSize.medium,
-} as const;
-
 const ITEM: StyleRule = {
     border: "2px solid transparent",
-    fontSize: themeVars.fontSize.medium,
 } as const;
 
 const ITEM_FLOATER_HOVER: StyleRule = {
@@ -89,11 +81,16 @@ const TAB_FLOATER_SELECTED: StyleRule = {
     border: `2px solid ${themeVars.color.primary.main}`,
 };
 
+const panel = (color: SkinColorFamily): StyleRule => ({
+    border: `2px solid color-mix(in srgb, ${color.contrast} 25%, transparent)`,
+    backgroundColor: color.light,
+    color: color.contrast,
+});
+
 const surface = (color: SkinColorFamily): StyleRule => ({
     border: `2px solid color-mix(in srgb, ${color.contrast} 25%, transparent)`,
     backgroundColor: color.main,
     color: color.contrast,
-    fontSize: themeVars.fontSize.medium,
 });
 
 SkinUtils.define(
@@ -109,7 +106,7 @@ SkinUtils.define(
             }),
         },
         accordionWrapper: {
-            ...ACCORDION,
+            ...panel(LEVEL),
         },
         button: {
             paddingInline: themeVars.spacing.double,
@@ -195,8 +192,12 @@ SkinUtils.define(
             ...ITEM_FLOATER_SELECTED,
         },
         itemStatic: {
-            ...ITEM,
-            ...ITEM_FLOATER_HOVER,
+            ...panel(LEVEL),
+            selectors: {
+                [skinSelectors.isCarried]: {
+                    ...panel(themeVars.color.primary),
+                },
+            },
         },
         pageBackground: {
             backgroundColor: themeVars.color.layers.level0.main,
@@ -207,9 +208,7 @@ SkinUtils.define(
             ...surface(LEVEL),
         },
         panel: {
-            border: `2px solid color-mix(in srgb, ${LEVEL.contrast} 25%, transparent)`,
-            backgroundColor: LEVEL.light,
-            color: LEVEL.contrast,
+            ...panel(LEVEL),
         },
         progressFill: {
             backgroundImage: segments(themeVars.color.primary.main),

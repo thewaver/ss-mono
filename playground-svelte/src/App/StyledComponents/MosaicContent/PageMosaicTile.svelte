@@ -17,7 +17,8 @@
         styles.mosaicTileFamily[styles.PAGE_MOSAIC_FAMILIES[props.state.index % styles.PAGE_MOSAIC_FAMILIES.length]],
         layerClass,
     ]}
-    style:width={`${props.width}px`} style:height={`${props.height}px`}>
+    style:width={props.width === undefined ? undefined : `${props.width}px`}
+    style:height={props.height === undefined ? undefined : `${props.height}px`}>
     <div class={styles.mosaicTileName}>{@render props.children?.()}</div>
 
     <div class={styles.mosaicTileReading}>

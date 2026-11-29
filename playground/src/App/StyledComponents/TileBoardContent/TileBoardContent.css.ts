@@ -1,6 +1,6 @@
 import { globalStyle, style } from "@vanilla-extract/css";
 
-import { skinEntries } from "../../Skins/Skin.css";
+import { skinEntries, skinStates } from "../../Skins/Skin.css";
 import { themeVars } from "../../Theme.css";
 
 const GLOW_NEAR = "6px";
@@ -8,7 +8,7 @@ const GLOW_FAR = "14px";
 
 export const isMarked = style({});
 export const isHovered = style({});
-export const isDisabled = style({});
+export const isDisabled = style([skinStates.isDisabled]);
 
 export const tileBoardTile = style({
     display: "grid",
@@ -45,10 +45,6 @@ export const tileBoardTileContent = style([
             },
             [`&.${isHovered}`]: {
                 filter: themeVars.hover.filter,
-            },
-            [`&.${isDisabled}`]: {
-                opacity: themeVars.disabled.opacity,
-                filter: themeVars.disabled.filter,
             },
         },
     },

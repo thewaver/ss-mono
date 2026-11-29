@@ -33,3 +33,7 @@ export const measureBoxRoot = style({
         },
     },
 });
+
+export const measureBoxResizable = style({
+    overflow: "auto",
+});

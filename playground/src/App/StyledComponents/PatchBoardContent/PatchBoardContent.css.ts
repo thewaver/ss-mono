@@ -1,12 +1,12 @@
 import { style } from "@vanilla-extract/css";
 
-import { skinEntries, skinVars } from "../../Skins/Skin.css";
+import { skinEntries, skinStates, skinVars } from "../../Skins/Skin.css";
 import { FOCUS_RING_WIDTH, themeVars } from "../../Theme.css";
 
 export const isCarried = style({});
 export const isHovered = style({});
 export const isFocusVisible = style({});
-export const isDisabled = style({});
+export const isDisabled = style([skinStates.isDisabled]);
 export const isTaken = style({});
 export const isSource = style({});
 export const isAimed = style({});
@@ -41,8 +41,6 @@ export const patchNode = style([
                 cursor: "grabbing",
             },
             [`&.${isDisabled}`]: {
-                filter: themeVars.disabled.filter,
-                opacity: themeVars.disabled.opacity,
                 cursor: "default",
             },
         },
@@ -105,8 +103,6 @@ export const patchSocket = style([
                 outlineOffset: 2,
             },
             [`&.${isDisabled}`]: {
-                filter: themeVars.disabled.filter,
-                opacity: themeVars.disabled.opacity,
                 cursor: "default",
             },
         },

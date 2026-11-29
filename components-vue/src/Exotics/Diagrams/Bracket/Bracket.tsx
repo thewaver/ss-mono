@@ -206,8 +206,10 @@ export const Bracket = defineComponent(
 
         const rovingId = computed(() => BracketUtils.resolveRovingId(stops.value, lastFocusedId.value));
 
-        const getIsNode = (eventTarget: EventTarget | null) =>
-            [...nodeRefs.values()].some((element) => element === eventTarget);
+        const findNodeId = (eventTarget: EventTarget | null) =>
+            [...nodeRefs.entries()].find(([, element]) => element === eventTarget)?.[0];
+
+        const getIsNode = (eventTarget: EventTarget | null) => findNodeId(eventTarget) !== undefined;
 
         const revealNode = (id: string) => {
             const placement = placementById.value.get(id);
@@ -230,13 +232,14 @@ export const Bracket = defineComponent(
         };
 
         const handleKeyDown = (e: KeyboardEvent) => {
-            const roving = rovingId.value;
+            const from = placementById.value.get(findNodeId(e.target) ?? "");
 
-            if (roving === undefined || !getIsNode(e.target) || NavigatorUtils.getHasCommandModifier(e)) return;
+            if (from === undefined || NavigatorUtils.getHasCommandModifier(e)) return;
 
             if (NavigatorUtils.getIsActivationKey(e.key)) {
                 e.preventDefault();
-                activate(roving);
+
+                if (!from.isDisabled) activate(from.id);
 
                 return;
             }
@@ -245,7 +248,7 @@ export const Bracket = defineComponent(
 
             if (step === undefined) return;
 
-            const next = BracketUtils.computeStepId(step, roving, stops.value);
+            const next = BracketUtils.computeStepId(step, from.id, BracketUtils.getStepStops(stops.value, from));
 
             if (next === undefined) return;
 
@@ -289,13 +292,16 @@ export const Bracket = defineComponent(
                         }}
                         class={BracketStyles.bracketNode}
                         role="button"
-                        tabindex={isNodeDisabled ? undefined : id === rovingId.value ? 0 : -1}
+                        tabindex={id === rovingId.value ? 0 : -1}
                         aria-disabled={isNodeDisabled || undefined}
                         onFocus={() => {
                             showFamilyOf(id);
                             lastFocusedId.value = id;
                             hasFocus.value = true;
                             revealNode(id);
+                        }}
+                        onMousedown={(e: MouseEvent) => {
+                            if (isNodeDisabled) e.preventDefault();
                         }}
                         onBlur={(e: FocusEvent) => {
                             if (getIsNode(e.relatedTarget)) return;

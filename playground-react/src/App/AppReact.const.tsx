@@ -105,6 +105,7 @@ const ParticleSpawnerPage = lazyPage(
     "ParticleSpawnerPage",
 );
 const PatchBoardPage = lazyPage(() => import("./Pages/PatchBoardPage/PatchBoardPage"), "PatchBoardPage");
+const PathwaysPage = lazyPage(() => import("./Pages/PathwaysPage/PathwaysPage"), "PathwaysPage");
 const LightCatcherPage = lazyPage(
     () => import("./Pages/PointerEffects/LightCatcherPage/LightCatcherPage"),
     "LightCatcherPage",
@@ -697,6 +698,10 @@ export const MENU_CONFIGS: MenuBranchConfig[] = [
                     {
                         name: "PatchBoard",
                         component: () => <PatchBoardPage />,
+                    },
+                    {
+                        name: "Pathways",
+                        component: () => <PathwaysPage />,
                     },
                     {
                         name: "Timeline",

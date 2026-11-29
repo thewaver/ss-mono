@@ -233,6 +233,21 @@ describe("resolveRovingId", () => {
     });
 });
 
+describe("getStepStops", () => {
+    const placements = BracketUtils.computeLayout(FINAL).placements;
+
+    it("adds back a match disabled under focus, so a step starts from where the reader is", () => {
+        const from = { ...placements.find((placement) => placement.id === "0.0")!, isDisabled: true };
+        const stops = placements.filter((placement) => placement.id !== "0.0");
+
+        expect(BracketUtils.computeStepId("to_root", "0.0", BracketUtils.getStepStops(stops, from))).toBe("0");
+    });
+
+    it("leaves the stops as they are when the focused match can be picked", () => {
+        expect(BracketUtils.getStepStops(placements, placements[0])).toBe(placements);
+    });
+});
+
 const DEEP = pair(
     "Final",
     pair("Semi 1", pair("Quarter 1", leaf("A"), leaf("B")), pair("Quarter 2", leaf("C"), leaf("D"))),

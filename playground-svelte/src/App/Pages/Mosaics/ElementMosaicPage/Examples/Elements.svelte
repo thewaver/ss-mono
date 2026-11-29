@@ -14,6 +14,7 @@
     gap={props.gap}
     sizeAnchor={props.sizeAnchor}
     transitionDurationMs={props.transitionDurationMs}
+    origin={props.origin}
 >
     {#snippet renderItem(item, state)}
         <PageMosaicTile {state} width={item.width} height={item.height}>

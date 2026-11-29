@@ -8,9 +8,9 @@ const KEYS = ["constructor", "toString", "__proto__"];
 
 const MEASURED: Size2d = { width: 40, height: 30 };
 
-describe("computeSizes", () => {
+describe("findSize", () => {
     it.each(KEYS)("leaves a source called %s unmeasured when nothing is stored under it", (src) => {
-        expect(ImageMosaicUtils.computeSizes([{ src, alt: "" }], {})).toEqual([{ width: 0, height: 0 }]);
+        expect(ImageMosaicUtils.findSize({}, src)).toBeUndefined();
     });
 
     it.each(KEYS)("returns the size stored under the source %s", (src) => {
@@ -18,7 +18,7 @@ describe("computeSizes", () => {
 
         Object.defineProperty(sizes, src, { value: MEASURED, enumerable: true });
 
-        expect(ImageMosaicUtils.computeSizes([{ src, alt: "" }], sizes)).toEqual([MEASURED]);
+        expect(ImageMosaicUtils.findSize(sizes, src)).toEqual(MEASURED);
     });
 });
 

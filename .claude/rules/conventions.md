@@ -96,6 +96,15 @@ or every instance on every page pays for a feature it does not show. **Guard the
 work**: anything else on the same path, such as a reference the keyboard needs, stays unconditional. A helper set
 up before anyone knows whether it will be used offers a way to be set up without starting.
 
+### Paint that reaches past a box is never given a hand-set margin
+
+The user's rule. A shadow, a glow, an outline or anything else drawn beyond an element's box must simply render: no
+prop, padding or constant saying how far it reaches, set in one place to make room for a style written in another.
+Such a margin is a guess about what the style will end up being, and the two copies drift apart. **When something
+clips the paint, the fix is to clip less** — clip only the direction that needs it, or not at all — never to widen
+the clip by a stated amount. **The one exception is a margin that lives beside the style it makes room for**, in the
+same place, so the two cannot be changed apart; only then may one be suggested.
+
 ### Consult WCAG before settling any interaction, and say what it said
 
 Asked for by the user. **Look it up** — not after the argument, not as a review pass, not only when a control looks

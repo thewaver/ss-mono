@@ -1,12 +1,23 @@
 import type { ReactNode } from "react";
 
-import type { BaseMosaicProps, BaseMosaicWalkProps, MosaicItemState, MosaicState } from "@thewaver/ss-components";
-
-export type { MosaicState };
+import type {
+    BaseImageMosaicProps,
+    BaseMosaicProps,
+    BaseMosaicWalkProps,
+    MosaicItemState,
+} from "@thewaver/ss-components";
 
 export type MosaicWalkProps = BaseMosaicWalkProps;
 
-export type MosaicProps = BaseMosaicProps & {
-    /** Draws one tile, and is told which item it is and how it was placed. */
-    renderItem: (index: number, state: MosaicItemState) => ReactNode;
+export type MosaicProps<T> = BaseMosaicProps<T> & {
+    /** Draws one item, and is told how it was placed. */
+    renderItem: (item: T, state: MosaicItemState) => ReactNode;
 };
+
+export type ElementMosaicProps<T> = MosaicProps<T>;
+
+export type ImageMosaicProps = BaseImageMosaicProps &
+    MosaicWalkProps & {
+        /** Draws one tile. The picture is handed in rather than built, so the consumer decides what surrounds it. */
+        renderItem?: (renderImage: () => ReactNode, state: MosaicItemState) => ReactNode;
+    };

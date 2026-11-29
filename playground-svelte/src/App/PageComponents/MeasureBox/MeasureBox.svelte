@@ -14,11 +14,12 @@
 </script>
 
 <div
-    class={styles.measureBoxRoot}
+    class={[styles.measureBoxRoot, props.resize && styles.measureBoxResizable]}
     data-measure-box=""
     style:width={getWidth()}
     style:height={props.height ? `${props.height}px` : undefined}
     style:padding={`${props.padding ?? NO_PADDING}px`}
+    style:resize={props.resize}
 >
     {@render props.children?.()}
 </div>

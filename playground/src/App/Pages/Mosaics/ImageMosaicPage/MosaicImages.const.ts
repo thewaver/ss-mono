@@ -43,10 +43,15 @@ export namespace MosaicImages {
         square: { width: 1, height: 1 },
         landscape: { width: 16, height: 9 },
         portrait: { width: 9, height: 16 },
-        panorama: { width: 3, height: 1 },
     } satisfies Record<string, Size2d>;
 
     export type SampleShapeKey = keyof typeof SAMPLE_SHAPES;
 
     export const SAMPLE_SHAPE_KEYS = Object.keys(SAMPLE_SHAPES) as SampleShapeKey[];
+
+    export const SAMPLE_TARGETS = { ...SAMPLE_SHAPES, container: "container" as const };
+
+    export type SampleTargetKey = keyof typeof SAMPLE_TARGETS;
+
+    export const SAMPLE_TARGET_KEYS = Object.keys(SAMPLE_TARGETS) as SampleTargetKey[];
 }

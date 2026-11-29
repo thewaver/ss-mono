@@ -47,6 +47,7 @@ import {
     SKIN_SAMPLE_SELECTED_TAB,
     SKIN_SAMPLE_SLIDE_DESCRIPTION,
     SKIN_SAMPLE_SPLIT,
+    SKIN_SAMPLE_STATIC_ITEMS,
     SKIN_SAMPLE_TABS,
     SKIN_SAMPLE_TAB_PANEL,
     SKIN_SAMPLE_TAGS,
@@ -105,6 +106,7 @@ import { PageRadioContent } from "../../StyledComponents/RadioContent/RadioConte
 import { PageRangeContent } from "../../StyledComponents/RangeContent/RangeContent";
 import { PageSelectOptionContent } from "../../StyledComponents/SelectOptionContent/SelectOptionContent";
 import { PageSlideButtonContent } from "../../StyledComponents/SlideButtonContent/SlideButtonContent";
+import { PageSortableItemContent } from "../../StyledComponents/SortableContent/SortableContent";
 import {
     PageSplitPaneBox,
     PageSplitPaneFrame,
@@ -521,6 +523,14 @@ const SkinSamples = (props: SkinSamplesProps) => {
                     <SkinBarCell state={"Without floater"}>
                         <SkinListboxWithoutFloaterSample />
                     </SkinBarCell>
+                </SkinStack>
+            </SkinSampleColumn>
+
+            <SkinSampleColumn name={"Static item"}>
+                <SkinStack>
+                    <For each={SKIN_SAMPLE_STATIC_ITEMS}>
+                        {(item) => <PageSortableItemContent flags={item.flags}>{item.state}</PageSortableItemContent>}
+                    </For>
                 </SkinStack>
             </SkinSampleColumn>
 

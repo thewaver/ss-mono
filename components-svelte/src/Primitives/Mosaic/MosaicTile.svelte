@@ -46,7 +46,7 @@
                 glide,
                 from,
                 to,
-                isSized: props.isItemSized,
+                isSized: props.isSized,
                 durationMs: props.glideDurationMs,
                 isRepack: props.isRepack,
             });
@@ -66,8 +66,8 @@
 
 <div
     bind:this={tile}
-    class={[styles.mosaicItem, props.isItemSized && styles.mosaicSizedItem]}
-    style={toStyle(MosaicUtils.computeTileStyle(rect, isPlaced, props.isItemSized))}
+    class={[styles.mosaicItem, props.isSized && styles.mosaicSizedItem]}
+    style={toStyle(MosaicUtils.computeTileStyle(rect, isPlaced, props.isSized))}
     role={props.isWalked ? "listitem" : undefined}
 >
     {#if props.isWalked}
@@ -91,9 +91,9 @@
                 props.onActivate(props.index);
             }}
         >
-            {@render props.renderItem(props.index, itemState)}
+            {@render props.renderTile(props.index, itemState)}
         </div>
     {:else}
-        {@render props.renderItem(props.index, itemState)}
+        {@render props.renderTile(props.index, itemState)}
     {/if}
 </div>

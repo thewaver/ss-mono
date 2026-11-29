@@ -1,7 +1,6 @@
 import type { Point2d } from "@thewaver/ss-utils";
 
-import type { BracketConnectorDefs } from "../../../Exotics/Diagrams/Bracket/Bracket.types";
-import type { BracketConnectorPathFn } from "./BracketConnectors.types";
+import type { BracketConnectorLine, BracketConnectorPathFn } from "./BracketConnectors.types";
 
 const HALF = 0.5;
 const MIN_BEND_DROP = 1;
@@ -9,26 +8,26 @@ const ARROW_LENGTH = 9;
 const ARROW_HALF_WIDTH = 5;
 const BALL_RADIUS = 4;
 
-const getAlong = (point: Point2d, defs: BracketConnectorDefs) =>
+const getAlong = (point: Point2d, defs: BracketConnectorLine) =>
     defs.orientation === "horizontal" ? point.x : point.y;
 
-const getAcross = (point: Point2d, defs: BracketConnectorDefs) =>
+const getAcross = (point: Point2d, defs: BracketConnectorLine) =>
     defs.orientation === "horizontal" ? point.y : point.x;
 
-const at = (along: number, across: number, defs: BracketConnectorDefs) =>
+const at = (along: number, across: number, defs: BracketConnectorLine) =>
     defs.orientation === "horizontal" ? `${along} ${across}` : `${across} ${along}`;
 
 export namespace BracketConnectorPaths {
-    export const getSpine = (defs: BracketConnectorDefs) =>
+    export const getSpine = (defs: BracketConnectorLine) =>
         (getAlong(defs.from, defs) + getAlong(defs.to, defs)) * HALF;
 
-    export const getGradientId = (defs: BracketConnectorDefs) => `bracketConnector-${defs.id}`;
+    export const getGradientId = (defs: BracketConnectorLine) => `bracketConnector-${defs.id}`;
 
-    export const getStroke = (defs: BracketConnectorDefs) => `url(#${getGradientId(defs)})`;
+    export const getStroke = (defs: BracketConnectorLine) => `url(#${getGradientId(defs)})`;
 
     export const getBallRadius = (width: number) => BALL_RADIUS + width * HALF;
 
-    export const getArrowPoints = (defs: BracketConnectorDefs) => {
+    export const getArrowPoints = (defs: BracketConnectorLine) => {
         const isHorizontal = defs.orientation === "horizontal";
         const spine = getSpine(defs);
         const tip = defs.from;

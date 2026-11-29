@@ -1,19 +1,34 @@
 import type { Snippet } from "svelte";
 import type { Attachment } from "svelte/attachments";
 
-import type { BaseMosaicProps, BaseMosaicWalkProps, MosaicItemState, MosaicState } from "@thewaver/ss-components";
+import type {
+    BaseImageMosaicProps,
+    BaseMosaicProps,
+    BaseMosaicWalkProps,
+    MosaicItemState,
+} from "@thewaver/ss-components";
 import type { Rect } from "@thewaver/ss-utils";
-
-export type { MosaicState };
 
 export type MosaicWalkProps = BaseMosaicWalkProps;
 
-export type MosaicProps = BaseMosaicProps & {
-    /** Draws one tile, and is told which item it is and how it was placed. */
-    renderItem: Snippet<[index: number, state: MosaicItemState]>;
+export type MosaicProps<T> = BaseMosaicProps<T> & {
+    /** Draws one item, and is told how it was placed. */
+    renderItem: Snippet<[item: T, state: MosaicItemState]>;
 };
 
-export type MosaicTileProps = Pick<MosaicProps, "isItemSized" | "renderItem"> & {
+export type ElementMosaicProps<T> = MosaicProps<T>;
+
+export type ImageMosaicProps = BaseImageMosaicProps &
+    MosaicWalkProps & {
+        /** Draws one tile. The picture is handed in rather than built, so the consumer decides what surrounds it. */
+        renderItem?: Snippet<[renderImage: Snippet, state: MosaicItemState]>;
+    };
+
+export type MosaicTileProps = {
+    /** Whether the tile is given the packed size, rather than keeping its own. */
+    isSized: boolean;
+    /** Draws the tile's content, and is told which item it is and how it was placed. */
+    renderTile: Snippet<[index: number, state: MosaicItemState]>;
     /** Which item the tile shows, counting in the order the items were given. */
     index: number;
     /** Where the tile falls in reading order. */
@@ -26,7 +41,7 @@ export type MosaicTileProps = Pick<MosaicProps, "isItemSized" | "renderItem"> & 
     isWalked: boolean;
     /** Whether the tile is the mosaic's one tab stop. */
     isTabStop: boolean;
-    /** Whether the latest layout came from the tiles changing rather than from the container resizing. */
+    /** Whether the latest layout came from the tiles changing rather than from the room changing. */
     isRepack: boolean;
     /** How long a glide to a new box takes. */
     glideDurationMs: number;

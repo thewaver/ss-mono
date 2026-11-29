@@ -1,20 +1,13 @@
 <script lang="ts">
     import { untrack } from "svelte";
 
-    import {
-        IMAGE_MOSAIC_DEFAULTS,
-        ImageMosaicUtils,
-        type MosaicItemState,
-        type MosaicPackDefs,
-        MosaicUtils,
-        ImageMosaicStyles as styles,
-    } from "@thewaver/ss-components";
+    import { ImageMosaicUtils, type MosaicItemState, ImageMosaicStyles as styles } from "@thewaver/ss-components";
 
     import Mosaic from "../../../Primitives/Mosaic/Mosaic.svelte";
+    import type { ImageMosaicProps } from "../../../Primitives/Mosaic/Mosaic.types.js";
     import { readStore } from "../../../Utils/storeUtils.js";
-    import type { ImageMosaicProps } from "./ImageMosaic.types.js";
 
-    let props: ImageMosaicProps = $props();
+    let { sources, renderItem: renderAroundImage, ...forwarded }: ImageMosaicProps = $props();
 
     const loader = ImageMosaicUtils.createSizeLoader();
 
@@ -23,53 +16,29 @@
     $effect(() => loader.stop);
 
     $effect(() => {
-        const sources = props.sources;
+        const wanted = sources;
 
-        untrack(() => loader.request(sources));
+        untrack(() => loader.request(wanted));
     });
 
-    const sizes = $derived(ImageMosaicUtils.computeSizes(props.sources, getSizeBySrc()));
+    const srcs = $derived(sources.map((source) => source.src));
 
-    const keys = $derived(props.sources.map((source) => source.src));
-
-    const target = $derived(
-        ImageMosaicUtils.computeTargetAspectRatio(
-            props.targetAspectRatio ?? IMAGE_MOSAIC_DEFAULTS.targetAspectRatio,
-            props.sizeAnchor,
-        ),
-    );
-
-    const targetWidth = $derived(target.width);
-    const targetHeight = $derived(target.height);
-
-    const computePlacements = $derived((defs: MosaicPackDefs) =>
-        MosaicUtils.packScaled(defs, { width: targetWidth, height: targetHeight }),
-    );
+    const computeAspectRatio = (src: string) => ImageMosaicUtils.findSize(getSizeBySrc(), src);
 </script>
 
-<Mosaic
-    sizeAnchor={props.sizeAnchor}
-    gap={props.gap}
-    transitionDurationMs={props.transitionDurationMs}
-    {sizes}
-    {keys}
-    isItemSized={true}
-    {computePlacements}
-    ariaLabel={props.ariaLabel}
-    onActivate={props.onActivate}
->
-    {#snippet renderItem(index: number, state: MosaicItemState)}
+<Mosaic {...forwarded} items={srcs} sizing={"scaled"} {computeAspectRatio}>
+    {#snippet renderItem(_: string, state: MosaicItemState)}
         {#snippet renderImage()}
             <img
                 class={styles.imageMosaicImage}
-                src={props.sources[index]?.src}
-                alt={props.sources[index]?.alt}
+                src={sources[state.index]?.src}
+                alt={sources[state.index]?.alt}
                 decoding="async"
             />
         {/snippet}
 
-        {#if props.renderItem}
-            {@render props.renderItem(renderImage, state)}
+        {#if renderAroundImage}
+            {@render renderAroundImage(renderImage, state)}
         {:else}
             {@render renderImage()}
         {/if}

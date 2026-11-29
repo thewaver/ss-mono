@@ -223,8 +223,10 @@ export const Bracket = <T,>(props: BracketProps<T>) => {
     const stops = layout.placements.filter((placement) => !placement.isDisabled);
     const rovingId = BracketUtils.resolveRovingId(stops, lastFocusedId);
 
-    const getIsNode = (eventTarget: EventTarget | null) =>
-        [...nodeRefs.current.values()].some((element) => element === eventTarget);
+    const findNodeId = (eventTarget: EventTarget | null) =>
+        [...nodeRefs.current.entries()].find(([, element]) => element === eventTarget)?.[0];
+
+    const getIsNode = (eventTarget: EventTarget | null) => findNodeId(eventTarget) !== undefined;
 
     const revealNode = (id: string) => {
         const placement = placementById.get(id);
@@ -247,11 +249,14 @@ export const Bracket = <T,>(props: BracketProps<T>) => {
     };
 
     const handleKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
-        if (rovingId === undefined || !getIsNode(e.target) || NavigatorUtils.getHasCommandModifier(e)) return;
+        const from = placementById.get(findNodeId(e.target) ?? "");
+
+        if (from === undefined || NavigatorUtils.getHasCommandModifier(e)) return;
 
         if (NavigatorUtils.getIsActivationKey(e.key)) {
             e.preventDefault();
-            activate(rovingId);
+
+            if (!from.isDisabled) activate(from.id);
 
             return;
         }
@@ -260,7 +265,7 @@ export const Bracket = <T,>(props: BracketProps<T>) => {
 
         if (step === undefined) return;
 
-        const next = BracketUtils.computeStepId(step, rovingId, stops);
+        const next = BracketUtils.computeStepId(step, from.id, BracketUtils.getStepStops(stops, from));
 
         if (next === undefined) return;
 
@@ -307,7 +312,7 @@ export const Bracket = <T,>(props: BracketProps<T>) => {
                     }}
                     className={styles.bracketNode}
                     role="button"
-                    tabIndex={isNodeDisabled ? undefined : id === rovingId ? 0 : -1}
+                    tabIndex={id === rovingId ? 0 : -1}
                     aria-disabled={isNodeDisabled || undefined}
                     onFocus={(e) => {
                         if (e.target !== e.currentTarget) return;
@@ -316,6 +321,9 @@ export const Bracket = <T,>(props: BracketProps<T>) => {
                         setLastFocusedId(id);
                         setHasFocus(true);
                         revealNode(id);
+                    }}
+                    onMouseDown={(e) => {
+                        if (isNodeDisabled) e.preventDefault();
                     }}
                     onBlur={(e) => {
                         if (e.target !== e.currentTarget) return;

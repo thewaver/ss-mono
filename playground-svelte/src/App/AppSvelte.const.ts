@@ -77,6 +77,7 @@ const ParticleDissolvePage = () => import("./Pages/ParticleDissolvePage/Particle
 const ParticleFieldPage = () => import("./Pages/ParticleFieldPage/ParticleFieldPage.svelte");
 const ParticleSpawnerPage = () => import("./Pages/ParticleSpawnerPage/ParticleSpawnerPage.svelte");
 const PatchBoardPage = () => import("./Pages/PatchBoardPage/PatchBoardPage.svelte");
+const PathwaysPage = () => import("./Pages/PathwaysPage/PathwaysPage.svelte");
 const LightCatcherPage = () => import("./Pages/PointerEffects/LightCatcherPage/LightCatcherPage.svelte");
 const RGBAnimationPage = () => import("./Pages/RGBAnimationPage/RGBAnimationPage.svelte");
 const ShadowCasterPage = () => import("./Pages/PointerEffects/ShadowCasterPage/ShadowCasterPage.svelte");
@@ -627,6 +628,10 @@ export const MENU_CONFIGS: MenuBranchConfig[] = [
                     {
                         name: "PatchBoard",
                         component: PatchBoardPage,
+                    },
+                    {
+                        name: "Pathways",
+                        component: PathwaysPage,
                     },
                     {
                         name: "Timeline",

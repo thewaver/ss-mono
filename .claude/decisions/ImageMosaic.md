@@ -35,11 +35,12 @@ reclaim and reordering would only shuffle the images for nothing. The reading or
 geometry therefore comes back equal to the order passed in, which costs nothing and keeps the two presets on
 one mechanism.
 
-**The preset transposes the target shape, not the base.** The base swaps the axes so that one packer serves
-both anchors, and a target shape stated by the consumer is in the consumer's axes — so with the height
-anchored, a 16:9 target has to reach the packer as 9:16. `ImageMosaic` does that swap itself because it is
-the only thing that knows the target exists; `computePlacements` stays "whatever the preset wants" and the
-base stays a mechanism with no opinion about what is being packed.
+**The target shape and the origin are transposed when the packer is picked, not by the layout.** The layout
+swaps the sizes so that one packer serves both anchors, and a target shape or origin stated by the consumer is
+in the consumer's axes — so with the height anchored, a 16:9 target has to reach the packer as 9:16.
+`MosaicUtils.selectPacker` does that swap as it picks the packer, since it is where those settings are read;
+`computeLayout` stays a mechanism with no opinion about what is being packed. `ImageMosaic` is a thin version of `Mosaic`
+with `sizing: "scaled"` (`Mosaic.md`, under _"sizing is a prop of one base"_).
 
 **Every source carries a text alternative, because WCAG 1.1.1 Non-text Content is Level A.** A wall of
 images with no alternatives fails outright, so the array is `{ src, alt }` rather than bare strings and a

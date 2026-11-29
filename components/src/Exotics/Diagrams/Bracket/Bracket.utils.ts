@@ -435,6 +435,19 @@ export namespace BracketUtils {
     };
 
     /**
+     * The matches a keyboard step from the focused match is resolved against.
+     *
+     * A match disabled while it holds focus is no longer a stop, yet the reader is still on it, so it is added back for
+     * the step alone and the walk carries on from where they are rather than from the tab stop.
+     *
+     * @param stops The matches that can be picked, in keyboard order.
+     * @param from The match that holds focus.
+     * @returns `stops` itself when `from` can be picked, and `stops` with `from` in its place otherwise.
+     */
+    export const getStepStops = (stops: BracketPlacement[], from: BracketPlacement) =>
+        from.isDisabled ? [...stops, from].sort(compareByPlace) : stops;
+
+    /**
      * Which match holds the board's one tab stop.
      *
      * @param stops The matches that can be picked, in keyboard order.

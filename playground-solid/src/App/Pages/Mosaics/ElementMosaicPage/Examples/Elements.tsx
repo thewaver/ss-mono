@@ -12,6 +12,7 @@ export const ElementsExample = (props: Props) => {
             gap={props.gap}
             sizeAnchor={props.sizeAnchor}
             transitionDurationMs={props.transitionDurationMs}
+            origin={props.origin}
             renderItem={(getItem, getState) => (
                 <PageMosaicTile state={getState} width={() => getItem().width} height={() => getItem().height}>
                     {getItem().name}

@@ -1,10 +1,17 @@
-<script lang="ts">
+<script lang="ts" generics="T">
     import { untrack } from "svelte";
     import type { Attachment } from "svelte/attachments";
+    import { SvelteMap } from "svelte/reactivity";
 
-    import { MOSAIC_DEFAULTS, MosaicUtils, NavigatorUtils, MosaicStyles as styles } from "@thewaver/ss-components";
+    import {
+        MOSAIC_DEFAULTS,
+        type MosaicItemState,
+        MosaicUtils,
+        NavigatorUtils,
+        MosaicStyles as styles,
+    } from "@thewaver/ss-components";
     import { MosaicConst } from "@thewaver/ss-components/internal";
-    import { ObjectUtils, type Rect } from "@thewaver/ss-utils";
+    import { ObjectUtils, type Size2d } from "@thewaver/ss-utils";
 
     import { ElementObserverSvelteUtils } from "../../Abstracts/ElementObserver/ElementObserverSvelte.utils.svelte.js";
     import { MediaQueryMonitorSvelteUtils } from "../../Abstracts/MediaQueryMonitor/MediaQueryMonitorSvelte.utils.svelte.js";
@@ -13,12 +20,16 @@
     import type { MosaicProps } from "./Mosaic.types.js";
     import MosaicTile from "./MosaicTile.svelte";
 
-    let props: MosaicProps = $props();
+    let props: MosaicProps<T> = $props();
 
     const sizeAnchor = $derived(props.sizeAnchor ?? MOSAIC_DEFAULTS.sizeAnchor);
     const gap = $derived(props.gap ?? MOSAIC_DEFAULTS.gap);
     const transitionDurationMs = $derived(props.transitionDurationMs ?? MOSAIC_DEFAULTS.transitionDurationMs);
     const isWalked = $derived(props.onActivate !== undefined);
+    const isScaled = $derived((props.sizing ?? MOSAIC_DEFAULTS.sizing) === "scaled");
+    const isFitted = $derived(isScaled && (props.resizing ?? MOSAIC_DEFAULTS.resizing) === "scale");
+    const isAimedAtRoom = $derived(isScaled && props.targetAspectRatio === "container");
+    const isFillingRoom = $derived(isFitted || isAimedAtRoom);
 
     const getPrefersReducedMotion = MediaQueryMonitorSvelteUtils.createReducedMotion(
         () => transitionDurationMs <= MosaicConst.NO_TRANSITION_MS,
@@ -30,6 +41,7 @@
     let focusedSlot = $state.raw<object>();
 
     const buttonRefs = new Map<object, HTMLElement>();
+    const measuredByIndex = new SvelteMap<number, HTMLElement>();
     const slotIds = new WeakMap<object, number>();
     const assignSlots = MosaicUtils.createSlotKeeper();
 
@@ -38,41 +50,100 @@
 
     const getRootSize = ElementObserverSvelteUtils.createBorderBoxSizeObserver(() => root);
 
-    const anchoredExtent = $derived(sizeAnchor === "width" ? getRootSize().width : getRootSize().height);
+    const measuredElements = $derived(
+        isScaled ? [] : Array.from({ length: props.items.length }, (_, index) => measuredByIndex.get(index)),
+    );
 
-    const layout = $derived(
-        MosaicUtils.computeLayout({
-            sizes: props.sizes,
-            anchoredExtent,
-            sizeAnchor,
-            gap,
-            computePlacements: props.computePlacements,
+    const getMeasuredSizes = ElementObserverSvelteUtils.createBorderBoxSizeListObserver(() => measuredElements);
+
+    const sizes = $derived(
+        isScaled
+            ? props.items.map((item) => props.computeAspectRatio?.(item) ?? MosaicConst.EMPTY_SIZE)
+            : props.items.map((_, index) => getMeasuredSizes()[index] ?? MosaicConst.EMPTY_SIZE),
+    );
+
+    const packerSettings = $derived({
+        sizing: props.sizing,
+        contour: props.contour,
+        origin: props.origin,
+        targetAspectRatio: props.targetAspectRatio,
+        sizeAnchor,
+        orientation: props.orientation,
+        isReordered: props.isReordered,
+    });
+
+    let lastArrangedRoom: Size2d | undefined;
+
+    const arrangedRoom = $derived.by(() => {
+        sizes;
+        packerSettings;
+        gap;
+
+        const isFrozen = isFitted && lastArrangedRoom !== undefined && lastArrangedRoom.width > 0;
+        const room = isFrozen ? untrack(getRootSize) : getRootSize();
+
+        lastArrangedRoom = room;
+
+        return room;
+    });
+
+    const packer = $derived(
+        MosaicUtils.selectPacker({
+            ...packerSettings,
+            targetAspectRatio:
+                packerSettings.targetAspectRatio === "container" ? arrangedRoom : packerSettings.targetAspectRatio,
         }),
     );
 
-    let lastAnchoredExtent: number | undefined;
+    const layout = $derived(
+        MosaicUtils.computeLayout({
+            sizes,
+            anchoredExtent: sizeAnchor === "width" ? arrangedRoom.width : arrangedRoom.height,
+            sizeAnchor,
+            gap,
+            computePlacements: packer,
+        }),
+    );
+
+    const fit = $derived(
+        isFillingRoom ? MosaicUtils.computeFit(layout, sizeAnchor, getRootSize()) : MosaicUtils.IDENTITY_FIT,
+    );
+
+    let lastRepack: { room: Size2d; scale: number } | undefined;
 
     const isRepack = $derived.by(() => {
-        const extent = layout.anchoredExtent;
-        const isSameExtent = lastAnchoredExtent === extent;
+        const room = arrangedRoom;
+        const scale = fit.scale;
+        const isSame =
+            lastRepack !== undefined &&
+            lastRepack.room.width === room.width &&
+            lastRepack.room.height === room.height &&
+            lastRepack.scale === scale;
 
-        lastAnchoredExtent = extent;
+        lastRepack = { room, scale };
 
-        return isSameExtent;
+        return isSame;
     });
 
-    const rectByIndex = $derived(new Map(layout.placements.map((placement) => [placement.index, placement as Rect])));
+    watchChange(
+        () => isFillingRoom && getRootSize().width > 0 && getRootSize().height <= 0,
+        (isRoomFlat) => {
+            if (isRoomFlat) MosaicUtils.warnIfNoRoomHeight("Mosaic", untrack(getRootSize));
+        },
+    );
 
-    const keys = $derived(props.keys ?? props.sizes.map((_, index) => index));
+    const rectByIndex = $derived(
+        new Map(layout.placements.map((placement) => [placement.index, MosaicUtils.fitRect(placement, fit)])),
+    );
 
-    const slots = $derived(assignSlots(keys));
+    const slots = $derived(assignSlots(props.items));
 
     const indexBySlot = $derived(new Map(slots.map((slot, index) => [slot, index])));
 
     let lastSlotOrder: object[] = [];
 
     const slotOrder = $derived.by(() => {
-        const next = MosaicUtils.computeOrder(layout.placements, props.sizes.length).flatMap(
+        const next = MosaicUtils.computeOrder(layout.placements, props.items.length).flatMap(
             (index) => slots[index] ?? [],
         );
 
@@ -134,6 +205,18 @@
             };
         };
 
+    const attachMeasured =
+        (index: number): Attachment<HTMLElement> =>
+        (element) => {
+            untrack(() => measuredByIndex.set(index, element));
+
+            return () => {
+                untrack(() => {
+                    if (measuredByIndex.get(index) === element) measuredByIndex.delete(index);
+                });
+            };
+        };
+
     const focusIndex = (index: number) => {
         const slot = slots[index];
 
@@ -166,10 +249,20 @@
     };
 </script>
 
+{#snippet renderTile(index: number, state: MosaicItemState)}
+    {#if isScaled}
+        {@render props.renderItem(props.items[index], state)}
+    {:else}
+        <div {@attach attachMeasured(index)} class={styles.mosaicMeasuredItem}>
+            {@render props.renderItem(props.items[index], state)}
+        </div>
+    {/if}
+{/snippet}
+
 <div
     bind:this={root}
     class={styles.mosaicRoot}
-    style={toStyle(MosaicUtils.computeRootSize(sizeAnchor, layout.freeExtent))}
+    style={toStyle(MosaicUtils.computeRootSize(sizeAnchor, layout.freeExtent, isFillingRoom))}
     role={isWalked ? "list" : undefined}
     aria-label={isWalked ? props.ariaLabel : undefined}
     onkeydown={handleKeyDown}
@@ -179,14 +272,14 @@
         <MosaicTile
             {index}
             {readingIndex}
-            itemCount={props.sizes.length}
+            itemCount={props.items.length}
             rect={rectByIndex.get(index)}
-            isItemSized={props.isItemSized}
+            isSized={isScaled}
             {isWalked}
             isTabStop={index === rovingIndex}
             {isRepack}
             {glideDurationMs}
-            renderItem={props.renderItem}
+            {renderTile}
             attachButton={attachButton(slot)}
             onFocusSlot={() => {
                 focusedSlot = slot;

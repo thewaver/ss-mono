@@ -6,6 +6,7 @@
         SKIN_SAMPLE_SECTIONS,
         SKIN_SAMPLE_SECTION_BODY,
         SKIN_SAMPLE_SELECTED_TAB,
+        SKIN_SAMPLE_STATIC_ITEMS,
         SKIN_SAMPLE_TABS,
         SKIN_SAMPLE_TAB_PANEL,
     } from "@thewaver/ss-playground/App/Pages/AppearancePage/AppearancePage.const";
@@ -16,6 +17,7 @@
     import PageAccordionHeader from "../../StyledComponents/AccordionContent/PageAccordionHeader.svelte";
     import PageAccordionPanel from "../../StyledComponents/AccordionContent/PageAccordionPanel.svelte";
     import PageAccordionWrapper from "../../StyledComponents/AccordionContent/PageAccordionWrapper.svelte";
+    import PageSortableItemContent from "../../StyledComponents/SortableContent/PageSortableItemContent.svelte";
     import PageTabContent from "../../StyledComponents/TabContent/PageTabContent.svelte";
     import PageTabFloater from "../../StyledComponents/TabContent/PageTabFloater.svelte";
     import PageTabGutter from "../../StyledComponents/TabContent/PageTabGutter.svelte";
@@ -112,6 +114,14 @@
         <SkinBarCell state={"Without floater"}>
             <SkinListboxSample />
         </SkinBarCell>
+    </div>
+</SkinSampleColumn>
+
+<SkinSampleColumn name={"Static item"}>
+    <div class={styles.skinBarStack}>
+        {#each SKIN_SAMPLE_STATIC_ITEMS as item (item.state)}
+            <PageSortableItemContent flags={item.flags}>{item.state}</PageSortableItemContent>
+        {/each}
     </div>
 </SkinSampleColumn>
 

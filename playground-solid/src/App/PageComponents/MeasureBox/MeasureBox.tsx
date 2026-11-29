@@ -16,11 +16,13 @@ export const PageMeasureBox = (props: ParentProps<PageMeasureBoxProps>) => {
     return (
         <div
             class={styles.measureBoxRoot}
+            classList={{ [styles.measureBoxResizable]: access(props.resize) !== undefined }}
             data-measure-box
             style={{
                 width: getWidth(),
                 height: props.height && `${access(props.height)}px`,
                 padding: `${access(props.padding) ?? NO_PADDING}px`,
+                resize: access(props.resize),
             }}
         >
             {props.children}

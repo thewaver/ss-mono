@@ -19,6 +19,11 @@
                         "command": "node",
                         "args": [".claude/hooks/notify.mjs", "stop"],
                         "async": true
+                    },
+                    {
+                        "type": "command",
+                        "command": "node",
+                        "args": [".claude/hooks/notify.mjs", "guard"]
                     }
                 ]
             }

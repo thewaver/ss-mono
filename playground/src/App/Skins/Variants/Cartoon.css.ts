@@ -64,17 +64,8 @@ const SWITCH_SHELL: StyleRule = {
     ...INPUT_SHELL,
 } as const;
 
-const ACCORDION: StyleRule = {
-    border: "2px solid black",
-    backgroundColor: LEVEL.dark,
-    boxShadow: SHADOW_SMALL,
-    color: LEVEL.contrast,
-    fontSize: themeVars.fontSize.medium,
-} as const;
-
 const ITEM: StyleRule = {
     border: "2px solid transparent",
-    fontSize: themeVars.fontSize.medium,
 } as const;
 
 const ITEM_FLOATER_HOVER: StyleRule = {
@@ -98,12 +89,18 @@ const TAB_FLOATER_SELECTED: StyleRule = {
     ...ITEM_FLOATER_SELECTED,
 };
 
+const panel = (color: SkinColorFamily): StyleRule => ({
+    border: "2px solid black",
+    backgroundColor: color.dark,
+    boxShadow: SHADOW_SMALL,
+    color: color.contrast,
+});
+
 const surface = (color: SkinColorFamily): StyleRule => ({
     border: "2px solid black",
     backgroundColor: color.main,
     boxShadow: SHADOW_MEDIUM,
     color: color.contrast,
-    fontSize: themeVars.fontSize.medium,
 });
 
 SkinUtils.define(
@@ -118,7 +115,7 @@ SkinUtils.define(
             }),
         },
         accordionWrapper: {
-            ...ACCORDION,
+            ...panel(LEVEL),
         },
         button: {
             paddingInline: themeVars.spacing.double,
@@ -203,8 +200,12 @@ SkinUtils.define(
             ...ITEM_FLOATER_SELECTED,
         },
         itemStatic: {
-            ...ITEM,
-            ...ITEM_FLOATER_HOVER,
+            ...panel(LEVEL),
+            selectors: {
+                [skinSelectors.isCarried]: {
+                    ...panel(themeVars.color.primary),
+                },
+            },
         },
         pageBackground: {
             backgroundColor: themeVars.color.layers.level0.main,
@@ -215,10 +216,7 @@ SkinUtils.define(
             ...surface(LEVEL),
         },
         panel: {
-            border: `2px solid black`,
-            backgroundColor: LEVEL.dark,
-            boxShadow: SHADOW_SMALL,
-            color: LEVEL.contrast,
+            ...panel(LEVEL),
         },
         progressFill: {
             backgroundColor: themeVars.color.primary.main,

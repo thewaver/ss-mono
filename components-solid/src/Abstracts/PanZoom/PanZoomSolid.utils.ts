@@ -45,6 +45,7 @@ export namespace PanZoomSolidUtils {
 
         let jumpTo: PanZoomView | undefined;
         let lastShown: PanZoomView | undefined;
+        let lastSize = untrack(defs.getSize);
 
         onCleanup(clock.stop);
 
@@ -80,13 +81,12 @@ export namespace PanZoomSolidUtils {
         createComputed(
             on(
                 [getView, defs.getSize],
-                ([view, size], previous) => {
+                ([view, size]) => {
                     const isJump = jumpTo !== undefined && PanZoomUtils.getIsSameView(jumpTo, view);
-                    const isResize =
-                        previous !== undefined &&
-                        (previous[1].width !== size.width || previous[1].height !== size.height);
+                    const isResize = lastSize.width !== size.width || lastSize.height !== size.height;
 
                     jumpTo = undefined;
+                    lastSize = size;
 
                     if (isJump || isResize || lastShown === undefined) {
                         clock.stop();

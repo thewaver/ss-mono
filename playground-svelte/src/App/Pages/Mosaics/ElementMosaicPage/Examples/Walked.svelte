@@ -17,6 +17,7 @@
     gap={props.gap}
     sizeAnchor={props.sizeAnchor}
     transitionDurationMs={props.transitionDurationMs}
+    origin={props.origin}
     ariaLabel={"Tiles"}
     onActivate={props.onActivate}
 >

@@ -1,57 +1,43 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 
-import type { MosaicPackDefs } from "@thewaver/ss-components";
-import { IMAGE_MOSAIC_DEFAULTS, ImageMosaicStyles, ImageMosaicUtils, MosaicUtils } from "@thewaver/ss-components";
+import { ImageMosaicStyles, ImageMosaicUtils } from "@thewaver/ss-components";
 
 import { Mosaic } from "../../../Primitives/Mosaic/Mosaic";
+import type { ImageMosaicProps } from "../../../Primitives/Mosaic/Mosaic.types";
 import { useStore } from "../../../Utils/storeUtils";
-import type { ImageMosaicProps } from "./ImageMosaic.types";
 
 export const ImageMosaic = (props: ImageMosaicProps) => {
+    const { sources, renderItem, ...otherProps } = props;
+
     const [loader] = useState(ImageMosaicUtils.createSizeLoader);
 
     const sizeBySrc = useStore(loader.store);
 
     useEffect(() => loader.stop, [loader]);
 
-    useEffect(() => loader.request(props.sources), [loader, props.sources]);
+    useEffect(() => loader.request(sources), [loader, sources]);
 
-    const sizes = useMemo(() => ImageMosaicUtils.computeSizes(props.sources, sizeBySrc), [props.sources, sizeBySrc]);
+    const srcs = useMemo(() => sources.map((source) => source.src), [sources]);
 
-    const keys = useMemo(() => props.sources.map((source) => source.src), [props.sources]);
-
-    const target = ImageMosaicUtils.computeTargetAspectRatio(
-        props.targetAspectRatio ?? IMAGE_MOSAIC_DEFAULTS.targetAspectRatio,
-        props.sizeAnchor,
-    );
-
-    const computePlacements = useCallback(
-        (defs: MosaicPackDefs) => MosaicUtils.packScaled(defs, { width: target.width, height: target.height }),
-        [target.width, target.height],
-    );
+    const computeAspectRatio = useCallback((src: string) => ImageMosaicUtils.findSize(sizeBySrc, src), [sizeBySrc]);
 
     return (
         <Mosaic
-            sizeAnchor={props.sizeAnchor}
-            gap={props.gap}
-            transitionDurationMs={props.transitionDurationMs}
-            sizes={sizes}
-            keys={keys}
-            isItemSized={true}
-            computePlacements={computePlacements}
-            ariaLabel={props.ariaLabel}
-            onActivate={props.onActivate}
-            renderItem={(index, state) => {
+            {...otherProps}
+            items={srcs}
+            sizing={"scaled"}
+            computeAspectRatio={computeAspectRatio}
+            renderItem={(_, state) => {
                 const renderImage = () => (
                     <img
                         className={ImageMosaicStyles.imageMosaicImage}
-                        src={props.sources[index]?.src}
-                        alt={props.sources[index]?.alt}
+                        src={sources[state.index]?.src}
+                        alt={sources[state.index]?.alt}
                         decoding="async"
                     />
                 );
 
-                return props.renderItem ? props.renderItem(renderImage, state) : renderImage();
+                return renderItem ? renderItem(renderImage, state) : renderImage();
             }}
         />
     );

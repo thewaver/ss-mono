@@ -100,16 +100,7 @@ const SWITCH_SHELL: StyleRule = {
     ...INPUT_SHELL,
 } as const;
 
-const ACCORDION: StyleRule = {
-    backgroundColor: `color-mix(in srgb, ${LEVEL.main} 50%, transparent)`,
-    boxShadow: darkGlow(LEVEL.main, 50),
-    color: LEVEL.contrast,
-    fontSize: themeVars.fontSize.medium,
-} as const;
-
-const ITEM: StyleRule = {
-    fontSize: themeVars.fontSize.medium,
-} as const;
+const ITEM: StyleRule = {} as const;
 
 const ITEM_FLOATER_HOVER: StyleRule = {
     backgroundColor: `color-mix(in srgb, ${LEVEL.contrast} 10%, transparent)`,
@@ -129,12 +120,17 @@ const TAB_FLOATER_SELECTED: StyleRule = {
     boxShadow: lightGlow(themeVars.color.primary.main, 100),
 };
 
+const panel = (color: SkinColorFamily): StyleRule => ({
+    backgroundColor: `color-mix(in srgb, ${color.main} 50%, transparent)`,
+    boxShadow: darkGlow(color.main, 50),
+    color: color.contrast,
+});
+
 const surface = (color: SkinColorFamily): StyleRule => ({
     backgroundColor: `color-mix(in srgb, ${color.dark} 50%, transparent)`,
     backdropFilter: "blur(20px)",
     boxShadow: darkGlow(color.dark, 50),
     color: color.contrast,
-    fontSize: themeVars.fontSize.medium,
 });
 
 SkinUtils.define(
@@ -149,7 +145,7 @@ SkinUtils.define(
             }),
         },
         accordionWrapper: {
-            ...ACCORDION,
+            ...panel(LEVEL),
         },
         button: {
             paddingInline: themeVars.spacing.double,
@@ -236,8 +232,12 @@ SkinUtils.define(
             ...ITEM_FLOATER_SELECTED,
         },
         itemStatic: {
-            ...ITEM,
-            ...ITEM_FLOATER_HOVER,
+            ...panel(LEVEL),
+            selectors: {
+                [skinSelectors.isCarried]: {
+                    ...panel(themeVars.color.primary),
+                },
+            },
         },
         pageBackground: {
             backgroundColor: themeVars.color.layers.level0.light,
@@ -249,9 +249,7 @@ SkinUtils.define(
             ...surface(LEVEL),
         },
         panel: {
-            backgroundColor: `color-mix(in srgb, ${LEVEL.main} 50%, transparent)`,
-            boxShadow: darkGlow(LEVEL.main, 50),
-            color: LEVEL.contrast,
+            ...panel(LEVEL),
         },
         progressFill: {
             backgroundColor: themeVars.color.primary.main,

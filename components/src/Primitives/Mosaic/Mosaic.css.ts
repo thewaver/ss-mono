@@ -23,3 +23,7 @@ export const mosaicTileButton = style({
 globalStyle(`${mosaicTileButton} > *`, {
     gridArea: "1 / 1",
 });
+
+export const mosaicMeasuredItem = style({
+    width: "max-content",
+});

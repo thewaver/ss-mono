@@ -15,6 +15,7 @@ export const WalkedExample = (props: Props) => {
             gap={props.gap}
             sizeAnchor={props.sizeAnchor}
             transitionDurationMs={props.transitionDurationMs}
+            origin={props.origin}
             ariaLabel={"Tiles"}
             onActivate={props.onActivate}
             renderItem={(item, state) => (

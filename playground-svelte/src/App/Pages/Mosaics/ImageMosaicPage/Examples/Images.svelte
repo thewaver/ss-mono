@@ -12,7 +12,7 @@
     let { shapeKey, isDecorated, ...otherProps }: Props = $props();
 </script>
 
-<ImageMosaic {...otherProps} targetAspectRatio={MosaicImages.SAMPLE_SHAPES[shapeKey]}>
+<ImageMosaic {...otherProps} targetAspectRatio={MosaicImages.SAMPLE_TARGETS[shapeKey]}>
     {#snippet renderItem(renderImage, state)}
         {#if isDecorated}
             <PageMosaicLink href={MOSAIC_ROUTE} caption={`${state.readingIndex + 1} of ${state.itemCount}`}>

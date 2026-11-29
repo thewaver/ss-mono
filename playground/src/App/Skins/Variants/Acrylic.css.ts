@@ -78,17 +78,8 @@ const SWITCH_SHELL: StyleRule = {
     ...INPUT_SHELL,
 } as const;
 
-const ACCORDION: StyleRule = {
-    backgroundImage: `linear-gradient(to bottom, color-mix(in srgb, ${LEVEL.dark} 50%, transparent), color-mix(in srgb, ${LEVEL.light} 25%, transparent))`,
-    borderRadius: themeVars.borderRadius.half,
-    boxShadow: SHADOW_SMALL,
-    color: LEVEL.contrast,
-    fontSize: themeVars.fontSize.medium,
-} as const;
-
 const ITEM: StyleRule = {
     borderRadius: themeVars.borderRadius.half,
-    fontSize: themeVars.fontSize.medium,
 } as const;
 
 const ITEM_FLOATER_HOVER: StyleRule = {
@@ -119,13 +110,19 @@ const TAB_FLOATER_SELECTED_VERT: StyleRule = {
     borderInlineStart: `2px solid ${themeVars.color.primary.main}`,
 };
 
+const panel = (color: SkinColorFamily): StyleRule => ({
+    backgroundImage: `linear-gradient(to bottom, color-mix(in srgb, ${color.dark} 50%, transparent), color-mix(in srgb, ${color.light} 25%, transparent))`,
+    borderRadius: themeVars.borderRadius.half,
+    boxShadow: SHADOW_SMALL,
+    color: color.contrast,
+});
+
 const surface = (color: SkinColorFamily): StyleRule => ({
     ...sheenFromColorString(LEVEL.main, 25),
     backdropFilter: "blur(20px)",
     borderRadius: themeVars.borderRadius.half,
     boxShadow: SHADOW_MEDIUM,
     color: color.contrast,
-    fontSize: themeVars.fontSize.medium,
 });
 
 SkinUtils.define(
@@ -140,7 +137,7 @@ SkinUtils.define(
             }),
         },
         accordionWrapper: {
-            ...ACCORDION,
+            ...panel(LEVEL),
         },
         button: {
             ...sheenFromColorSet(themeVars.color.primary, 100),
@@ -228,8 +225,12 @@ SkinUtils.define(
             ...ITEM_FLOATER_SELECTED,
         },
         itemStatic: {
-            ...ITEM,
-            ...ITEM_FLOATER_HOVER,
+            ...panel(LEVEL),
+            selectors: {
+                [skinSelectors.isCarried]: {
+                    ...panel(themeVars.color.primary),
+                },
+            },
         },
         pageBackground: {
             backgroundColor: themeVars.color.layers.level0.light,
@@ -240,9 +241,7 @@ SkinUtils.define(
             ...surface(LEVEL),
         },
         panel: {
-            backgroundImage: `linear-gradient(to bottom, color-mix(in srgb, ${LEVEL.dark} 50%, transparent), color-mix(in srgb, ${LEVEL.light} 25%, transparent))`,
-            boxShadow: SHADOW_SMALL,
-            color: LEVEL.contrast,
+            ...panel(LEVEL),
         },
         progressFill: {
             ...sheenFromColorSet(themeVars.color.primary, 100),

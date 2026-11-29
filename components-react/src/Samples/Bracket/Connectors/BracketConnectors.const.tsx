@@ -1,5 +1,5 @@
 import {
-    type BracketConnectorDefs,
+    type BracketConnectorLine,
     type BracketConnectorPaintDefs,
     BracketConnectorPaths,
 } from "@thewaver/ss-components";
@@ -21,7 +21,7 @@ const getGradient = (paint: BracketConnectorPaintDefs) => (
 );
 
 const strokeOnly =
-    (build: (defs: BracketConnectorDefs, radius: number) => string): BracketConnectorFn =>
+    (build: (defs: BracketConnectorLine, radius: number) => string): BracketConnectorFn =>
     (paint) => (
         <g>
             <defs>{getGradient(paint)}</defs>

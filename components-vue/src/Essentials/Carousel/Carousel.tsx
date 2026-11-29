@@ -471,7 +471,14 @@ export const Carousel = defineComponent(
                     aria-roledescription={props.roleDescription ?? CAROUSEL_DEFAULTS.roleDescription}
                     aria-label={props.ariaLabel}
                 >
-                    <div ref={viewportRef} class={CarouselStyles.carouselViewport} onClick={handleViewportClick}>
+                    <div
+                        ref={viewportRef}
+                        class={[
+                            CarouselStyles.carouselViewport,
+                            CarouselStyles.carouselViewportOrientationVariants[getOrientation()],
+                        ].join(" ")}
+                        onClick={handleViewportClick}
+                    >
                         {Array.from({ length: ringCount.value }, (_, place) => renderSlide(place)).filter(
                             (slide) => slide !== undefined,
                         )}

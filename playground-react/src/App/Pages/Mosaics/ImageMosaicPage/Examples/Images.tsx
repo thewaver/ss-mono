@@ -14,9 +14,9 @@ export const ImagesExample = (props: Props) => {
     return (
         <ImageMosaic
             {...otherProps}
-            targetAspectRatio={MosaicImages.SAMPLE_SHAPES[props.shapeKey]}
+            targetAspectRatio={MosaicImages.SAMPLE_TARGETS[shapeKey]}
             renderItem={(renderImage, state) =>
-                props.isDecorated ? (
+                isDecorated ? (
                     <PageMosaicLink href={MOSAIC_ROUTE} caption={`${state.readingIndex + 1} of ${state.itemCount}`}>
                         {renderImage()}
                     </PageMosaicLink>

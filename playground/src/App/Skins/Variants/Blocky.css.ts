@@ -80,14 +80,7 @@ const SWITCH_SHELL: StyleRule = {
     ...INPUT_SHELL,
 } as const;
 
-const ACCORDION: StyleRule = {
-    ...blockRaised(LEVEL),
-    fontSize: themeVars.fontSize.medium,
-} as const;
-
-const ITEM: StyleRule = {
-    fontSize: themeVars.fontSize.medium,
-} as const;
+const ITEM: StyleRule = {} as const;
 
 const ITEM_FLOATER_HOVER: StyleRule = {
     ...blockRaised(LEVEL),
@@ -104,6 +97,10 @@ const TAB_FLOATER_HOVER: StyleRule = {
 const TAB_FLOATER_SELECTED: StyleRule = {
     ...ITEM_FLOATER_SELECTED,
 };
+
+const panel = (color: SkinColorFamily): StyleRule => ({
+    ...blockRaised(color),
+});
 
 const surface = (color: SkinColorFamily): StyleRule => ({
     ...blockRaised(color, OUTSET_SHADOW),
@@ -122,7 +119,7 @@ SkinUtils.define(
             }),
         },
         accordionWrapper: {
-            ...ACCORDION,
+            ...panel(LEVEL),
         },
         button: {
             ...blockRaised(themeVars.color.primary),
@@ -208,8 +205,12 @@ SkinUtils.define(
             ...ITEM_FLOATER_SELECTED,
         },
         itemStatic: {
-            ...ITEM,
-            ...ITEM_FLOATER_HOVER,
+            ...panel(LEVEL),
+            selectors: {
+                [skinSelectors.isCarried]: {
+                    ...panel(themeVars.color.primary),
+                },
+            },
         },
         pageBackground: {
             backgroundColor: themeVars.color.layers.level0.main,
@@ -220,7 +221,7 @@ SkinUtils.define(
             ...surface(LEVEL),
         },
         panel: {
-            ...blockRaised(LEVEL),
+            ...panel(LEVEL),
         },
         progressFill: {
             ...blockRaised(themeVars.color.primary),

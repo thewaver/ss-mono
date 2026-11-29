@@ -27,8 +27,6 @@ export const sortableItemContent = style([
                 cursor: "grabbing",
             },
             [`&.${disabled}`]: {
-                filter: themeVars.disabled.filter,
-                opacity: themeVars.disabled.opacity,
                 cursor: "default",
             },
         },

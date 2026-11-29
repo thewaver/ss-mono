@@ -2,8 +2,8 @@ import type { MosaicItemState } from "@thewaver/ss-components";
 
 export type BasePageMosaicTileValues = {
     state: MosaicItemState;
-    width: number;
-    height: number;
+    width?: number;
+    height?: number;
 };
 
 export type BasePageMosaicTileProps = BasePageMosaicTileValues;

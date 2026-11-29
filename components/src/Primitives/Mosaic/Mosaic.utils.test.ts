@@ -169,7 +169,7 @@ const SCALED_GAP = 12;
 const SQUARE: Size2d = { width: 1, height: 1 };
 
 const scale = (targetAspectRatio: Size2d, sizes = RATIOS, anchoredExtent = ANCHORED_EXTENT, gap = SCALED_GAP) =>
-    MosaicUtils.packScaled({ sizes, anchoredExtent, gap }, targetAspectRatio);
+    MosaicUtils.packStretchedRows({ sizes, anchoredExtent, gap }, targetAspectRatio);
 
 const rowsOf = (placements: MosaicPlacement[]) => {
     const byTop = new Map<number, MosaicPlacement[]>();
@@ -183,7 +183,7 @@ const rowsOf = (placements: MosaicPlacement[]) => {
     return [...byTop.values()];
 };
 
-describe("packScaled", () => {
+describe("packStretchedRows", () => {
     it("gives a lone pair a row each when a square is what was asked for", () => {
         const packed = scale(
             SQUARE,

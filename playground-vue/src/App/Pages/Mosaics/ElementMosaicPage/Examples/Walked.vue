@@ -18,6 +18,7 @@ const getGrowth = (name: string) => (props.pickedNames.includes(name) ? PICKED_G
         :gap="gap"
         :size-anchor="sizeAnchor"
         :transition-duration-ms="transitionDurationMs"
+        :origin="origin"
         ariaLabel="Tiles"
         @activate="props.onActivate"
     >

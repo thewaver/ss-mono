@@ -63,17 +63,8 @@ const SWITCH_SHELL: StyleRule = {
     backgroundColor: LEVEL.dark,
 } as const;
 
-const ACCORDION: StyleRule = {
-    borderRadius: themeVars.borderRadius.half,
-    backgroundColor: LEVEL.dark,
-    boxShadow: SHADOW_SMALL,
-    color: LEVEL.contrast,
-    fontSize: themeVars.fontSize.medium,
-} as const;
-
 const ITEM: StyleRule = {
     borderRadius: themeVars.borderRadius.half,
-    fontSize: themeVars.fontSize.medium,
 } as const;
 
 const ITEM_FLOATER_HOVER: StyleRule = {
@@ -104,12 +95,18 @@ const TAB_FLOATER_SELECTED_VERT: StyleRule = {
     borderInlineStart: `2px solid ${themeVars.color.primary.main}`,
 };
 
+const panel = (color: SkinColorFamily): StyleRule => ({
+    borderRadius: themeVars.borderRadius.half,
+    backgroundColor: color.dark,
+    boxShadow: SHADOW_SMALL,
+    color: color.contrast,
+});
+
 const surface = (color: SkinColorFamily): StyleRule => ({
     borderRadius: themeVars.borderRadius.half,
     backgroundColor: color.main,
     boxShadow: SHADOW_MEDIUM,
     color: color.contrast,
-    fontSize: themeVars.fontSize.medium,
 });
 
 SkinUtils.define(
@@ -124,7 +121,7 @@ SkinUtils.define(
             }),
         },
         accordionWrapper: {
-            ...ACCORDION,
+            ...panel(LEVEL),
         },
         button: {
             borderRadius: SkinUtils.PILL_RADIUS,
@@ -212,8 +209,12 @@ SkinUtils.define(
             ...ITEM_FLOATER_SELECTED,
         },
         itemStatic: {
-            ...ITEM,
-            ...ITEM_FLOATER_HOVER,
+            ...panel(LEVEL),
+            selectors: {
+                [skinSelectors.isCarried]: {
+                    ...panel(themeVars.color.primary),
+                },
+            },
         },
         pageBackground: {
             backgroundColor: themeVars.color.layers.level0.main,
@@ -223,10 +224,7 @@ SkinUtils.define(
             ...surface(LEVEL),
         },
         panel: {
-            borderRadius: themeVars.borderRadius.half,
-            backgroundColor: LEVEL.dark,
-            boxShadow: SHADOW_SMALL,
-            color: LEVEL.contrast,
+            ...panel(LEVEL),
         },
         progressFill: {
             borderRadius: SkinUtils.PILL_RADIUS,

@@ -265,6 +265,7 @@ several — **and its heading is added here in the same edit.**
 - `Carousel`: too few slides are repeated, as far as the rule says it reaches
 - One index wrapper, under the name that was already published
 - `Carousel`'s Docs page: one shared bar, one picker for the looks, and no rule written by hand
+- `Carousel`: a slide's paint is never clipped by a setting the consumer must keep in step
 
 **[`Carrier.md`](decisions/Carrier.md)**
 
@@ -545,6 +546,13 @@ several — **and its heading is added here in the same edit.**
 - `Mosaic`: a re-pack glides through the Web Animations API, and a resize does not
 - `Mosaic`: tiles are keyed by identity, and duplicate keys are counted rather than merged
 - `Mosaic`: the keyboard walk is opt-in, named, and follows what the eye sees
+- `Mosaic`: sizing is a prop of one base, with `ElementMosaic` and `ImageMosaic` as thin presets on it
+- `Mosaic`: fixed tiles grow outward from an origin, through one packer for every origin
+- `Mosaic`: scaled tiles fill a rectangle or leave a ragged edge
+- `Mosaic`: rows or columns, and ragged lines may take tiles out of order
+- `Mosaic`: a collage fills a rectangle with no holes by giving every tile its own size
+- `Mosaic`: `resizing: "scale"` fits the finished arrangement to the room instead of packing again
+- `Mosaic`: `targetAspectRatio: "container"` aims at the shape of the room
 
 **[`MultiSelect.md`](decisions/MultiSelect.md)**
 
@@ -608,6 +616,11 @@ several — **and its heading is added here in the same edit.**
 - `PatchBoard`: snapping is a spot-to-spot function, and an arrow key goes to the next snapped spot
 - `PatchBoard`: refusing loops is a helper for `computeCanLink`, not a board rule
 - `PatchBoard`: boards that share a `groupId` pass nodes between them, landing where they were held
+
+**[`Pathways.md`](decisions/Pathways.md)**
+
+- `Pathways`: rows of nodes whose paths split and merge, as its own component rather than an extended `Bracket`
+- `Pathways`: what it shares with `Bracket`, and how the keyboard treats a node that turns disabled under focus
 
 **[`Placement.md`](decisions/Placement.md)**
 

@@ -320,3 +320,15 @@ frame. Looping and autoplay are one example, at the user's request, so turning l
 the last slide; its Looping knob starts on, since looping is what the section shows (see _"A section's knob starts
 on the behavior the section is about"_). The bar's `isDisabled` became optional, so only Basic, the one example with a
 Disabled knob, passes it.
+
+### `Carousel`: a slide's paint is never clipped by a setting the consumer must keep in step
+
+The user's ruling, after a `bleed` prop was offered so slides with a shadow would not be cut at the box's edge: **never
+suggest it again.** A style has to just work. A consumer who adds a shadow to a slide should see it drawn with no further
+step, and should not have to describe the same shadow a second time to the carousel, where the two can drift apart. The
+general rule is `conventions.md`'s _"Paint that reaches past a box is never given a hand-set margin"_.
+
+**So the slide box clips only along the way the carousel runs**, with `overflow-x: clip` or `overflow-y: clip` by
+orientation. `hidden` on one axis is not an option: it turns `visible` on the other axis into `auto` (CSS Overflow 3,
+§3.1), where `clip` leaves it visible. The cost accepted is that looks which reach across the run — a drum face drawn
+larger as it nears the viewer, the folders rising behind — now show past the box rather than being cut at it.

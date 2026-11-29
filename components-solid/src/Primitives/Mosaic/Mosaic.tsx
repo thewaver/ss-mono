@@ -1,15 +1,25 @@
-import { For, createComputed, createEffect, createMemo, createSignal, on, onCleanup, untrack } from "solid-js";
+import {
+    type Accessor,
+    For,
+    createComputed,
+    createEffect,
+    createMemo,
+    createSignal,
+    on,
+    onCleanup,
+    untrack,
+} from "solid-js";
 
 import { MOSAIC_DEFAULTS, MosaicUtils, NavigatorUtils, MosaicStyles as styles } from "@thewaver/ss-components";
 import { MosaicConst } from "@thewaver/ss-components/internal";
-import { ObjectUtils, type Rect } from "@thewaver/ss-utils";
+import { ObjectUtils, type Rect, type Size2d } from "@thewaver/ss-utils";
 
 import { ElementObserverSolidUtils } from "../../Abstracts/ElementObserver/ElementObserverSolid.utils";
 import { MediaQueryMonitorSolidUtils } from "../../Abstracts/MediaQueryMonitor/MediaQueryMonitorSolid.utils";
 import { access } from "../../Utils/propUtils";
 import type { MosaicProps } from "./MosaicSolid.types";
 
-export const Mosaic = (props: MosaicProps) => {
+export const Mosaic = <T,>(props: MosaicProps<T>) => {
     const getSizeAnchor = createMemo(() => access(props.sizeAnchor) ?? MOSAIC_DEFAULTS.sizeAnchor);
 
     const getGap = createMemo(() => access(props.gap) ?? MOSAIC_DEFAULTS.gap);
@@ -17,6 +27,8 @@ export const Mosaic = (props: MosaicProps) => {
     const getTransitionDurationMs = createMemo(
         () => access(props.transitionDurationMs) ?? MOSAIC_DEFAULTS.transitionDurationMs,
     );
+
+    const getIsScaled = createMemo(() => (access(props.sizing) ?? MOSAIC_DEFAULTS.sizing) === "scaled");
 
     const getPrefersReducedMotion = MediaQueryMonitorSolidUtils.createReducedMotion(
         () => getTransitionDurationMs() <= MosaicConst.NO_TRANSITION_MS,
@@ -29,6 +41,7 @@ export const Mosaic = (props: MosaicProps) => {
 
     const [getRootRef, setRootRef] = createSignal<HTMLElement>();
     const [getFocusedSlot, setFocusedSlot] = createSignal<object>();
+    const [getMeasuredElements, setMeasuredElements] = createSignal(new Map<HTMLElement, Accessor<number>>());
 
     const buttonRefs = new Map<object, HTMLElement>();
 
@@ -38,38 +51,121 @@ export const Mosaic = (props: MosaicProps) => {
 
     const getRootSize = ElementObserverSolidUtils.createBorderBoxSizeObserver(getRootRef);
 
-    const getAnchoredExtent = createMemo(() =>
-        getSizeAnchor() === "width" ? getRootSize().width : getRootSize().height,
+    const getMeasuredRefs = createMemo(() => {
+        const refs: Array<HTMLElement | undefined> = [];
+
+        for (const [element, getIndex] of getMeasuredElements()) refs[getIndex()] = element;
+
+        return refs;
+    });
+
+    const getMeasuredSizes = ElementObserverSolidUtils.createBorderBoxSizeListObserver(getMeasuredRefs);
+
+    const getSizes = createMemo(() => {
+        const items = access(props.items);
+        const measured = getMeasuredSizes();
+
+        if (!getIsScaled()) return items.map((_, index) => measured[index] ?? MosaicConst.EMPTY_SIZE);
+
+        return items.map((item) => props.computeAspectRatio?.(item) ?? MosaicConst.EMPTY_SIZE);
+    });
+
+    const getPackerSettings = createMemo(() => ({
+        sizing: access(props.sizing),
+        contour: access(props.contour),
+        origin: access(props.origin),
+        targetAspectRatio: access(props.targetAspectRatio),
+        sizeAnchor: getSizeAnchor(),
+        orientation: access(props.orientation),
+        isReordered: access(props.isReordered),
+    }));
+
+    const getIsFitted = createMemo(
+        () => getIsScaled() && (access(props.resizing) ?? MOSAIC_DEFAULTS.resizing) === "scale",
     );
+
+    const getIsAimedAtRoom = createMemo(() => getIsScaled() && access(props.targetAspectRatio) === "container");
+
+    const getIsFillingRoom = () => getIsFitted() || getIsAimedAtRoom();
+
+    const getArrangedRoom = createMemo<Size2d | undefined>((previous) => {
+        getSizes();
+        getPackerSettings();
+        getGap();
+
+        const isFrozen = getIsFitted() && previous !== undefined && previous.width > 0;
+
+        return isFrozen ? untrack(getRootSize) : getRootSize();
+    });
+
+    const getArrangedExtent = () => {
+        const room = getArrangedRoom();
+
+        if (room === undefined) return 0;
+
+        return getSizeAnchor() === "width" ? room.width : room.height;
+    };
+
+    const getPacker = createMemo(() => {
+        const settings = getPackerSettings();
+        const room = getArrangedRoom();
+
+        return MosaicUtils.selectPacker({
+            ...settings,
+            targetAspectRatio: settings.targetAspectRatio === "container" ? room : settings.targetAspectRatio,
+        });
+    });
 
     const getLayout = createMemo(() =>
         MosaicUtils.computeLayout({
-            sizes: access(props.sizes),
-            anchoredExtent: getAnchoredExtent(),
+            sizes: getSizes(),
+            anchoredExtent: getArrangedExtent(),
             sizeAnchor: getSizeAnchor(),
             gap: getGap(),
-            computePlacements: props.computePlacements,
+            computePlacements: getPacker(),
         }),
     );
 
-    const getRepack = createMemo<{ anchoredExtent: number; isRepack: boolean } | undefined>((previous) => {
-        const anchoredExtent = getLayout().anchoredExtent;
-
-        return { anchoredExtent, isRepack: previous?.anchoredExtent === anchoredExtent };
-    });
-
-    const getRectByIndex = createMemo(
-        () => new Map(getLayout().placements.map((placement) => [placement.index, placement as Rect])),
+    const getFit = createMemo(() =>
+        getIsFillingRoom()
+            ? MosaicUtils.computeFit(getLayout(), getSizeAnchor(), getRootSize())
+            : MosaicUtils.IDENTITY_FIT,
     );
 
-    const getKeys = createMemo(() => access(props.keys) ?? access(props.sizes).map((_, index) => index));
+    createEffect(
+        on(
+            () => getIsFillingRoom() && getRootSize().width > 0 && getRootSize().height <= 0,
+            (isRoomFlat) => {
+                if (isRoomFlat) MosaicUtils.warnIfNoRoomHeight("Mosaic", untrack(getRootSize));
+            },
+        ),
+    );
 
-    const getSlots = createMemo(() => assignSlots(getKeys()));
+    const getRepack = createMemo<{ room: Size2d | undefined; scale: number; isRepack: boolean } | undefined>(
+        (previous) => {
+            getLayout();
+
+            const room = getArrangedRoom();
+            const scale = getFit().scale;
+            const isSameRoom = previous?.room?.width === room?.width && previous?.room?.height === room?.height;
+
+            return { room, scale, isRepack: isSameRoom && previous?.scale === scale };
+        },
+    );
+
+    const getRectByIndex = createMemo(
+        () =>
+            new Map(
+                getLayout().placements.map((placement) => [placement.index, MosaicUtils.fitRect(placement, getFit())]),
+            ),
+    );
+
+    const getSlots = createMemo(() => assignSlots(access(props.items)));
 
     const getIndexBySlot = createMemo(() => new Map(getSlots().map((slot, index) => [slot, index])));
 
     const getOrder = createMemo<number[], undefined>(
-        () => MosaicUtils.computeOrder(getLayout().placements, access(props.sizes).length),
+        () => MosaicUtils.computeOrder(getLayout().placements, getSizes().length),
         undefined,
         { equals: ObjectUtils.isSameArray },
     );
@@ -111,6 +207,20 @@ export const Mosaic = (props: MosaicProps) => {
         ),
     );
 
+    const addMeasuredElement = (element: HTMLElement, getIndex: Accessor<number>) => {
+        setMeasuredElements((elements) => new Map(elements).set(element, getIndex));
+
+        onCleanup(() => {
+            setMeasuredElements((elements) => {
+                const next = new Map(elements);
+
+                next.delete(element);
+
+                return next;
+            });
+        });
+    };
+
     const focusIndex = (index: number) => {
         const slot = getSlots()[index];
 
@@ -150,7 +260,7 @@ export const Mosaic = (props: MosaicProps) => {
         <div
             ref={setRootRef}
             class={styles.mosaicRoot}
-            style={MosaicUtils.computeRootSize(getSizeAnchor(), getLayout().freeExtent)}
+            style={MosaicUtils.computeRootSize(getSizeAnchor(), getLayout().freeExtent, getIsFillingRoom())}
             role={getIsWalked() ? "list" : undefined}
             aria-label={getIsWalked() ? access(props.ariaLabel) : undefined}
             onKeyDown={(e) => handleKeyDown(e)}
@@ -173,7 +283,7 @@ export const Mosaic = (props: MosaicProps) => {
                             glide,
                             from,
                             to,
-                            isSized: access(props.isItemSized),
+                            isSized: getIsScaled(),
                             durationMs: getGlideDurationMs(),
                             isRepack: getRepack()?.isRepack ?? false,
                         });
@@ -206,15 +316,29 @@ export const Mosaic = (props: MosaicProps) => {
                         buttonRefs.delete(slot);
                     });
 
-                    const getContent = createMemo(() =>
-                        props.renderItem(getIndex, () => ({
-                            index: getIndex(),
-                            readingIndex: getReadingIndex(),
-                            itemCount: access(props.sizes).length,
-                            rect: getRect(),
-                            isFocusVisible: getIsFocusVisible(),
-                        })),
-                    );
+                    const getContent = createMemo(() => {
+                        const content = props.renderItem(
+                            () => access(props.items)[getIndex()],
+                            () => ({
+                                index: getIndex(),
+                                readingIndex: getReadingIndex(),
+                                itemCount: getSizes().length,
+                                rect: getRect(),
+                                isFocusVisible: getIsFocusVisible(),
+                            }),
+                        );
+
+                        return getIsScaled() ? (
+                            content
+                        ) : (
+                            <div
+                                ref={(element) => addMeasuredElement(element, getIndex)}
+                                class={styles.mosaicMeasuredItem}
+                            >
+                                {content}
+                            </div>
+                        );
+                    });
 
                     return (
                         <div
@@ -222,8 +346,8 @@ export const Mosaic = (props: MosaicProps) => {
                                 tileRef = element;
                             }}
                             class={styles.mosaicItem}
-                            classList={{ [styles.mosaicSizedItem]: access(props.isItemSized) }}
-                            style={MosaicUtils.computeTileStyle(getRect(), getIsPlaced(), access(props.isItemSized))}
+                            classList={{ [styles.mosaicSizedItem]: getIsScaled() }}
+                            style={MosaicUtils.computeTileStyle(getRect(), getIsPlaced(), getIsScaled())}
                             role={getIsWalked() ? "listitem" : undefined}
                         >
                             {getIsWalked() ? (

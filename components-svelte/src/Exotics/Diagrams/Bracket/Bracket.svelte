@@ -206,8 +206,10 @@
     const stops = $derived(layout.placements.filter((placement) => !placement.isDisabled));
     const rovingId = $derived(BracketUtils.resolveRovingId(stops, lastFocusedId));
 
-    const getIsNode = (eventTarget: EventTarget | null) =>
-        [...nodeRefs.values()].some((element) => element === eventTarget);
+    const findNodeId = (eventTarget: EventTarget | null) =>
+        [...nodeRefs.entries()].find(([, element]) => element === eventTarget)?.[0];
+
+    const getIsNode = (eventTarget: EventTarget | null) => findNodeId(eventTarget) !== undefined;
 
     const showFamilyOf = (id: string) => {
         const familyAnchorId = BracketUtils.getFamilyAnchorId(id);
@@ -250,11 +252,14 @@
     };
 
     const handleKeyDown = (e: KeyboardEvent) => {
-        if (rovingId === undefined || !getIsNode(e.target) || NavigatorUtils.getHasCommandModifier(e)) return;
+        const from = placementById.get(findNodeId(e.target) ?? "");
+
+        if (from === undefined || NavigatorUtils.getHasCommandModifier(e)) return;
 
         if (NavigatorUtils.getIsActivationKey(e.key)) {
             e.preventDefault();
-            activate(rovingId);
+
+            if (!from.isDisabled) activate(from.id);
 
             return;
         }
@@ -263,7 +268,7 @@
 
         if (step === undefined) return;
 
-        const next = BracketUtils.computeStepId(step, rovingId, stops);
+        const next = BracketUtils.computeStepId(step, from.id, BracketUtils.getStepStops(stops, from));
 
         if (next === undefined) return;
 
@@ -303,13 +308,16 @@
                 })}
             class={styles.bracketNode}
             role="button"
-            tabindex={isNodeDisabled ? undefined : id === rovingId ? 0 : -1}
+            tabindex={id === rovingId ? 0 : -1}
             aria-disabled={isNodeDisabled || undefined}
             onfocus={() => {
                 showFamilyOf(id);
                 lastFocusedId = id;
                 hasFocus = true;
                 revealNode(id);
+            }}
+            onmousedown={(e) => {
+                if (isNodeDisabled) e.preventDefault();
             }}
             onblur={(e) => {
                 if (getIsNode(e.relatedTarget)) return;

@@ -1,6 +1,16 @@
-import type { Rect, Size2d } from "@thewaver/ss-utils";
+import type { Point2d, Rect, Size2d } from "@thewaver/ss-utils";
 
 export type MosaicSizeAnchor = "width" | "height";
+
+export type MosaicSizing = "fixed" | "scaled";
+
+export type MosaicContour = "rectangle" | "ragged" | "collage";
+
+export type MosaicResizing = "rearrange" | "scale";
+
+export type MosaicTargetAspectRatio = Size2d | "container";
+
+export type MosaicOrientation = "horizontal" | "vertical";
 
 export type MosaicStep = "previous" | "next" | "up" | "down" | "first" | "last";
 
@@ -52,6 +62,15 @@ export type MosaicImageSource = {
     alt: string;
 };
 
+export type MosaicFit = {
+    /** How much every box is scaled by. */
+    scale: number;
+    /** How far every box is moved right after scaling. */
+    x: number;
+    /** How far every box is moved down after scaling. */
+    y: number;
+};
+
 export type MosaicLayout = {
     placements: MosaicPlacement[];
     freeExtent: number;
@@ -80,29 +99,131 @@ export type BaseMosaicWalkProps<TLabel = string> =
           onActivate?: undefined;
       };
 
-export type BaseMosaicValues = MosaicState & {
+export type MosaicContourProps =
+    | {
+          /**
+           * The edge a mosaic of scaled tiles comes out with. `"rectangle"`, the default, stretches every row to fill
+           * the fixed side, so the mosaic is a clean rectangle and the tiles take whatever size that costs.
+           * `"ragged"` gives every row one thickness and leaves each as long as its tiles make it, so the inside has
+           * no holes and the edge along the fixed side is uneven. `"collage"` gives every tile its own size so that
+           * together they fill a rectangle with no holes and no rows.
+           */
+          contour?: "rectangle";
+          /** Only with a ragged contour; a row that fills the fixed side has no room to be placed in. */
+          origin?: undefined;
+          /**
+           * Which way the stretched lines run: `"horizontal"` lays rows, `"vertical"` lays columns. Left out, they run along the
+           * fixed side — rows with the width fixed, columns with the height fixed. Run the other way, they stack along
+           * the fixed side, and their length comes from the target shape.
+           */
+          orientation?: MosaicOrientation;
+          /** Only with a ragged contour; a stretched line has no room for anything else. */
+          isReordered?: undefined;
+      }
+    | {
+          /** Leaves every row or column as long as its tiles make it, so its far edge is uneven. */
+          contour: "ragged";
+          /**
+           * Where each row or column lines up in the room it leaves, as a share: `0` flush with its start, `0.5`
+           * centered, `1` flush with its end. Only the share along the lines is read — `x` for rows, `y` for
+           * columns — since the lines stack against each other with no room between them. Values outside 0 to 1 are
+           * held to it. Left out, the start.
+           */
+          origin?: Point2d;
+          /**
+           * Which way the lines run: `"horizontal"` lays rows, `"vertical"` lays columns. Left out, they run along the
+           * fixed side — rows with the width fixed, columns with the height fixed. Run the other way, they stack along
+           * the fixed side, and their length comes from the target shape.
+           */
+          orientation?: MosaicOrientation;
+          /**
+           * Whether a tile may go into an earlier line that still has room for it, which fills short lines at the cost
+           * of the order the items were given in; the reading order then follows the new arrangement. Left out, tiles
+           * keep their order and a line closes as soon as the next one does not fit.
+           */
+          isReordered?: boolean;
+      }
+    | {
+          /**
+           * Gives every tile its own size, so that together they fill a rectangle with no holes: tiles are split into
+           * nested groups laid side by side or one above the other, and each group's tiles are sized to share its
+           * room exactly. Tiles keep their shapes, but two of the same shape may come out very different sizes.
+           */
+          contour: "collage";
+          /** Only with a ragged contour; a collage has no room left over to place anything in. */
+          origin?: undefined;
+          /** Only with a rectangle or ragged contour; a collage nests both directions. */
+          orientation?: undefined;
+          /** Only with a ragged contour; a collage keeps the order the items were given in. */
+          isReordered?: undefined;
+      };
+
+export type MosaicFixedSizingProps = {
     /**
-     * Whether the tiles have sizes of their own that the packing has to honor, rather than being given whatever
-     * shape is left.
+     * Whether tiles keep their own size or only their shape. `"fixed"`, the default, measures each tile as it
+     * renders and packs it at that size, leaving holes where nothing fits. `"scaled"` takes each tile's shape
+     * from `computeAspectRatio` and resizes the tiles to pack them.
      */
-    isItemSized: boolean;
-    /** The size of each tile, where they have their own. */
-    sizes: Size2d[];
+    sizing?: "fixed";
     /**
-     * What each tile is, in the order the items were given. A tile keeps its element for as long as its key
-     * is in the list, so taking one out moves the others rather than handing each the next one's contents.
-     * Left out, a tile is known by its position.
+     * The point the packing grows outward from, as a share of the mosaic's width and height: `{ x: 0, y: 0 }`
+     * is the top left, `{ x: 0.5, y: 0.5 }` the center, `{ x: 1, y: 1 }` the bottom right. Each tile goes into
+     * the free place nearest it, tallest first, so the large tiles gather there and holes are pushed out to
+     * the edges. Along the fixed side the share is a point on it; along the other it is how much of the mosaic
+     * ends up before the point rather than after it. Values outside 0 to 1 are held to it. Left out, the top
+     * left.
      */
-    keys?: unknown[];
-    /** Names the mosaic, when it is walked by the arrow keys. */
-    ariaLabel?: string;
+    origin?: Point2d;
+    /** Only with scaled tiles. */
+    computeAspectRatio?: undefined;
+    /** Only with scaled tiles. */
+    targetAspectRatio?: undefined;
+    /** Only with scaled tiles; fixed tiles leave whatever edge their sizes make. */
+    contour?: undefined;
+    /** Only with scaled tiles in rows or columns. */
+    orientation?: undefined;
+    /** Only with scaled tiles in ragged rows or columns. */
+    isReordered?: undefined;
+    /** Only with scaled tiles; fixed tiles keep their own size whatever the room. */
+    resizing?: undefined;
 };
 
-export type BaseMosaicCbs = {
-    /** Packs the tiles, answering with a rectangle each. */
-    computePlacements: (defs: MosaicPackDefs) => MosaicPlacement[];
-    /** Makes the mosaic one tab stop walked by the arrow keys, and runs when a tile is activated. */
-    onActivate?: (index: number) => void;
+export type MosaicScaledSizingValues = {
+    /** Resizes every tile to pack it, keeping only its shape. */
+    sizing: "scaled";
+    /**
+     * What happens when the room changes size. `"rearrange"`, the default, packs the tiles again for the new room.
+     * `"scale"` keeps the arrangement and scales it, gap included, to fit inside the room both ways, centered, so a
+     * resize costs almost nothing; it packs again only when something other than the room changes. With `"scale"` the
+     * mosaic fills its parent both ways, so the parent needs a height of its own.
+     */
+    resizing?: MosaicResizing;
+    /**
+     * The shape the whole mosaic aims to come out as, as a width and a height. `"container"` aims at the shape of the
+     * room it is given, so a room made taller asks for more rows; the mosaic then fills its parent both ways, so the
+     * parent needs a height of its own. Left out, a square.
+     */
+    targetAspectRatio?: MosaicTargetAspectRatio;
 };
 
-export type BaseMosaicProps = BaseMosaicValues & BaseMosaicCbs;
+export type MosaicScaledSizingCbs<T> = {
+    /**
+     * The shape of one item, as a width and a height of which only the proportion is read. Answering
+     * `undefined` means the shape is not known yet: the tile is rendered hidden and takes its place once it is.
+     * Whatever a tile holds is stretched to the size it is given.
+     */
+    computeAspectRatio: (item: T) => Size2d | undefined;
+};
+
+export type MosaicSizingProps<T> =
+    MosaicFixedSizingProps | (MosaicScaledSizingValues & MosaicScaledSizingCbs<T> & MosaicContourProps);
+
+export type BaseMosaicValues<T> = MosaicState & {
+    /**
+     * The items to pack. Each one keeps its own tile for as long as it is in the list, so taking one out moves the
+     * others rather than handing each the next one's contents.
+     */
+    items: T[];
+};
+
+export type BaseMosaicProps<T> = BaseMosaicValues<T> & MosaicSizingProps<T> & BaseMosaicWalkProps;

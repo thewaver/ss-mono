@@ -35,7 +35,8 @@ export const nodeOnRoute = style({
 });
 
 export const layerHeader = style({
-    backgroundColor: "black",
+    backgroundColor: themeVars.color.primary.contrast,
+    color: themeVars.color.primary.main,
     position: "relative",
     zIndex: 1,
     display: "grid",
@@ -80,5 +81,6 @@ export const familyFrame = style({
 
 export const layerHeaderCurrent = style({
     backgroundColor: themeVars.color.primary.main,
+    color: themeVars.color.primary.contrast,
     fontWeight: "bold",
 });

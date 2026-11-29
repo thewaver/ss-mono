@@ -1132,10 +1132,10 @@ about it is outstanding.
 - **A picture with pinned markers** — markers at fractions of a picture's size, each opening a popup, which
   have to follow the visible part when the picture is cropped to fill its box.
 - **A grid that glides when it changes** — filter or sort a list and every item slides to its new place. The
-  user asked whether this is `Mosaic` with a transition on its pieces. Only partly: `Mosaic` does place pieces
-  by position, so a transition would make them glide on a resize, but it keeps track of a piece by its place in
-  the list rather than by which item it is, so filtering makes the wrong item appear to move, and it picks the
-  arrangement itself rather than keeping the consumer's order. The idea is closer to an `Abstract` that gives
+  user asked whether this is `Mosaic` with a transition on its pieces. Only partly: `Mosaic` now knows each piece
+  by which item it is and glides it to its new place when items are added or taken out, but `ElementMosaic`
+  picks the arrangement itself rather than keeping the consumer's order, so sorting its items moves nothing.
+  `ImageMosaic` keeps the order, so a sort there does glide. The idea is closer to an `Abstract` that gives
   motion to any layout than to a new layout.
 - **A physics box** — real elements dropped into a box, falling, stacking and thrown.
 - **A drawing pad** — freehand strokes, smoothed, handed back as an SVG path.
