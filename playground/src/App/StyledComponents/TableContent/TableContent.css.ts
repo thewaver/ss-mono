@@ -1,6 +1,6 @@
 import { style, styleVariants } from "@vanilla-extract/css";
 
-import { skinEntries, skinStates, skinVars } from "../../Skins/Skin.css";
+import { skinEntries, skinStates } from "../../Skins/Skin.css";
 import { themeVars } from "../../Theme.css";
 
 const CONTROL_SIZE = 24;
@@ -183,7 +183,7 @@ export const tableResizerHandle = style([
 
         selectors: {
             [`&:hover, &.${isResizing}`]: {
-                borderRightColor: skinVars.accentColor,
+                borderRightColor: themeVars.color.primary.main,
             },
         },
     },
@@ -192,7 +192,7 @@ export const tableResizerHandle = style([
 export const tableMarker = style({
     width: 2,
     height: "100%",
-    backgroundColor: skinVars.accentColor,
+    backgroundColor: themeVars.color.primary.main,
 });
 
 export const tableReorderGrip = style({

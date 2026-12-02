@@ -60,8 +60,8 @@ Chromium, Firefox and WebKit, measured, Firefox storing it as the color at zero 
 ### A Playground style names a theme token, never repeats its number
 
 The user's rule: a number equal to a token is not the token, because the theme can no longer move it. In
-`playground/src`, a declaration inside a `style({})` uses `themeVars`. The scales are `spacing` (`half` 5, `full` 10,
-`double` 20, `quad` 40), `borderRadius` (`half` 5, `full` 10) and `fontSize` in `rem` (`xSmall` is `0.75rem`, 12px).
+`playground/src`, a declaration inside a `style({})` uses `themeVars`. The scales are `spacing`, `borderRadius` and
+`fontSize` (in `rem`), with their values in `SHARED_THEME_VALUES` in `Theme.const.ts`.
 `components/src` has no theme and no colors, so a number there is a layout fact.
 
 - **A value off the scale by 2 to 3 pixels is rounded to the nearest token** — the user overruled keeping it: a

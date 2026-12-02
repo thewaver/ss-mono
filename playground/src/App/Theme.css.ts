@@ -1,7 +1,7 @@
 import { Color } from "@thewaver/ss-utils";
-import { createTheme, createThemeContract, globalStyle } from "@vanilla-extract/css";
+import { createTheme, createThemeContract, createVar, fallbackVar, globalStyle } from "@vanilla-extract/css";
 
-import { ALL_THEMES, type ColorFamily, DEFAULT_THEME_VALUES } from "./Theme.const";
+import { ALL_PALETTES, type ColorFamily, DEFAULT_PALETTE, SHARED_THEME_VALUES } from "./Theme.const";
 import { toCssFamily } from "./Theme.utils";
 
 const SECONDARY_ROTATIONS = [90, 180, 270];
@@ -50,14 +50,17 @@ const toRainbowFamily = (hue: number): ColorFamily => {
     };
 };
 
-const toThemeValues = <T extends { color: { primary: ColorFamily } }>(values: T) => ({
-    ...values,
+const toThemeValues = <T extends { color: { primary: ColorFamily } }>(palette: T) => ({
+    ...SHARED_THEME_VALUES,
+    ...palette,
     color: {
-        ...values.color,
-        primary: toCssFamily(values.color.primary),
-        secondary: toCssFamily(toSecondary(values.color.primary)),
+        ...palette.color,
+        primary: toCssFamily(palette.color.primary),
+        secondary: toCssFamily(toSecondary(palette.color.primary)),
     },
 });
+
+const valueVars = createThemeContract(toThemeValues(DEFAULT_PALETTE));
 
 export const BODY_FONT_FAMILY = "Arial, Helvetica, sans-serif";
 
@@ -65,11 +68,22 @@ export const RAINBOW_HUES = [22.5, 67.5, 112.5, 157.5, 202.5, 247.5, 292.5, 337.
 
 export const RAINBOW = Object.fromEntries(RAINBOW_HUES.map((hue) => [hue, toCssFamily(toRainbowFamily(hue))]));
 
-export const themeVars = createThemeContract(toThemeValues(DEFAULT_THEME_VALUES));
+export const themeStyleVars = {
+    barAngle: createVar(),
+};
 
-export const PLAYGROUND_THEMES = Object.fromEntries(
-    Object.entries(ALL_THEMES).map(([name, values]) => [name, createTheme(themeVars, toThemeValues(values), name)]),
-) as Record<keyof typeof ALL_THEMES, string>;
+export const themeVars = {
+    ...valueVars,
+    styles: {
+        barAngle: fallbackVar(themeStyleVars.barAngle, "90deg"),
+        startValue: createVar(),
+        endValue: createVar(),
+    },
+};
+
+export const PLAYGROUND_PALETTES = Object.fromEntries(
+    Object.entries(ALL_PALETTES).map(([name, palette]) => [name, createTheme(valueVars, toThemeValues(palette), name)]),
+) as Record<keyof typeof ALL_PALETTES, string>;
 
 globalStyle("*", {
     boxSizing: "border-box",
@@ -138,7 +152,7 @@ globalStyle("body", {
     fontFamily: BODY_FONT_FAMILY,
     fontSize: 16,
     lineHeight: 1.5,
-    colorScheme: themeVars.scheme,
+    colorScheme: themeVars.color.scheme,
 });
 
 globalStyle(".shiki", {

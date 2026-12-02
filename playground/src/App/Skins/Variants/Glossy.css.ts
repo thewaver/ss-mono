@@ -6,7 +6,7 @@ import { SkinUtils } from "../Skin.utils";
 import { SkinBaseUtils } from "../SkinBase.utils";
 
 import { themeVars } from "../../Theme.css";
-import { skinSelectors, skinVars } from "../Skin.css";
+import { skinSelectors } from "../Skin.css";
 
 const LEVEL = SkinUtils.computeLevelFamily(themeVars.color.layers);
 
@@ -256,11 +256,11 @@ SkinUtils.define(
             ...panel(LEVEL),
         },
         progressFill: {
-            ...gloss(themeVars.color.primary, { angle: skinVars.barAngle }),
+            ...gloss(themeVars.color.primary, { angle: themeVars.styles.barAngle }),
             borderRadius: SkinUtils.PILL_RADIUS,
             selectors: {
                 [skinSelectors.hasErrorWithin]: {
-                    ...gloss(themeVars.color.error, { angle: skinVars.barAngle }),
+                    ...gloss(themeVars.color.error, { angle: themeVars.styles.barAngle }),
                 },
             },
         },
@@ -283,11 +283,11 @@ SkinUtils.define(
             },
         },
         rangeFill: ObjectUtils.deepMerge(SkinUtils.roundedFillEnds("20px"), {
-            ...gloss(themeVars.color.primary, { angle: skinVars.barAngle }),
+            ...gloss(themeVars.color.primary, { angle: themeVars.styles.barAngle }),
             borderRadius: SkinUtils.PILL_RADIUS,
             selectors: {
                 [skinSelectors.hasError]: {
-                    ...gloss(themeVars.color.error, { angle: skinVars.barAngle }),
+                    ...gloss(themeVars.color.error, { angle: themeVars.styles.barAngle }),
                 },
             },
         }),
@@ -312,12 +312,12 @@ SkinUtils.define(
             boxShadow: SHADOW_GROOVE,
         },
         slideButtonFill: {
-            ...gloss(themeVars.color.primary, { angle: skinVars.barAngle }),
+            ...gloss(themeVars.color.primary, { angle: themeVars.styles.barAngle }),
             borderRadius: SkinUtils.PILL_RADIUS,
             backgroundColor: themeVars.color.primary.main,
             selectors: {
                 [skinSelectors.hasError]: {
-                    ...gloss(themeVars.color.error, { angle: skinVars.barAngle }),
+                    ...gloss(themeVars.color.error, { angle: themeVars.styles.barAngle }),
                 },
             },
         },

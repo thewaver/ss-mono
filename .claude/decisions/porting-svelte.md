@@ -130,9 +130,11 @@ $props()`. Defaults are `$derived(props.x ?? DEFAULTS.x)`. A local is never name
   as `Tree`'s `onfocusin` does. The checks that ask for different markup are left firing, since the markup is React's: a
   non-negative `tabindex` on an element with a non-interactive role (`EdgeFader`, `ContextMenu`'s region, `Reveal`,
   `CardStack`, and the tiles, arcs and circles of `Treemap`, `Sunburst` and `CirclePacking`), an `aria-*` attribute the
-  role does not list (`aria-disabled` on the sortables' lists and items, `aria-required` on `Range`'s slider,
-  `aria-invalid` on `ColorArea`'s group and `ColorInput`'s field button, `aria-haspopup` and `aria-expanded` on
-  `ContextMenu`'s group), a `<button>` with `role="separator"` in `SplitPane`, and `CellAnimation`'s hidden `<img>`,
+  role does not list (`aria-disabled` on the sortables' lists and items, `aria-invalid` on `ColorInput`'s field
+  button — both kept, since WAI-ARIA 1.2 only deprecates them as global states, so they are still valid on any role
+  and browsers expose them, while moving either to a role that lists them would change what the control is
+  announced as), a `<button>` with `role="separator"` in `SplitPane` (which ARIA in HTML has allowed since October 2023, so
+  the checker is behind there), and `CellAnimation`'s hidden `<img>`,
   which carries `aria-hidden="true"` and no `alt`. A literal `tabindex="-1"` is written as a string, which renders the
   same, since the checker reads an expression as possibly non-negative.
 - **React's bubbling `onFocus` and `onBlur` are `onfocusin` and `onfocusout`**, since Svelte's `onfocus` and `onblur`

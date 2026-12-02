@@ -852,8 +852,6 @@ export const ContextMenu = <T,>(props: ContextMenuProps<T>) => {
                 role="group"
                 tabindex={getIsDisabled() ? -1 : 0}
                 aria-label={access(props.regionAriaLabel)}
-                aria-haspopup="menu"
-                aria-expanded={getIsOpen()}
                 aria-controls={getIsOpen() ? menuId : undefined}
                 aria-disabled={getIsDisabled() || undefined}
             >

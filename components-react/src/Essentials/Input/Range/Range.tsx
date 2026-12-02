@@ -143,7 +143,6 @@ const RangeElement = (props: RangeElementProps) => {
                         aria-describedby={ariaDescribedBy}
                         aria-orientation={props.orientation === "vertical" ? "vertical" : undefined}
                         aria-disabled={isDisabled || undefined}
-                        aria-required={props.isRequired || undefined}
                         aria-invalid={props.flags.hasError || undefined}
                         onPointerDown={(e) => thumbs.handlePointerDown(e.nativeEvent, e.currentTarget)}
                         onPointerMove={(e) => thumbs.handlePointerMove(e.nativeEvent, e.currentTarget)}
@@ -226,7 +225,6 @@ export const Range = (props: RangeProps) => {
                     name={props.name}
                     ariaLabel={props.ariaLabel}
                     thumbLabels={props.thumbLabels}
-                    isRequired={props.isRequired}
                     orientation={orientation}
                     min={min}
                     max={max}

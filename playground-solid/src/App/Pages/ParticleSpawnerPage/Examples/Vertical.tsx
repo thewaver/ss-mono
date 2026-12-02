@@ -1,4 +1,4 @@
-import { createSignal } from "solid-js";
+import { createMemo, createSignal } from "solid-js";
 
 import { ParticleSpawner, access } from "@thewaver/ss-components-solid";
 import {
@@ -7,10 +7,11 @@ import {
 } from "@thewaver/ss-playground/App/Pages/ParticleSpawnerPage/ParticleSpawnerPage.const";
 import * as styles from "@thewaver/ss-playground/App/Pages/ParticleSpawnerPage/ParticleSpawnerPage.css";
 
+import { trackTheme } from "../../../PageComponents/Theme/ThemeSolid.const";
 import type { ParticleSpawnerExampleProps } from "../ParticleSpawnerPage.types";
 
 export const VerticalExample = (props: ParticleSpawnerExampleProps) => {
-    const particleSrc = createParticleSrc();
+    const getParticleSrc = createMemo(() => trackTheme(createParticleSrc));
 
     const [getTargetRef, setTargetRef] = createSignal<HTMLElement>();
 
@@ -29,7 +30,7 @@ export const VerticalExample = (props: ParticleSpawnerExampleProps) => {
                 <ParticleSpawner
                     {...props}
                     targets={() => [getTargetRef()]}
-                    src={particleSrc}
+                    src={getParticleSrc}
                     computeParticleAnimation={computeParticleAnimation}
                 />
             </div>

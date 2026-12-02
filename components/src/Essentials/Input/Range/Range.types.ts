@@ -84,8 +84,6 @@ export type BaseRangeValues = {
     ariaLabel?: string;
     /** Names each thumb separately, for a range whose ends mean different things. */
     thumbLabels?: string[];
-    /** Whether a value has to be given. It is announced and not enforced, because the library validates nothing. */
-    isRequired?: boolean;
     /** Whether the track runs across the page or down it. */
     orientation?: RangeOrientation;
     /** The smallest value a thumb can take. */

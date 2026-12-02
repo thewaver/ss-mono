@@ -8,6 +8,7 @@ import {
 } from "@thewaver/ss-playground/App/Pages/ParticleSpawnerPage/ParticleSpawnerPage.const";
 import * as styles from "@thewaver/ss-playground/App/Pages/ParticleSpawnerPage/ParticleSpawnerPage.css";
 
+import { useThemed } from "../../../PageComponents/Theme/ThemeVue.const";
 import type { ParticleSpawnerExampleProps } from "../ParticleSpawnerPage.types";
 
 const SPAWNER_POSITIONS = [
@@ -40,7 +41,7 @@ const setProgressAt = (index: number, value: number) => {
 
 const targetRef = shallowRef<HTMLElement>();
 
-const particleSrc = createParticleSrc();
+const particleSrc = useThemed(createParticleSrc);
 </script>
 
 <template>

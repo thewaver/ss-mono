@@ -8,6 +8,7 @@ import {
 } from "@thewaver/ss-playground/App/Pages/ParticleSpawnerPage/ParticleSpawnerPage.const";
 import * as styles from "@thewaver/ss-playground/App/Pages/ParticleSpawnerPage/ParticleSpawnerPage.css";
 
+import { useThemed } from "../../../PageComponents/Theme/ThemeVue.const";
 import type { ParticleSpawnerExampleProps } from "../ParticleSpawnerPage.types";
 
 const SPAWNER_TOPS = ["20%", "50%", "80%"];
@@ -42,7 +43,7 @@ const targetRefSetters = TARGET_TOPS.map((_, index) => (target: Element | Compon
     targetRefs.value = targetRefs.value.map((ref, refIndex) => (refIndex === index ? element : ref));
 });
 
-const particleSrc = createParticleSrc();
+const particleSrc = useThemed(createParticleSrc);
 </script>
 
 <template>

@@ -13,6 +13,7 @@ import { ParticlePictureUtils } from "@thewaver/ss-playground/App/PageComponents
 import { computeParticlePos } from "@thewaver/ss-playground/App/Pages/ParticleFieldPage/ParticleFieldPage.const";
 import { themeVars } from "@thewaver/ss-playground/App/Theme.css";
 
+import { trackTheme } from "../../../PageComponents/Theme/ThemeSolid.const";
 import type { ParticleFieldExampleProps } from "../ParticleFieldPage.types";
 
 export const DefaultExample = (
@@ -22,7 +23,9 @@ export const DefaultExample = (
     const [, otherProps] = splitProps(props, ["originType", "weightType", "animationType", "holdShare", "isScattered"]);
 
     const getSrc = createMemo(() =>
-        ParticlePictureUtils.createDotSrc(themeVars.color.success.light, themeVars.color.success.dark),
+        trackTheme(() =>
+            ParticlePictureUtils.createDotSrc(themeVars.color.success.light, themeVars.color.success.dark),
+        ),
     );
 
     const getAnimation = createMemo(() =>

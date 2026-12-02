@@ -1,9 +1,9 @@
 import type { ParentProps } from "solid-js";
 
 import { access } from "@thewaver/ss-components-solid";
-import { skinVars } from "@thewaver/ss-playground/App/Skins/Skin.css";
 import { DEFAULT_SLIDE_BUTTON_CONTENT_LENGTH } from "@thewaver/ss-playground/App/StyledComponents/SlideButtonContent/SlideButtonContent.const";
 import * as styles from "@thewaver/ss-playground/App/StyledComponents/SlideButtonContent/SlideButtonContent.css";
+import { themeVars } from "@thewaver/ss-playground/App/Theme.css";
 import { assignInlineVars } from "@vanilla-extract/dynamic";
 
 import { useLayerClass } from "../Layer/Layer.context";
@@ -40,7 +40,10 @@ export const PageSlideButtonContent = (props: ParentProps<SlideButtonContentProp
             class={styles.slideButtonContent}
             style={{
                 ...(getIsVertical() ? { height: `${getLength()}px` } : { width: `${getLength()}px` }),
-                ...assignInlineVars({ [skinVars.startValue]: "0", [skinVars.endValue]: `${getRatio()}` }),
+                ...assignInlineVars({
+                    [themeVars.styles.startValue]: "0",
+                    [themeVars.styles.endValue]: `${getRatio()}`,
+                }),
             }}
             classList={{
                 [getLayerClass()]: true,

@@ -1,8 +1,8 @@
 import type { PLAYGROUND_SKINS } from "../../Skins/Skin.const";
 
-import type { PLAYGROUND_THEMES } from "../../Theme.css";
+import type { PLAYGROUND_PALETTES } from "../../Theme.css";
 
-export type PlaygroundTheme = keyof typeof PLAYGROUND_THEMES;
+export type PlaygroundTheme = keyof typeof PLAYGROUND_PALETTES;
 
 export type PlaygroundSkin = keyof typeof PLAYGROUND_SKINS;
 

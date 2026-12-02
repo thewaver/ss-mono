@@ -6,7 +6,7 @@ import { SkinUtils } from "../Skin.utils";
 import { SkinBaseUtils } from "../SkinBase.utils";
 
 import { themeVars } from "../../Theme.css";
-import { skinSelectors, skinVars } from "../Skin.css";
+import { skinSelectors } from "../Skin.css";
 
 const LEVEL = SkinUtils.computeLevelFamily(themeVars.color.layers);
 
@@ -224,11 +224,11 @@ SkinUtils.define(
             ...panel(LEVEL),
         },
         progressFill: {
-            ...shade(themeVars.color.primary, skinVars.barAngle),
+            ...shade(themeVars.color.primary, themeVars.styles.barAngle),
             borderRadius: SkinUtils.PILL_RADIUS,
             selectors: {
                 [skinSelectors.hasErrorWithin]: {
-                    ...shade(themeVars.color.error, skinVars.barAngle),
+                    ...shade(themeVars.color.error, themeVars.styles.barAngle),
                 },
             },
         },
@@ -252,12 +252,12 @@ SkinUtils.define(
             },
         },
         rangeFill: ObjectUtils.deepMerge(SkinUtils.roundedFillEnds("20px"), {
-            ...shade(themeVars.color.primary, skinVars.barAngle),
+            ...shade(themeVars.color.primary, themeVars.styles.barAngle),
             borderRadius: SkinUtils.PILL_RADIUS,
             boxShadow: SHADOW_SMALL,
             selectors: {
                 [skinSelectors.hasError]: {
-                    ...shade(themeVars.color.error, skinVars.barAngle),
+                    ...shade(themeVars.color.error, themeVars.styles.barAngle),
                 },
             },
         }),
@@ -288,12 +288,12 @@ SkinUtils.define(
             },
         },
         slideButtonFill: {
-            ...shade(themeVars.color.primary, skinVars.barAngle),
+            ...shade(themeVars.color.primary, themeVars.styles.barAngle),
             borderRadius: SkinUtils.PILL_RADIUS,
             backgroundColor: themeVars.color.primary.main,
             selectors: {
                 [skinSelectors.hasError]: {
-                    ...shade(themeVars.color.error, skinVars.barAngle),
+                    ...shade(themeVars.color.error, themeVars.styles.barAngle),
                 },
             },
         },

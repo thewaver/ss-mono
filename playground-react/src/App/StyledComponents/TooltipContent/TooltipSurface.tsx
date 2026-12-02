@@ -10,6 +10,7 @@ import {
 } from "@thewaver/ss-playground/App/StyledComponents/TooltipContent/TooltipContent.utils";
 import type { Size2d } from "@thewaver/ss-utils";
 
+import { useThemeClass } from "../../PageComponents/Theme/ThemeReact.const";
 import { useNextLayerClass } from "../Layer/Layer.context";
 import type { TooltipSurfaceProps } from "./TooltipContent.types";
 
@@ -21,6 +22,7 @@ export const PageTooltipSurface = (props: PropsWithChildren<TooltipSurfaceProps>
     const probeRef = useRef<HTMLDivElement>(null);
     const [probeSize, setProbeSize] = useState(NO_SIZE);
     const [contourPath, setContourPath] = useState("");
+    const themeClass = useThemeClass();
 
     useLayoutEffect(() => {
         const probe = probeRef.current;
@@ -41,7 +43,7 @@ export const PageTooltipSurface = (props: PropsWithChildren<TooltipSurfaceProps>
             converted: SVGStyleDefsReactUtils.computeDefsFromStyle(style, probeSize, id),
             textColor: style.color,
         };
-    }, [probeSize, id]);
+    }, [probeSize, id, themeClass]);
 
     const converted = skin?.converted;
     const backdropBox = useMemo(() => computeTooltipBackdropBox(contourPath), [contourPath]);

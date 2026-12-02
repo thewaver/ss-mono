@@ -6,7 +6,7 @@
         computeThemeRowId,
     } from "@thewaver/ss-playground/App/Pages/AppearancePage/AppearancePage.const";
     import * as styles from "@thewaver/ss-playground/App/Pages/AppearancePage/AppearancePage.css";
-    import { PLAYGROUND_THEMES } from "@thewaver/ss-playground/App/Theme.css";
+    import { PLAYGROUND_PALETTES } from "@thewaver/ss-playground/App/Theme.css";
 
     import PageRadioContent from "../../StyledComponents/RadioContent/RadioContent.svelte";
     import type { ThemeRowProps } from "./AppearancePage.types";
@@ -16,7 +16,7 @@
 
 <Radio value={props.theme} ariaLabel={props.label} sizing={"fill"}>
     {#snippet renderContent(flags)}
-        <div id={computeThemeRowId(props.theme)} class={[styles.skinRow, PLAYGROUND_THEMES[props.theme]]}>
+        <div id={computeThemeRowId(props.theme)} class={[styles.skinRow, PLAYGROUND_PALETTES[props.theme]]}>
             <div class={styles.skinSamples}>
                 <PageRadioContent {flags}>{props.label}</PageRadioContent>
 

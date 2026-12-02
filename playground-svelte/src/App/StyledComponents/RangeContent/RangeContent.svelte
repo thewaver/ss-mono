@@ -1,7 +1,7 @@
 <script lang="ts">
     import { toStyle } from "@thewaver/ss-components-svelte";
-    import { skinVars } from "@thewaver/ss-playground/App/Skins/Skin.css";
     import * as styles from "@thewaver/ss-playground/App/StyledComponents/RangeContent/RangeContent.css";
+    import { themeVars } from "@thewaver/ss-playground/App/Theme.css";
     import { assignInlineVars } from "@vanilla-extract/dynamic";
 
     import { getLayerClass } from "../Layer/Layer.context";
@@ -41,7 +41,7 @@
     ]}
     style={toStyle(
         orientation === "vertical" ? { height: `${length}px` } : { width: `${length}px` },
-        assignInlineVars({ [skinVars.startValue]: `${fill.start}`, [skinVars.endValue]: `${fill.end}` }),
+        assignInlineVars({ [themeVars.styles.startValue]: `${fill.start}`, [themeVars.styles.endValue]: `${fill.end}` }),
     )}
 >
     <div

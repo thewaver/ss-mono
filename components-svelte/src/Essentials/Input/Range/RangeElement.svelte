@@ -98,7 +98,6 @@
         aria-describedby={getAriaDescribedBy()}
         aria-orientation={props.orientation === "vertical" ? "vertical" : undefined}
         aria-disabled={isDisabled || undefined}
-        aria-required={props.isRequired || undefined}
         aria-invalid={props.flags.hasError || undefined}
         onpointerdown={(e) => thumbs.handlePointerDown(e, e.currentTarget)}
         onpointermove={(e) => thumbs.handlePointerMove(e, e.currentTarget)}

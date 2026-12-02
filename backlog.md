@@ -49,7 +49,7 @@ reading.
 15. TypeScript 7 — _waiting on 7.1_
 16. Joining scripts in the letter-by-letter text components — _decided, not yet built_
 17. `Table`'s end-pinned column in Safari inside a scaled `Viewport` — _postponed until the platform catches up_
-18. The standard Essentials painters still read the Theme directly — _open, partly deferred_
+18. The painted set's Theme type: what it lacks or gets wrong — _open, waiting on the user's answers_
 
 ---
 
@@ -140,6 +140,13 @@ takes `content` as a required prop and wraps its child as the trigger; the primi
 compose a `Trigger` and a `Content`. So "no `renderContent` tooltip renderer, just tooltip content as a
 string" is not a departure from how the industry splits these two layers — it is the split, stated in the
 same example.
+
+**The painted set ships its Theme type, as Material UI does** — the user's decision. Its painters read the Theme
+freely, sizes, effects, durations and colors alike, with the Skin's styles inside the Theme, and a consumer of the
+painted set fills in that type rather than bringing a shape of their own. **The headless set is untouched by this**:
+it carries no Theme, and its consumer may bring any Theme shape and any painters. The two are competing deliveries
+with competing philosophies, headless and painted. Which parts of the Playground's Theme become the shipped type is
+still to be decided, here.
 
 **Skins — begun.** The Playground's painters now take their paint from a Skin picked in the left nav, as a Theme
 is: the Theme gives the colors, the Skin decides shapes and where those colors go. Shaded is the default, and the ones kept are in `PLAYGROUND_SKINS`.
@@ -566,28 +573,41 @@ miscalculation by hand, and would itself break once WebKit is fixed. **The trigg
 
 ---
 
-## 18. The standard Essentials painters still read the Theme directly
+## 18. The painted set's Theme type: what it lacks or gets wrong — _open, waiting on the user's answers_
 
-**What it is.** Item 2's painted set ships the standard Essentials painters, and the user's rule for it is that a
-shipped painter reaches the Skins and nothing else, since a consumer's Theme can have any shape. The colors that came
-from the level are settled (`decisions.md`, under _"Skins"_); these are the Theme reads the painters still make themselves, counted with the
-custom layouts (the arc Stepper, the radial Tree, the Paginator's dial, the hex tabs, `Sortable`'s ring) left out.
+**What it is.** The painted set ships its Theme type (item 2), so a consumer fills in the Playground's Theme as it
+stands. Read as that type, it has the faults below. Each was proposed with a lean, and the user is answering them
+with a fresh mind. The letters are the ones they were raised under; a pill radius was raised as G and dropped,
+since a pill is always fully round and `SkinUtils.PILL_RADIUS` is only a shortcut for it, not a setting.
 
-- **Colors.** `FormField` and the segmented radio read `error`, to be discussed. The focus ring's color moved to
-  `skinVars.outlineColor` (`decisions.md`, under _"Skins"_). **Deferred by the user:** `Stepper`'s markers
-  (primary, success, alert and error, one per step state) and `Toast` (info, success and error), since each reads
-  several colors and needs more thought. The accents moved to `skinVars.accentColor` (`decisions.md`, under
-  _"Skins"_).
-- **Sizing** — spacing, font sizes and corner radii, about 190 reads across nearly every painter, plus the indent
-  `TableOfContents` and `TreeNode` compute from Theme spacing in their components, in all four frameworks, and
-  `SegmentedInput`'s ring width, `FOCUS_RING_WIDTH`.
-- **Hover, press and disabled effects** — about 35 reads across 15 painters.
-- **Animation durations** — about 145 reads across 44 painters. Under the Skins decision transitions stay in the
-  painters, so where their values come from is part of the same question.
+**Gets wrong:**
 
-**Not yet settled:** where sizes and timings come from, if not the Theme — the tooltip's text padding and its reveal
-offsets are examples that cannot move into an entry, since the tooltip's entry is measured and only its paint
-copied.
+- **A. Colors in two formats.** `primary` is written as hue, saturation and lightness numbers, so `secondary` can be
+  computed from it; every other color is a CSS string. Lean: CSS strings throughout, the number form kept only
+  inside our own helper.
+- **B. `secondary` is not in a palette.** It is computed from `primary` when the CSS is built (`toThemeValues` in
+  `Theme.css.ts`), so a consumer reading the type would not know it exists. Lean: declare it in the type, and ship
+  the calculation as an optional helper.
+- **C. `styles` holds values painters write while running** — `barAngle`, `startValue`, `endValue`. A consumer never
+  supplies them. Lean: keep them out of the shipped type, as the painted set's own plumbing.
+
+**Lacks:**
+
+- **D. Font families.** The page font is a constant beside the Theme (`BODY_FONT_FAMILY`), and `"monospace"` is
+  written out in the painters about 28 times. Lean: a `fontFamily` group with `body` and `mono`.
+- **E. The focus ring's width.** Its color is the Theme's `outline.main`; its width is `FOCUS_RING_WIDTH`, a constant
+  beside the Theme with 16 uses. Lean: move it in beside the color.
+- **F. Control sizes.** A field's height, the toggle's height and the button and control sizes are constants in the
+  painters' own files (`FIELD_HEIGHT` alone has 14 uses), so a consumer cannot make the set denser or roomier. Lean:
+  one control-height token; the rest of each painter's geometry stays its own.
+- **Durations.** The Theme has one `animation.duration`, while the painters need several (about 145 reads across 44
+  painters, carried over from the earlier item on painters reading the Theme).
+- **H. Easing.** No easing token: mostly `linear`, nine `ease-out`. Lean: settled together with the durations.
+
+**A limit the type sets:**
+
+- **I. Every palette is dark, and the status colors are shared.** Info, success, alert and error are one set tuned
+  for dark backgrounds. The type would allow a light palette, but nothing has been checked against one.
 
 ---
 

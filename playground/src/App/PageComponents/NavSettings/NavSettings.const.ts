@@ -1,4 +1,4 @@
-import { ALL_THEMES } from "../../Theme.const";
+import { ALL_PALETTES } from "../../Theme.const";
 import type { NavSettingsOption, PlaygroundSkin, PlaygroundTheme, ViewportAnchor } from "./NavSettings.types";
 
 export const DEFAULT_VIEWPORT_ANCHOR: ViewportAnchor = "auto";
@@ -23,7 +23,7 @@ export const VIEWPORT_ANCHOR_OPTIONS: NavSettingsOption<ViewportAnchor>[] = [
 export const THEME_OPTIONS: NavSettingsOption<PlaygroundTheme>[] = [
     { value: "default", label: "Default" },
     { value: "contrast", label: "Contrast" },
-    ...(Object.keys(ALL_THEMES) as PlaygroundTheme[])
+    ...(Object.keys(ALL_PALETTES) as PlaygroundTheme[])
         .filter((theme) => theme !== "default" && theme !== "contrast")
         .map((theme) => ({ value: theme, label: theme })),
 ];

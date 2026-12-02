@@ -1,4 +1,4 @@
-import { createSignal } from "solid-js";
+import { createMemo, createSignal } from "solid-js";
 
 import { type ParticleRouteStop, ParticleSpawner, access } from "@thewaver/ss-components-solid";
 import {
@@ -8,13 +8,14 @@ import {
 } from "@thewaver/ss-playground/App/Pages/ParticleSpawnerPage/ParticleSpawnerPage.const";
 import * as styles from "@thewaver/ss-playground/App/Pages/ParticleSpawnerPage/ParticleSpawnerPage.css";
 
+import { trackTheme } from "../../../PageComponents/Theme/ThemeSolid.const";
 import type { ParticleSpawnerExampleProps } from "../ParticleSpawnerPage.types";
 
 const OUT_AND_BACK: ParticleRouteStop[] = [0, "spawner"];
 
 export const RoundTripExample = (props: ParticleSpawnerExampleProps) => {
     const particleSrc = createTintableParticleSrc();
-    const legTints = createLegTints();
+    const getLegTints = createMemo(() => trackTheme(createLegTints));
 
     const [getTargetRef, setTargetRef] = createSignal<HTMLElement>();
 
@@ -35,7 +36,7 @@ export const RoundTripExample = (props: ParticleSpawnerExampleProps) => {
                     targets={() => [getTargetRef()]}
                     src={particleSrc}
                     computeRoute={() => OUT_AND_BACK}
-                    computeParticleTint={(defs) => legTints[defs.legIndex % legTints.length]}
+                    computeParticleTint={(defs) => getLegTints()[defs.legIndex % getLegTints().length]}
                     computeParticleAnimation={computeParticleAnimation}
                 />
             </div>

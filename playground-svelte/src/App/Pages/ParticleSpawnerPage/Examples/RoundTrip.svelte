@@ -7,6 +7,7 @@
     } from "@thewaver/ss-playground/App/Pages/ParticleSpawnerPage/ParticleSpawnerPage.const";
     import * as styles from "@thewaver/ss-playground/App/Pages/ParticleSpawnerPage/ParticleSpawnerPage.css";
 
+    import { trackTheme } from "../../../PageComponents/Theme/ThemeSvelte.const.svelte";
     import type { ParticleSpawnerExampleProps } from "../ParticleSpawnerPage.types";
 
     const OUT_AND_BACK: ParticleRouteStop[] = [0, "spawner"];
@@ -14,7 +15,7 @@
     let { playback = $bindable(), progress = $bindable(0), ...props }: ParticleSpawnerExampleProps = $props();
 
     const particleSrc = createTintableParticleSrc();
-    const legTints = createLegTints();
+    const legTints = $derived(trackTheme(createLegTints));
 
     let targetRef = $state<HTMLElement>();
 </script>

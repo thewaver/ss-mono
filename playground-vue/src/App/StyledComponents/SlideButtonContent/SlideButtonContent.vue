@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed } from "vue";
 
-import { skinVars } from "@thewaver/ss-playground/App/Skins/Skin.css";
 import { DEFAULT_SLIDE_BUTTON_CONTENT_LENGTH } from "@thewaver/ss-playground/App/StyledComponents/SlideButtonContent/SlideButtonContent.const";
 import * as styles from "@thewaver/ss-playground/App/StyledComponents/SlideButtonContent/SlideButtonContent.css";
+import { themeVars } from "@thewaver/ss-playground/App/Theme.css";
 import { assignInlineVars } from "@vanilla-extract/dynamic";
 
 import { useLayerClass } from "../Layer/Layer.context";
@@ -29,7 +29,7 @@ const ratio = computed(() => (props.renderProps.isPressed ? 1 : props.renderProp
 const isTracking = computed(() => props.renderProps.isDragging || props.renderProps.isHolding);
 
 const valueVars = computed(() =>
-    assignInlineVars({ [skinVars.startValue]: "0", [skinVars.endValue]: `${ratio.value}` }),
+    assignInlineVars({ [themeVars.styles.startValue]: "0", [themeVars.styles.endValue]: `${ratio.value}` }),
 );
 
 const thumbStyle = computed(() => {

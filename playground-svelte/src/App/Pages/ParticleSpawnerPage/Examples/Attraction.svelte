@@ -6,6 +6,7 @@
     } from "@thewaver/ss-playground/App/Pages/ParticleSpawnerPage/ParticleSpawnerPage.const";
     import * as styles from "@thewaver/ss-playground/App/Pages/ParticleSpawnerPage/ParticleSpawnerPage.css";
 
+    import { trackTheme } from "../../../PageComponents/Theme/ThemeSvelte.const.svelte";
     import type { AttractionExampleProps } from "../ParticleSpawnerPage.types";
 
     let {
@@ -16,7 +17,7 @@
         ...props
     }: AttractionExampleProps = $props();
 
-    const particleSrc = createParticleSrc();
+    const particleSrc = $derived(trackTheme(createParticleSrc));
 
     let targetRef = $state<HTMLElement>();
     let attractorRef = $state<HTMLElement>();

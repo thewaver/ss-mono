@@ -1,12 +1,12 @@
 import { Show } from "solid-js";
 
 import { access } from "@thewaver/ss-components-solid";
-import { skinVars } from "@thewaver/ss-playground/App/Skins/Skin.css";
 import {
     DEFAULT_PROGRESS_CONTENT_ORIENTATION,
     PERCENT,
 } from "@thewaver/ss-playground/App/StyledComponents/ProgressContent/ProgressContent.const";
 import * as styles from "@thewaver/ss-playground/App/StyledComponents/ProgressContent/ProgressContent.css";
+import { themeVars } from "@thewaver/ss-playground/App/Theme.css";
 import { assignInlineVars } from "@vanilla-extract/dynamic";
 
 import { useLayerClass } from "../Layer/Layer.context";
@@ -25,8 +25,8 @@ export const PageProgressContent = (props: ProgressContentProps) => {
         getIsIndeterminate()
             ? {}
             : assignInlineVars({
-                  [skinVars.startValue]: "0",
-                  [skinVars.endValue]: `${access(props.state).ratio}`,
+                  [themeVars.styles.startValue]: "0",
+                  [themeVars.styles.endValue]: `${access(props.state).ratio}`,
               });
 
     const renderFill = () => (

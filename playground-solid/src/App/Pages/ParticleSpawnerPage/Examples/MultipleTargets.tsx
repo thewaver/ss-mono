@@ -1,4 +1,4 @@
-import { For, createSignal } from "solid-js";
+import { For, createMemo, createSignal } from "solid-js";
 
 import { ParticleSpawner, access } from "@thewaver/ss-components-solid";
 import {
@@ -7,12 +7,13 @@ import {
 } from "@thewaver/ss-playground/App/Pages/ParticleSpawnerPage/ParticleSpawnerPage.const";
 import * as styles from "@thewaver/ss-playground/App/Pages/ParticleSpawnerPage/ParticleSpawnerPage.css";
 
+import { trackTheme } from "../../../PageComponents/Theme/ThemeSolid.const";
 import type { ParticleSpawnerExampleProps } from "../ParticleSpawnerPage.types";
 
 const TARGET_TOPS = ["20%", "40%", "60%", "80%"];
 
 export const MultipleTargetsExample = (props: ParticleSpawnerExampleProps) => {
-    const particleSrc = createParticleSrc();
+    const getParticleSrc = createMemo(() => trackTheme(createParticleSrc));
 
     const [getTargetRefs, setTargetRefs] = createSignal<(HTMLElement | undefined)[]>(TARGET_TOPS.map(() => undefined));
 
@@ -38,7 +39,7 @@ export const MultipleTargetsExample = (props: ParticleSpawnerExampleProps) => {
                 <ParticleSpawner
                     {...props}
                     targets={getTargetRefs}
-                    src={particleSrc}
+                    src={getParticleSrc}
                     computeParticleAnimation={computeParticleAnimation}
                 />
             </div>

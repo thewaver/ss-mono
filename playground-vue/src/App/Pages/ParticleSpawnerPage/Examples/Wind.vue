@@ -8,6 +8,7 @@ import {
 } from "@thewaver/ss-playground/App/Pages/ParticleSpawnerPage/ParticleSpawnerPage.const";
 import * as styles from "@thewaver/ss-playground/App/Pages/ParticleSpawnerPage/ParticleSpawnerPage.css";
 
+import { useThemed } from "../../../PageComponents/Theme/ThemeVue.const";
 import type { WindExampleProps } from "../ParticleSpawnerPage.types";
 
 type Props = WindExampleProps;
@@ -19,7 +20,7 @@ const progress = useModel(props, "progress");
 
 const targetRef = shallowRef<HTMLElement>();
 
-const particleSrc = createParticleSrc();
+const particleSrc = useThemed(createParticleSrc);
 
 const modifiers = computed(() => [
     ParticleModifierUtils.createWind({

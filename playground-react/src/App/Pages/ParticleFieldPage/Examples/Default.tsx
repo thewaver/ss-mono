@@ -13,6 +13,7 @@ import { computeParticlePos } from "@thewaver/ss-playground/App/Pages/ParticleFi
 import { themeVars } from "@thewaver/ss-playground/App/Theme.css";
 import type { Count2d } from "@thewaver/ss-utils";
 
+import { useThemed } from "../../../PageComponents/Theme/ThemeReact.const";
 import type { ParticleFieldExampleProps } from "../ParticleFieldPage.types";
 
 export const DefaultExample = (
@@ -21,9 +22,8 @@ export const DefaultExample = (
 ) => {
     const { originType, weightType, animationType, holdShare, isScattered, ...otherProps } = props;
 
-    const src = useMemo(
-        () => ParticlePictureUtils.createDotSrc(themeVars.color.success.light, themeVars.color.success.dark),
-        [],
+    const src = useThemed(() =>
+        ParticlePictureUtils.createDotSrc(themeVars.color.success.light, themeVars.color.success.dark),
     );
 
     const animation = useMemo(

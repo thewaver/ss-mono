@@ -8,6 +8,7 @@ import {
 } from "@thewaver/ss-playground/App/Pages/ParticleSpawnerPage/ParticleSpawnerPage.const";
 import * as styles from "@thewaver/ss-playground/App/Pages/ParticleSpawnerPage/ParticleSpawnerPage.css";
 
+import { useThemed } from "../../../PageComponents/Theme/ThemeVue.const";
 import type { AttractionExampleProps } from "../ParticleSpawnerPage.types";
 
 type Props = AttractionExampleProps;
@@ -20,7 +21,7 @@ const progress = useModel(props, "progress");
 const targetRef = shallowRef<HTMLElement>();
 const attractorRef = shallowRef<HTMLElement>();
 
-const particleSrc = createParticleSrc();
+const particleSrc = useThemed(createParticleSrc);
 
 const modifiers = computed(() => [
     ParticleModifierUtils.createAttraction({

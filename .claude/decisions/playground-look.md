@@ -34,7 +34,7 @@ displace it and right to left needs no rule of its own. Its transition has to st
 indeterminate: a sweeping fill has no end to follow. Every Skin's paint starts empty, the user's call; the base sizes the
 tip as a square as thick as the track, and a Skin overrides its width and height directly.
 
-**`skinVars.startValue` and `skinVars.endValue`**, the user's names, carry a bar's position from 0 to 1 for Skins to
+**`themeVars.styles.startValue` and `themeVars.styles.endValue`**, the user's names, carry a bar's position from 0 to 1 for Skins to
 read, written by the Progress, Range and SlideButton painters on their outermost element so every part inherits them.
 Start is 0 except on a two-thumb Range, where the two are its thumbs. An indeterminate bar leaves them unset.
 

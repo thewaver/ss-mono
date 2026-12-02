@@ -1,6 +1,6 @@
 import { style } from "@vanilla-extract/css";
 
-import { skinEntries, skinStates, skinVars } from "../../Skins/Skin.css";
+import { skinEntries, skinStates } from "../../Skins/Skin.css";
 import { themeVars } from "../../Theme.css";
 
 export const isCurrent = style([skinStates.isPressed]);
@@ -180,6 +180,6 @@ export const paginatorPanelRow = style([
 ]);
 
 export const paginatorPanelIndex = style({
-    color: skinVars.accentColor,
+    color: themeVars.color.primary.main,
     fontFamily: "monospace",
 });

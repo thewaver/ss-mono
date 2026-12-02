@@ -52,7 +52,6 @@
             name={props.name}
             ariaLabel={props.ariaLabel}
             thumbLabels={props.thumbLabels}
-            isRequired={props.isRequired}
             {orientation}
             {min}
             {max}

@@ -9,6 +9,7 @@ import {
 } from "@thewaver/ss-playground/App/StyledComponents/TooltipContent/TooltipContent.utils";
 import type { Size2d } from "@thewaver/ss-utils";
 
+import { getThemeClass } from "../../PageComponents/Theme/ThemeSolid.const";
 import { useNextLayerClass } from "../Layer/Layer.context";
 import type { TooltipSurfaceProps } from "./TooltipContent.types";
 
@@ -28,21 +29,24 @@ export const PageTooltipSurface = (props: ParentProps<TooltipSurfaceProps>) => {
 
     onMount(() => setProbe(probeElement));
 
-    let lastConversion: { probe: HTMLElement; size: Size2d; converted: Converted } | undefined;
+    let lastConversion: { probe: HTMLElement; rootClass: string; size: Size2d; converted: Converted } | undefined;
 
     const convert = (size: Size2d) => {
         const probe = getProbe();
+        const rootClass = getThemeClass();
 
         if (!probe) return undefined;
 
         const isSame =
             lastConversion?.probe === probe &&
+            lastConversion.rootClass === rootClass &&
             lastConversion.size.width === size.width &&
             lastConversion.size.height === size.height;
 
         if (!isSame) {
             lastConversion = {
                 probe,
+                rootClass,
                 size,
                 converted: SVGStyleDefsSolidUtils.computeDefsFromStyle(getComputedStyle(probe), size, id),
             };
@@ -54,11 +58,15 @@ export const PageTooltipSurface = (props: ParentProps<TooltipSurfaceProps>) => {
     const getTextColor = createMemo(() => {
         const probe = getProbe();
 
+        getThemeClass();
+
         return probe ? getComputedStyle(probe).color : undefined;
     });
 
     const getHasBorder = createMemo(() => {
         const probe = getProbe();
+
+        getThemeClass();
 
         if (!probe) return false;
 
@@ -91,9 +99,14 @@ export const PageTooltipSurface = (props: ParentProps<TooltipSurfaceProps>) => {
             <div class={styles.tooltipFadePart}>
                 <Shape
                     computePoints={(size) => props.computeGeometry(size, toTooltipBodyStyle(convert(size)))}
-                    fillGeom={() =>
-                        fitFillGeomToArrow(lastConversion?.converted.fillGeom ?? [], access(props.hasArrow) ?? false)
-                    }
+                    fillGeom={() => {
+                        getThemeClass();
+
+                        return fitFillGeomToArrow(
+                            lastConversion?.converted.fillGeom ?? [],
+                            access(props.hasArrow) ?? false,
+                        );
+                    }}
                     onContourChange={(contour) => {
                         setContourPath(contour.path);
                         setBackdropFilter(lastConversion?.converted.backdropFilter);

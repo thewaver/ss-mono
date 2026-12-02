@@ -8,8 +8,8 @@ import type {
 import type { AccessorProps, AccessorValues, SignalSource } from "../../../Utils/typeUtils";
 
 export type RangeElementProps = AccessorValues<
-    Required<Omit<BaseRangeValues, "name" | "ariaLabel" | "thumbLabels" | "isRequired">> &
-        Pick<BaseRangeValues, "name" | "ariaLabel" | "thumbLabels" | "isRequired"> & {
+    Required<Omit<BaseRangeValues, "name" | "ariaLabel" | "thumbLabels">> &
+        Pick<BaseRangeValues, "name" | "ariaLabel" | "thumbLabels"> & {
             /** Whether the thumbs can be reached by tabbing. */
             isTabbable?: boolean;
         }

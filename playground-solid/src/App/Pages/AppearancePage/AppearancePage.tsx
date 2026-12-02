@@ -77,7 +77,7 @@ import {
 } from "@thewaver/ss-playground/App/StyledComponents/TextFieldContent/TextFieldContent.css";
 import * as tooltipStyles from "@thewaver/ss-playground/App/StyledComponents/TooltipContent/TooltipContent.css";
 import { computeTooltipGeometry } from "@thewaver/ss-playground/App/StyledComponents/TooltipContent/TooltipContent.utils";
-import { PLAYGROUND_THEMES } from "@thewaver/ss-playground/App/Theme.css";
+import { PLAYGROUND_PALETTES } from "@thewaver/ss-playground/App/Theme.css";
 import person from "@thewaver/ss-playground/App/person.svg";
 
 import { PageLayer } from "../../PageComponents/Layer/Layer";
@@ -693,7 +693,7 @@ const ThemeRow = (props: ThemeRowProps) => (
         ariaLabel={() => props.label}
         sizing={"fill"}
         renderContent={(getFlags) => (
-            <div id={computeThemeRowId(props.theme)} class={`${styles.skinRow} ${PLAYGROUND_THEMES[props.theme]}`}>
+            <div id={computeThemeRowId(props.theme)} class={`${styles.skinRow} ${PLAYGROUND_PALETTES[props.theme]}`}>
                 <div class={styles.skinSamples}>
                     <PageRadioContent flags={getFlags}>{props.label}</PageRadioContent>
 

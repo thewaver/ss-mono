@@ -1,6 +1,6 @@
 import { style, styleVariants } from "@vanilla-extract/css";
 
-import { skinEntries, skinVars } from "../../Skins/Skin.css";
+import { skinEntries } from "../../Skins/Skin.css";
 import { FOCUS_RING_WIDTH, RAINBOW, RAINBOW_HUES, themeVars } from "../../Theme.css";
 
 export const AXIS_HEIGHT = 22;
@@ -114,14 +114,14 @@ export const timelineBlock = style({
             filter: "brightness(1.2)",
         },
         [`&.${isFocusVisible}`]: {
-            outline: `${FOCUS_RING_WIDTH}px solid ${skinVars.outlineColor}`,
+            outline: `${FOCUS_RING_WIDTH}px solid ${themeVars.color.outline.main}`,
             outlineOffset: 1,
         },
         [`&.${isHeldStart}`]: {
-            boxShadow: `inset ${HELD_EDGE_WIDTH}px 0 0 ${skinVars.outlineColor}`,
+            boxShadow: `inset ${HELD_EDGE_WIDTH}px 0 0 ${themeVars.color.outline.main}`,
         },
         [`&.${isHeldEnd}`]: {
-            boxShadow: `inset -${HELD_EDGE_WIDTH}px 0 0 ${skinVars.outlineColor}`,
+            boxShadow: `inset -${HELD_EDGE_WIDTH}px 0 0 ${themeVars.color.outline.main}`,
         },
         [`&.${isDisabled}`]: {
             filter: themeVars.disabled.filter,

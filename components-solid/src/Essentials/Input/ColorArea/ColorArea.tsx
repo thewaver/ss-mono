@@ -70,7 +70,6 @@ const ColorAreaElement = (props: ColorAreaElementProps) => {
             role="group"
             aria-label={getAriaLabel()}
             aria-disabled={getIsDisabled() || undefined}
-            aria-invalid={access(props.flags).hasError || undefined}
             onMouseEnter={(e) => {
                 if (getIsDisabled()) return;
 
@@ -97,6 +96,7 @@ const ColorAreaElement = (props: ColorAreaElementProps) => {
                         step={access(props.step)}
                         aria-label={access(props.axisLabels)[axis]}
                         aria-valuetext={ColorAreaUtils.computeValueText(access(props.hsv), axis)}
+                        aria-invalid={access(props.flags).hasError || undefined}
                         aria-disabled={getIsDisabled() || undefined}
                         onInput={(e) => {
                             const element = e.currentTarget;

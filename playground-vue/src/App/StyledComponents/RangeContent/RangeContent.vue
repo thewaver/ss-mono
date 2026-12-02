@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed } from "vue";
 
-import { skinVars } from "@thewaver/ss-playground/App/Skins/Skin.css";
 import { DEFAULT_RANGE_CONTENT_LENGTH } from "@thewaver/ss-playground/App/StyledComponents/RangeContent/RangeContent.const";
 import * as styles from "@thewaver/ss-playground/App/StyledComponents/RangeContent/RangeContent.css";
+import { themeVars } from "@thewaver/ss-playground/App/Theme.css";
 import { assignInlineVars } from "@vanilla-extract/dynamic";
 
 import { useLayerClass } from "../Layer/Layer.context";
@@ -32,8 +32,8 @@ const fillSpan = computed(() => `calc(${center(fill.value.end)} - ${fillStart.va
 
 const valueVars = computed(() =>
     assignInlineVars({
-        [skinVars.startValue]: `${fill.value.start}`,
-        [skinVars.endValue]: `${fill.value.end}`,
+        [themeVars.styles.startValue]: `${fill.value.start}`,
+        [themeVars.styles.endValue]: `${fill.value.end}`,
     }),
 );
 </script>

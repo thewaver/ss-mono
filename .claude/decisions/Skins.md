@@ -6,14 +6,24 @@ Part of the decisions record. Every heading is indexed in `.claude/decisions.md`
 
 **A Theme is values — colors and the scales, spacing, font sizes, radii, durations; a Skin is CSS: shape and where
 those values go** — the user's split, in their words "Theme is consts, Skin is css", taken after comparing Material
-UI, whose theme holds a few scales and whose per-component detail is CSS written per component. The two stay
-separate so any Theme combines with any Skin. Shaded paints a gradient button; another Skin might paint a bordered
+UI, whose theme holds a few scales and whose per-component detail is CSS written per component. **The Theme is the
+main object, and the Skin sits under it** — the user's later design, in their words `currentTheme = {
+...SHARED_THEME_VALUES, ...userSelectedPalette, ...userSelectedStyles }`. In `Theme.const.ts` a palette holds only
+colors (`ALL_PALETTES`) and `SHARED_THEME_VALUES` the scales; `Theme.css.ts` joins the two into one class per
+palette (`PLAYGROUND_PALETTES`, still picked by the "theme" setting), and the picked Skin's root class supplies
+the styles, so the current Theme on the page is the palette's class plus the Skin's. The variables a Skin reads
+are `themeVars.styles` (`barAngle`, `startValue`, `endValue`). **A Skin defines no colors**: the accent and the
+focus ring are the Theme's own `primary.main` and `outline.main`, which is what the Skin's two color variables
+used to fall back to before they were removed. The palette and the Skin stay separate so any palette combines with
+any Skin. **The painted set ships this Theme's type, as Material UI does** — the user's decision, which retired the
+earlier rule that a shipped painter reads only the Skins: its painters read the Theme freely, and its consumer fills
+in the type. **The headless set carries no Theme**, and its consumer brings any Theme shape and any painters; the two
+deliveries keep opposite philosophies on purpose. Shaded paints a gradient button; another Skin might paint a bordered
 one with heavily rounded corners, from the same Theme. A Skin owns everything that paints — color, background,
 shadow, border, radius, padding, font — and the size of a bar's parts and the split pane's grip, written as plain
 widths and heights; display, position, z-index, transforms and transitions stay in the painter. **A Skin hands
-painters no values**: `skinVars` keeps only `accentColor` and `outlineColor`, each a color many unrelated painters
-must match (the user kept both), and the values painters write for Skins to read (`barAngle`, `startValue`,
-`endValue`). A size a Skin sets is never read back by a painter: a painter that used to compute with one was
+painters no values**; the only variables between the two are those painters write for Skins to read
+(`themeVars.styles`). A size a Skin sets is never read back by a painter: a painter that used to compute with one was
 rebuilt so the layout follows whatever size the Skin wrote (below, under the bars). **A Skin is picked the way a
 Theme is**: a class on `<html>`, swapped from the left nav's settings (`PageComponents/Skin`, beside
 `PageComponents/Theme`), from `PLAYGROUND_SKINS` in `Skins/Skin.const.ts`. **Shadows belong to the Skins, and the Theme has
@@ -179,7 +189,7 @@ planned for.
   holds the hint, with the fill and thumb beside it over the track's border, as Range's are: a border on the box
   itself had pushed the thumb inward, and a fill inside the bordered track missed the thumb's edge by that border's
   width. The fill is unclipped and paints over the border and the hint, the user's call, so the hint is covered as
-  the thumb passes; the painter does not fade it, and a Skin that wants a fade reads `skinVars.endValue`. Shaded keeps the slide button's
+  the thumb passes; the painter does not fade it, and a Skin that wants a fade reads `themeVars.styles.endValue`. Shaded keeps the slide button's
   earlier paint, every other Skin paints its track, fill and thumb with its range's (`RANGE_TRACK`, `RANGE_FILL`,
   `RANGE_THUMB`), so the two stay in step until a Skin parts them — Flat does: its slide button is a pill and
   its thumb takes the strip's main color with the arrow in the family's `contrast`, because a thumb as tall as its
@@ -188,7 +198,7 @@ planned for.
   the shared states for the toggle's handle, matched on the row around it, as is a progress fill's error.
 - **A bar's axis is a state; its text direction is not** — the user's call. `isVertical` is on each part of a
   standing progress bar or range (the progress painter's own `orientation`, since `Progress` has none). The state
-  sets `skinVars.barAngle` (`Skins/Skin.css.ts`), and a gradient along a bar takes that angle, so a Skin writes
+  sets `themeVars.styles.barAngle` (`Theme.css.ts`), and a gradient along a bar takes that angle, so a Skin writes
   each gradient once and needs no vertical rule — the user's call, to be rid of selectors combining two states. A Skin paints the same in a right-to-left box: a gradient
   along the bar keeps its direction there. **A pair's thumbs are one entry with two states**, `isStart` and
   `isEnd` — the user's pick over two entries, since a Skin writes the thumb once and only the difference; a
@@ -226,18 +236,13 @@ planned for.
   over a pane entry of SplitPane's own, so a pane looks like every other box of content in its Skin. The frame starts on the old 25% border and 10% background and no rounding: `SplitPane` hands the frame's corners
   to the panes at its ends and clips them there, so a rounded frame in the base rounded every square Skin's panes.
   The Skins that round their panels (Flat, Glossy, Shaded, Tek) round the frame themselves. The comparison example's
-  image box keeps no entry, since the picture covers it. **`skinVars.accentColor` is the Skin's accent** — the user's design: the color a painter uses for a current
+  image box keeps no entry, since the picture covers it. **The accent is the Theme's `primary.main`**: the color a painter uses for a current
   item's mark, an always-on accent or a drop and resize line (Carousel's current dot, FlyoutMenu's current link and
   submenu arrow, MenuItem's check, TableOfContents' current bar, Sortable's and Table's drop lines, Table's resize
-  line, the Paginator demo's row numbers). It is a variable rather than an entry because those uses paint different
-  properties. It falls back to the Theme's `primary.main`; a Skin sets `skinColorVars.accentColor` in its root style
-  to change it, and `define` resets it at every Skin root, so a nested Skin does not inherit the outer one's. Named
-  after CSS's `accent-color`, since "highlight" already means the hover floater here. **`skinVars.outlineColor` is
-  the focus ring's color**, the user's call to make it work like `accentColor`: it falls back to the Theme's
-  `outline.main`, a Skin overrides it through `skinColorVars.outlineColor`, and the page-wide `:focus-visible` rule
-  lives in `Skin.css.ts` beside it, so the real ring and every painted copy of it (`SegmentedInput`'s caret cell,
-  `TagInput`'s picked tag, `ColorArea`, the Exotics' and Pages' rings) stay one color. Named after CSS's
-  `outline-color`, since "outline" means the focus indicator here. **`Calendar`'s month title
+  line, the Paginator demo's row numbers). **The focus ring is the Theme's `outline.main`**, and the page-wide
+  `:focus-visible` rule lives in `Skin.css.ts`, so the real ring and every painted copy of it (`SegmentedInput`'s
+  caret cell, `TagInput`'s picked tag, `ColorArea`, the Exotics' and Pages' rings) stay one color. Neither is a Skin
+  variable any more: a Skin defines no colors, the user's call. **`Calendar`'s month title
   wears `decoration`**, the user's call: it is a small button opening a picker, like the picker triggers. **The
   Appearance page's Input group shows `InlineEdit` at rest and hovered**, its painter handed fixed flags since the
   previews cannot be hovered. The same way, the **Drop zone** column shows the file drop zone's painter in five fixed states and the

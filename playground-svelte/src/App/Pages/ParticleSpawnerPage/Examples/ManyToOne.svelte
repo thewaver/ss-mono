@@ -6,6 +6,7 @@
     } from "@thewaver/ss-playground/App/Pages/ParticleSpawnerPage/ParticleSpawnerPage.const";
     import * as styles from "@thewaver/ss-playground/App/Pages/ParticleSpawnerPage/ParticleSpawnerPage.css";
 
+    import { trackTheme } from "../../../PageComponents/Theme/ThemeSvelte.const.svelte";
     import type { ParticleSpawnerExampleProps } from "../ParticleSpawnerPage.types";
 
     const SPAWNER_POSITIONS = [
@@ -33,7 +34,7 @@
         }
     };
 
-    const particleSrc = createParticleSrc();
+    const particleSrc = $derived(trackTheme(createParticleSrc));
 
     let targetRef = $state<HTMLElement>();
 </script>

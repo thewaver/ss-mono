@@ -1,6 +1,6 @@
 import { globalStyle, style } from "@vanilla-extract/css";
 
-import { skinEntries, skinStates, skinVars } from "../../Skins/Skin.css";
+import { skinEntries, skinStates } from "../../Skins/Skin.css";
 import { themeVars } from "../../Theme.css";
 
 export const isHovered = style([skinStates.isHovered]);
@@ -39,7 +39,7 @@ export const menuItemSubmenuMark = style({
 
 export const menuItemMark = style({
     width: "1ch",
-    color: skinVars.accentColor,
+    color: themeVars.color.primary.main,
     fontSize: themeVars.fontSize.small,
     textAlign: "center",
 });

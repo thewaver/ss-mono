@@ -60,8 +60,16 @@ happens, in order if order matters, and say which part is the defect, in terms o
 mechanism comes after, if at all. **A fault already fixed** is reported as what was wrong and what was done, not as
 a reconstruction of behavior the user will never see.
 
-**A loosely used term is confirmed, not silently interpreted.** Where the word they reached for could mean something
-other than what they seem to intend, ask in one line — _"did you mean X?"_ — and nothing more. Safety outranks
+**A question is for a critical issue that cannot be inferred — nothing else.** The user's rule, after a question whose
+own lean admitted the other options were not real readings. Before asking anything, look at the
+code, these documents and the rules, and last at how similar published products solve it (Material UI, React Aria
+and the like). Whatever that settles is taken, built, and named in the report as the reading taken, so they check it
+by outcome. A question survives only when two readings both still fit after all of that and building the wrong one
+is expensive to undo. Everything below about how to ask applies only to a question that passed this test.
+
+**A loosely used term is confirmed, not silently interpreted — when the code does not settle it.** Where the word
+they reached for could still mean two things after reading the code, ask in one line — _"did you mean X?"_ — and
+nothing more. Safety outranks
 brevity here: the time it was not read the intended way is the expensive one. Do not mirror a technical term back
 because they used it first. **It is about terms, never spelling**: a typo is read through.
 

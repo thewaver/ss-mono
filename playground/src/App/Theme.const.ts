@@ -7,37 +7,38 @@ export const BORDER_RADIUS_FULL = 10;
 
 export type ColorFamily = { dark: Color.HSL; main: Color.HSL; light: Color.HSL; contrast: Color.HSL };
 
-const SHARED_THEME_VALUES = {
+const SHARED_PALETTE = {
     scheme: "dark",
-    color: {
-        info: {
-            dark: "hsl(210, 100%, 50%)",
-            main: "hsl(210, 100%, 60%)",
-            light: "hsl(210, 100%, 70%)",
-            contrast: "hsl(210, 100%, 0%)",
-        },
-        success: {
-            dark: "hsl(90, 100%, 40%)",
-            main: "hsl(90, 100%, 50%)",
-            light: "hsl(90, 100%, 60%)",
-            contrast: "hsl(90, 100%, 0%)",
-        },
-        alert: {
-            dark: "hsl(45, 100%, 40%)",
-            main: "hsl(45, 100%, 50%)",
-            light: "hsl(45, 100%, 60%)",
-            contrast: "hsl(45, 100%, 0%)",
-        },
-        error: {
-            dark: "hsl(15, 100%, 50%)",
-            main: "hsl(15, 100%, 60%)",
-            light: "hsl(15, 100%, 70%)",
-            contrast: "hsl(15, 100%, 0%)",
-        },
-        outline: {
-            main: "rgb(255, 0, 255)",
-        },
+    info: {
+        dark: "hsl(210, 100%, 50%)",
+        main: "hsl(210, 100%, 60%)",
+        light: "hsl(210, 100%, 70%)",
+        contrast: "hsl(210, 100%, 0%)",
     },
+    success: {
+        dark: "hsl(90, 100%, 40%)",
+        main: "hsl(90, 100%, 50%)",
+        light: "hsl(90, 100%, 60%)",
+        contrast: "hsl(90, 100%, 0%)",
+    },
+    alert: {
+        dark: "hsl(45, 100%, 40%)",
+        main: "hsl(45, 100%, 50%)",
+        light: "hsl(45, 100%, 60%)",
+        contrast: "hsl(45, 100%, 0%)",
+    },
+    error: {
+        dark: "hsl(15, 100%, 50%)",
+        main: "hsl(15, 100%, 60%)",
+        light: "hsl(15, 100%, 70%)",
+        contrast: "hsl(15, 100%, 0%)",
+    },
+    outline: {
+        main: "rgb(255, 0, 255)",
+    },
+};
+
+export const SHARED_THEME_VALUES = {
     spacing: {
         quarter: "2px",
         half: "4px",
@@ -71,10 +72,9 @@ const SHARED_THEME_VALUES = {
     },
 } as const;
 
-export const DEFAULT_THEME_VALUES = {
-    ...SHARED_THEME_VALUES,
+export const DEFAULT_PALETTE = {
     color: {
-        ...SHARED_THEME_VALUES.color,
+        ...SHARED_PALETTE,
         primary: {
             dark: { h: 0, s: 0, l: 70 },
             main: { h: 0, s: 0, l: 80 },
@@ -104,10 +104,9 @@ export const DEFAULT_THEME_VALUES = {
     },
 } as const;
 
-export const CONTRAST_THEME_VALUES = {
-    ...SHARED_THEME_VALUES,
+const CONTRAST_PALETTE = {
     color: {
-        ...SHARED_THEME_VALUES.color,
+        ...SHARED_PALETTE,
         primary: {
             dark: { h: 120, s: 100, l: 40 },
             main: { h: 120, s: 100, l: 50 },
@@ -159,9 +158,9 @@ const PRIMARY_CYAN: ColorFamily = {
 };
 
 const PRIMARY_PINK: ColorFamily = {
-    dark: { h: 330, s: 100, l: 65 },
-    main: { h: 330, s: 100, l: 70 },
-    light: { h: 330, s: 100, l: 75 },
+    dark: { h: 330, s: 100, l: 70 },
+    main: { h: 330, s: 100, l: 75 },
+    light: { h: 330, s: 100, l: 80 },
     contrast: { h: 330, s: 100, l: 0 },
 };
 
@@ -218,32 +217,36 @@ const SURFACE_PRIMARY_SUPPORT = {
     plum: ["pink"],
 } as const satisfies Record<SurfaceName, readonly PrimaryName[]>;
 
-export type MixedThemeName = {
+export type MixedPaletteName = {
     [S2 in SurfaceName]: `${Exclude<SurfaceName, S2>}_${S2}_${(typeof SURFACE_PRIMARY_SUPPORT)[S2][number]}`;
 }[SurfaceName];
 
-const toMixedTheme = (S1: ColorFamily, S2: ColorFamily, primary: ColorFamily) => ({
-    ...SHARED_THEME_VALUES,
+const toMixedPalette = (S1: ColorFamily, S2: ColorFamily, primary: ColorFamily) => ({
     color: {
-        ...SHARED_THEME_VALUES.color,
+        ...SHARED_PALETTE,
         primary,
         layers: {
-            level0: toCssFamily(S1),
+            level0: toCssFamily({
+                dark: { ...S1.dark, s: S1.dark.s - 5, l: S2.dark.l - 5 },
+                main: { ...S1.main, s: S1.main.s - 5, l: S2.main.l - 5 },
+                light: { ...S1.light, s: S1.light.s - 5, l: S2.light.l - 5 },
+                contrast: S1.contrast,
+            }),
             level1: toCssFamily(S2),
             level2: toCssFamily({
-                dark: { ...S2.dark, l: S2.dark.l - 5 },
-                main: { ...S2.main, l: S2.main.l - 5 },
-                light: { ...S2.light, l: S2.light.l - 5 },
+                dark: { ...S2.dark, s: S1.dark.s + 0, l: S2.dark.l + 5 },
+                main: { ...S2.main, s: S1.main.s + 0, l: S2.main.l + 5 },
+                light: { ...S2.light, s: S1.light.s + 0, l: S2.light.l + 5 },
                 contrast: S2.contrast,
             }),
         },
     },
 });
 
-const MIXED_THEMES = Object.fromEntries(
+const MIXED_PALETTES = Object.fromEntries(
     Object.entries(SURFACES).flatMap(([name1, S1]) =>
         Object.entries(SURFACES)
-            .filter(([name2]) => name1 !== name2)
+            //.filter(([name2]) => name1 !== name2)
             .flatMap(([name2, S2]) =>
                 Object.entries(PRIMARIES)
                     .filter(([primaryName]) =>
@@ -253,14 +256,14 @@ const MIXED_THEMES = Object.fromEntries(
                     )
                     .map(([primaryName, primary]) => [
                         `${name1}_${name2}_${primaryName}`,
-                        toMixedTheme(S1, S2, primary),
+                        toMixedPalette(S1, S2, primary),
                     ]),
             ),
     ),
-) as Record<MixedThemeName, ReturnType<typeof toMixedTheme>>;
+) as Record<MixedPaletteName, ReturnType<typeof toMixedPalette>>;
 
-export const ALL_THEMES = {
-    default: DEFAULT_THEME_VALUES,
-    contrast: CONTRAST_THEME_VALUES,
-    ...MIXED_THEMES,
+export const ALL_PALETTES = {
+    default: DEFAULT_PALETTE,
+    contrast: CONTRAST_PALETTE,
+    ...MIXED_PALETTES,
 };

@@ -128,7 +128,6 @@ const RangeElement = defineComponent(
                                 aria-describedby={ariaDescribedBy.value}
                                 aria-orientation={props.orientation === "vertical" ? "vertical" : undefined}
                                 aria-disabled={isDisabled || undefined}
-                                aria-required={props.isRequired || undefined}
                                 aria-invalid={props.flags.hasError || undefined}
                                 onPointerdown={(e) => thumbs.handlePointerDown(e, e.currentTarget as HTMLInputElement)}
                                 onPointermove={(e) => thumbs.handlePointerMove(e, e.currentTarget as HTMLInputElement)}
@@ -185,7 +184,6 @@ const RangeElement = defineComponent(
             thumbLabels: null,
             computeValueText: null,
             computeValueAtPoint: null,
-            isRequired: Boolean,
             values: null,
             isTabbable: Boolean,
             setValue: null,
@@ -255,7 +253,6 @@ export const Range = defineComponent(
                                     name={props.name}
                                     ariaLabel={props.ariaLabel}
                                     thumbLabels={props.thumbLabels}
-                                    isRequired={props.isRequired}
                                     orientation={orientation}
                                     min={getMin()}
                                     max={getMax()}
@@ -308,7 +305,6 @@ export const Range = defineComponent(
             "thumbLabels": null,
             "computeValueText": null,
             "computeValueAtPoint": null,
-            "isRequired": Boolean,
             "orientation": null,
             "min": null,
             "max": null,

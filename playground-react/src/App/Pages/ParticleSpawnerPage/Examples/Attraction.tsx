@@ -7,10 +7,11 @@ import {
 } from "@thewaver/ss-playground/App/Pages/ParticleSpawnerPage/ParticleSpawnerPage.const";
 import * as styles from "@thewaver/ss-playground/App/Pages/ParticleSpawnerPage/ParticleSpawnerPage.css";
 
+import { useThemed } from "../../../PageComponents/Theme/ThemeReact.const";
 import type { AttractionExampleProps } from "../ParticleSpawnerPage.types";
 
 export const AttractionExample = (props: AttractionExampleProps) => {
-    const [particleSrc] = useState(createParticleSrc);
+    const particleSrc = useThemed(createParticleSrc);
 
     const [targetRef, setTargetRef] = useState<HTMLElement | null>(null);
     const [attractorRef, setAttractorRef] = useState<HTMLElement | null>(null);

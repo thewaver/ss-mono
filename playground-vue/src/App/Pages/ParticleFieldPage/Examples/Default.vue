@@ -15,6 +15,7 @@ import { computeParticlePos } from "@thewaver/ss-playground/App/Pages/ParticleFi
 import { themeVars } from "@thewaver/ss-playground/App/Theme.css";
 import type { Count2d } from "@thewaver/ss-utils";
 
+import { useThemed } from "../../../PageComponents/Theme/ThemeVue.const";
 import type { ParticleFieldExampleProps } from "../ParticleFieldPage.types";
 
 const NO_PROGRESS = 0;
@@ -27,7 +28,7 @@ const props = withDefaults(defineProps<Props>(), { progress: NO_PROGRESS });
 const playback = useModel(props, "playback");
 const progress = useModel(props, "progress");
 
-const src = computed(() =>
+const src = useThemed(() =>
     ParticlePictureUtils.createDotSrc(themeVars.color.success.light, themeVars.color.success.dark),
 );
 

@@ -1,28 +1,13 @@
-import { createVar, fallbackVar, globalStyle, layer, style } from "@vanilla-extract/css";
+import { globalStyle, layer, style } from "@vanilla-extract/css";
 
 import type { SkinEntry, SkinState } from "./Skin.types";
 
-import { FOCUS_RING_WIDTH, themeVars } from "../Theme.css";
+import { FOCUS_RING_WIDTH, themeStyleVars, themeVars } from "../Theme.css";
 
 export const skinLayer = layer("skin");
 
-const barAngle = createVar();
-
-export const skinColorVars = {
-    accentColor: createVar(),
-    outlineColor: createVar(),
-};
-
-export const skinVars = {
-    barAngle: fallbackVar(barAngle, "90deg"),
-    accentColor: fallbackVar(skinColorVars.accentColor, themeVars.color.primary.main),
-    outlineColor: fallbackVar(skinColorVars.outlineColor, themeVars.color.outline.main),
-    startValue: createVar(),
-    endValue: createVar(),
-};
-
 globalStyle(":focus-visible", {
-    outline: `${FOCUS_RING_WIDTH}px solid ${skinVars.outlineColor}`,
+    outline: `${FOCUS_RING_WIDTH}px solid ${themeVars.color.outline.main}`,
 });
 
 export const skinBoundary = style({});
@@ -95,7 +80,7 @@ export const skinStates: Record<SkinState, string> = {
     isCarrying: style({}),
     isReceiving: style({}),
     isMixed: style({}),
-    isVertical: style({ vars: { [barAngle]: "0deg" } }),
+    isVertical: style({ vars: { [themeStyleVars.barAngle]: "0deg" } }),
     isStart: style({}),
     isEnd: style({}),
     isJoinedBlockStart: style({}),

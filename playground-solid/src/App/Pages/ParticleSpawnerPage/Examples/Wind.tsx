@@ -7,10 +7,11 @@ import {
 } from "@thewaver/ss-playground/App/Pages/ParticleSpawnerPage/ParticleSpawnerPage.const";
 import * as styles from "@thewaver/ss-playground/App/Pages/ParticleSpawnerPage/ParticleSpawnerPage.css";
 
+import { trackTheme } from "../../../PageComponents/Theme/ThemeSolid.const";
 import type { WindExampleProps } from "../ParticleSpawnerPage.types";
 
 export const WindExample = (props: WindExampleProps) => {
-    const particleSrc = createParticleSrc();
+    const getParticleSrc = createMemo(() => trackTheme(createParticleSrc));
 
     const [getTargetRef, setTargetRef] = createSignal<HTMLElement>();
 
@@ -45,7 +46,7 @@ export const WindExample = (props: WindExampleProps) => {
                 <ParticleSpawner
                     {...props}
                     targets={() => [getTargetRef()]}
-                    src={particleSrc}
+                    src={getParticleSrc}
                     particleModifiers={getModifiers()}
                     computeParticleAnimation={computeParticleAnimation}
                 />

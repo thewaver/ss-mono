@@ -15,9 +15,9 @@ export type RangeCbs = BaseRangeCbs & {
     onMouseLeave?: (e: MouseEvent<HTMLInputElement>) => void;
 };
 
-type RangeRequiredState = Required<Omit<BaseRangeValues, "name" | "ariaLabel" | "thumbLabels" | "isRequired">>;
+type RangeRequiredState = Required<Omit<BaseRangeValues, "name" | "ariaLabel" | "thumbLabels">>;
 
-type RangeOptionalState = Pick<BaseRangeValues, "name" | "ariaLabel" | "thumbLabels" | "isRequired">;
+type RangeOptionalState = Pick<BaseRangeValues, "name" | "ariaLabel" | "thumbLabels">;
 
 export type RangeElementProps = RangeCbs &
     InteractionControlProps<RangeRenderProps> &

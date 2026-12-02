@@ -1,6 +1,6 @@
 import { style } from "@vanilla-extract/css";
 
-import { skinEntries, skinStates, skinVars } from "../../Skins/Skin.css";
+import { skinEntries, skinStates } from "../../Skins/Skin.css";
 import { themeVars } from "../../Theme.css";
 
 export const isCarried = style([skinStates.isCarried]);
@@ -68,7 +68,7 @@ export const sortableEmpty = style({
 const sortableMarker = style({
     alignSelf: "stretch",
     borderRadius: themeVars.borderRadius.half,
-    backgroundColor: skinVars.accentColor,
+    backgroundColor: themeVars.color.primary.main,
 });
 
 export const sortableMarkerRow = style([sortableMarker, { width: 3 }]);

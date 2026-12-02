@@ -1,8 +1,8 @@
 import type { CSSProperties } from "react";
 
-import { skinVars } from "@thewaver/ss-playground/App/Skins/Skin.css";
 import { DEFAULT_RANGE_CONTENT_LENGTH } from "@thewaver/ss-playground/App/StyledComponents/RangeContent/RangeContent.const";
 import * as styles from "@thewaver/ss-playground/App/StyledComponents/RangeContent/RangeContent.css";
+import { themeVars } from "@thewaver/ss-playground/App/Theme.css";
 import { assignInlineVars } from "@vanilla-extract/dynamic";
 
 import { useLayerClass } from "../Layer/Layer.context";
@@ -41,8 +41,8 @@ export const PageRangeContent = (props: RangeContentProps) => {
             style={{
                 ...(orientation === "vertical" ? { height: `${length}px` } : { width: `${length}px` }),
                 ...(assignInlineVars({
-                    [skinVars.startValue]: `${fill.start}`,
-                    [skinVars.endValue]: `${fill.end}`,
+                    [themeVars.styles.startValue]: `${fill.start}`,
+                    [themeVars.styles.endValue]: `${fill.end}`,
                 }) as CSSProperties),
             }}
         >

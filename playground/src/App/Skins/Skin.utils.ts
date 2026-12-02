@@ -5,11 +5,9 @@ import type { SkinColorFamily, SkinEntry, SkinLevelFamilies, SkinLevelValues, Sk
 
 import { layerLevelVariants } from "../StyledComponents/Layer/Layer.css";
 import { BODY_FONT_FAMILY } from "../Theme.css";
-import { skinBoundary, skinColorVars, skinEntries, skinLayer, skinSelectors } from "./Skin.css";
+import { skinBoundary, skinEntries, skinLayer, skinSelectors } from "./Skin.css";
 
-const UNSET_VARS = Object.fromEntries(Object.values(skinColorVars).map((skinVar) => [skinVar, "initial"]));
-
-const ROOT_RESET = { fontFamily: BODY_FONT_FAMILY, vars: UNSET_VARS };
+const ROOT_RESET = { fontFamily: BODY_FONT_FAMILY };
 
 const LEVELS: LayerLevel[] = [0, 1, 2];
 
@@ -138,7 +136,7 @@ export namespace SkinUtils {
 
         globalStyle(`.${root}`, {
             "@layer": {
-                [skinLayer]: { ...ROOT_RESET, vars: { ...ROOT_RESET.vars, ...computeLevelVars(levelVars, 0) } },
+                [skinLayer]: { ...ROOT_RESET, vars: computeLevelVars(levelVars, 0) },
             },
         });
 

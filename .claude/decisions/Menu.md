@@ -157,8 +157,10 @@ attributes onto a ref a consumer handed it was an open question with nothing els
 pickers answered it first — the library needed ARIA on a control the consumer painted, and the answer taken
 there was that **the library owns the element** (_"The pickers own their trigger"_). Applied here, the question
 stops arising rather than being answered: `ContextMenu` renders a `div` with `tabindex="0"` (`-1` while
-disabled), `role="group"`, the required `regionAriaLabel`, and `aria-haspopup`, `aria-expanded` and
-`aria-controls` pointing at the menu, and everything inside it is `renderRegion`'s.
+disabled), `role="group"`, the required `regionAriaLabel`, and `aria-controls` pointing at the menu while it is open, and
+everything inside it is `renderRegion`'s. **It carries no `aria-haspopup` or `aria-expanded`**: WAI-ARIA 1.2 lists
+neither for `group`, so a screen reader may drop both, and Radix's context menu trigger carries neither either.
+The region's name is where a consumer says that it opens a menu.
 
 - **The role and the name are part of the same fix, not a follow-up.** A focusable box that announces as
   nothing is the same fault as a tab stop with no name anywhere else, and the region's name cannot be the

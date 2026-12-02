@@ -10,3 +10,22 @@ export const toCssFamily = (family: ColorFamily) => ({
     light: toHslCss(family.light),
     contrast: toHslCss(family.contrast),
 });
+
+const rootClassListeners = new Set<() => void>();
+
+let rootClassObserver: MutationObserver | undefined;
+
+export const getRootClass = () => document.documentElement.className;
+
+export const subscribeToRootClass = (listener: () => void) => {
+    rootClassListeners.add(listener);
+
+    if (!rootClassObserver) {
+        rootClassObserver = new MutationObserver(() => rootClassListeners.forEach((notify) => notify()));
+        rootClassObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    }
+
+    return () => {
+        rootClassListeners.delete(listener);
+    };
+};

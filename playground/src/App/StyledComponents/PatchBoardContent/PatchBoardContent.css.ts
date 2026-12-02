@@ -1,6 +1,6 @@
 import { style } from "@vanilla-extract/css";
 
-import { skinEntries, skinStates, skinVars } from "../../Skins/Skin.css";
+import { skinEntries, skinStates } from "../../Skins/Skin.css";
 import { FOCUS_RING_WIDTH, themeVars } from "../../Theme.css";
 
 export const isCarried = style({});
@@ -34,7 +34,7 @@ export const patchNode = style([
                 borderColor: themeVars.color.primary.main,
             },
             [`&.${isFocusVisible}`]: {
-                outline: `${FOCUS_RING_WIDTH}px solid ${skinVars.outlineColor}`,
+                outline: `${FOCUS_RING_WIDTH}px solid ${themeVars.color.outline.main}`,
                 outlineOffset: 2,
             },
             [`&.${isCarried}`]: {
@@ -99,7 +99,7 @@ export const patchSocket = style([
                 borderStyle: "dashed",
             },
             [`&.${isFocusVisible}`]: {
-                outline: `${FOCUS_RING_WIDTH}px solid ${skinVars.outlineColor}`,
+                outline: `${FOCUS_RING_WIDTH}px solid ${themeVars.color.outline.main}`,
                 outlineOffset: 2,
             },
             [`&.${isDisabled}`]: {

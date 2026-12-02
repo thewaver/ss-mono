@@ -8,6 +8,7 @@ import {
 } from "@thewaver/ss-playground/App/Pages/ParticleSpawnerPage/ParticleSpawnerPage.const";
 import * as styles from "@thewaver/ss-playground/App/Pages/ParticleSpawnerPage/ParticleSpawnerPage.css";
 
+import { useThemed } from "../../../PageComponents/Theme/ThemeVue.const";
 import type { ParticleSpawnerExampleProps } from "../ParticleSpawnerPage.types";
 
 const TARGET_POSITIONS = [
@@ -36,7 +37,7 @@ const targetRefSetters = TARGET_POSITIONS.map((_, index) => (target: Element | C
     targetRefs.value = targetRefs.value.map((ref, refIndex) => (refIndex === index ? element : ref));
 });
 
-const particleSrc = createParticleSrc();
+const particleSrc = useThemed(createParticleSrc);
 </script>
 
 <template>

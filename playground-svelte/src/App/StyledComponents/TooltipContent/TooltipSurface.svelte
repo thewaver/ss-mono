@@ -11,6 +11,7 @@
     } from "@thewaver/ss-playground/App/StyledComponents/TooltipContent/TooltipContent.utils";
     import type { Size2d } from "@thewaver/ss-utils";
 
+    import { getThemeClass } from "../../PageComponents/Theme/ThemeSvelte.const.svelte";
     import { getNextLayerClass } from "../Layer/Layer.context";
     import type { TooltipSurfaceProps } from "./TooltipContent.types";
 
@@ -35,6 +36,8 @@
 
     const skin = $derived.by(() => {
         const size = probeSize;
+
+        getThemeClass();
 
         if (!probe || size.width <= 0 || size.height <= 0) return undefined;
 

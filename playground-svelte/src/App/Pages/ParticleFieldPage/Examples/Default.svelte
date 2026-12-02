@@ -12,6 +12,7 @@
     import { themeVars } from "@thewaver/ss-playground/App/Theme.css";
     import type { Count2d } from "@thewaver/ss-utils";
 
+    import { trackTheme } from "../../../PageComponents/Theme/ThemeSvelte.const.svelte";
     import type { ParticleFieldExampleProps } from "../ParticleFieldPage.types";
 
     let {
@@ -26,7 +27,9 @@
     }: ParticleFieldExampleProps &
         Pick<ParticleFieldProps, "computeShapePoints" | "shapeJoinRadii" | "progress" | "renderer"> = $props();
 
-    const src = ParticlePictureUtils.createDotSrc(themeVars.color.success.light, themeVars.color.success.dark);
+    const src = $derived(
+        trackTheme(() => ParticlePictureUtils.createDotSrc(themeVars.color.success.light, themeVars.color.success.dark)),
+    );
 
     const origin = $derived(CellAnimationOrigins.computeOrigin(originType, otherProps.cellCount));
 

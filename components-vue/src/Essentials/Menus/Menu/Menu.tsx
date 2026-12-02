@@ -1123,8 +1123,6 @@ export const ContextMenu = defineComponent(
                         role="group"
                         tabindex={isDisabled ? -1 : 0}
                         aria-label={props.regionAriaLabel}
-                        aria-haspopup="menu"
-                        aria-expanded={isOpen.value}
                         aria-controls={isOpen.value ? menuId : undefined}
                         aria-disabled={isDisabled || undefined}
                     >

@@ -97,8 +97,6 @@
     role="group"
     tabindex={isDisabled ? -1 : 0}
     aria-label={props.regionAriaLabel}
-    aria-haspopup="menu"
-    aria-expanded={visibility}
     aria-controls={visibility ? menuId : undefined}
     aria-disabled={isDisabled || undefined}
 >

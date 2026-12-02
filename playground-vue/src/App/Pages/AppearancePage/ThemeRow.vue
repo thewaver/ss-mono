@@ -6,7 +6,7 @@ import {
     computeThemeRowId,
 } from "@thewaver/ss-playground/App/Pages/AppearancePage/AppearancePage.const";
 import * as styles from "@thewaver/ss-playground/App/Pages/AppearancePage/AppearancePage.css";
-import { PLAYGROUND_THEMES } from "@thewaver/ss-playground/App/Theme.css";
+import { PLAYGROUND_PALETTES } from "@thewaver/ss-playground/App/Theme.css";
 
 import PageRadioContent from "../../StyledComponents/RadioContent/RadioContent.vue";
 import type { ThemeRowProps } from "./AppearancePage.types";
@@ -17,7 +17,7 @@ defineProps<ThemeRowProps>();
 <template>
     <Radio :value="theme" :ariaLabel="label" sizing="fill">
         <template #renderContent="flags">
-            <div :id="computeThemeRowId(theme)" :class="[styles.skinRow, PLAYGROUND_THEMES[theme]]">
+            <div :id="computeThemeRowId(theme)" :class="[styles.skinRow, PLAYGROUND_PALETTES[theme]]">
                 <div :class="styles.skinSamples">
                     <PageRadioContent :flags="flags">{{ label }}</PageRadioContent>
 

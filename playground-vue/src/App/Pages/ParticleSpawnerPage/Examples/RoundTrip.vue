@@ -9,6 +9,7 @@ import {
 } from "@thewaver/ss-playground/App/Pages/ParticleSpawnerPage/ParticleSpawnerPage.const";
 import * as styles from "@thewaver/ss-playground/App/Pages/ParticleSpawnerPage/ParticleSpawnerPage.css";
 
+import { useThemed } from "../../../PageComponents/Theme/ThemeVue.const";
 import type { ParticleSpawnerExampleProps } from "../ParticleSpawnerPage.types";
 
 const OUT_AND_BACK: ParticleRouteStop[] = [0, "spawner"];
@@ -23,7 +24,7 @@ const progress = useModel(props, "progress");
 const targetRef = shallowRef<HTMLElement>();
 
 const particleSrc = createTintableParticleSrc();
-const legTints = createLegTints();
+const legTints = useThemed(createLegTints);
 </script>
 
 <template>

@@ -1,6 +1,5 @@
 import { style } from "@vanilla-extract/css";
 
-import { skinVars } from "../../Skins/Skin.css";
 import { themeVars } from "../../Theme.css";
 
 export const isCurrent = style({});
@@ -14,7 +13,7 @@ export const flyoutMenuLink = style({
 
     selectors: {
         [`&.${isCurrent}`]: {
-            color: skinVars.accentColor,
+            color: themeVars.color.primary.main,
             fontWeight: "bold",
         },
     },
@@ -42,7 +41,7 @@ export const flyoutMenuOverflowToggle = style([
 ]);
 
 export const flyoutMenuChevron = style({
-    color: skinVars.accentColor,
+    color: themeVars.color.primary.main,
     fontSize: themeVars.fontSize.xSmall,
     transition: `transform ${themeVars.animation.duration}`,
 

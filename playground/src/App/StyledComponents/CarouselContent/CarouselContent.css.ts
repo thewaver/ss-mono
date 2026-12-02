@@ -1,6 +1,6 @@
 import { style } from "@vanilla-extract/css";
 
-import { skinEntries, skinVars } from "../../Skins/Skin.css";
+import { skinEntries } from "../../Skins/Skin.css";
 import { themeVars } from "../../Theme.css";
 import { controlButtonBase, isActive, isDisabled, isHovered } from "../ControlButtonContent/ControlButtonContent.css";
 
@@ -66,7 +66,7 @@ export const carouselPick = style([
 
         selectors: {
             [`&.${isCurrent}`]: {
-                backgroundColor: skinVars.accentColor,
+                backgroundColor: themeVars.color.primary.main,
             },
         },
     },

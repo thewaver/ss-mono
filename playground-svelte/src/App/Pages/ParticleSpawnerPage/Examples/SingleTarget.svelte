@@ -6,11 +6,12 @@
     } from "@thewaver/ss-playground/App/Pages/ParticleSpawnerPage/ParticleSpawnerPage.const";
     import * as styles from "@thewaver/ss-playground/App/Pages/ParticleSpawnerPage/ParticleSpawnerPage.css";
 
+    import { trackTheme } from "../../../PageComponents/Theme/ThemeSvelte.const.svelte";
     import type { ParticleSpawnerExampleProps } from "../ParticleSpawnerPage.types";
 
     let { playback = $bindable(), progress = $bindable(0), ...props }: ParticleSpawnerExampleProps = $props();
 
-    const particleSrc = createParticleSrc();
+    const particleSrc = $derived(trackTheme(createParticleSrc));
 
     let targetRef = $state<HTMLElement>();
 </script>

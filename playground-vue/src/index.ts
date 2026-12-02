@@ -6,7 +6,7 @@ import { MENU_DESCRIPTIONS } from "@thewaver/ss-playground/App/MenuDescriptions.
 import { NavSettingsUtils } from "@thewaver/ss-playground/App/PageComponents/NavSettings/NavSettings.utils";
 import { toPageViewRoute } from "@thewaver/ss-playground/App/PageComponents/ViewTabs/ViewTabs.const";
 import { PLAYGROUND_SKINS } from "@thewaver/ss-playground/App/Skins/Skin.const";
-import { PLAYGROUND_THEMES } from "@thewaver/ss-playground/App/Theme.css";
+import { PLAYGROUND_PALETTES } from "@thewaver/ss-playground/App/Theme.css";
 
 import { AppUtils } from "./App/App.utils";
 import App from "./App/App.vue";
@@ -59,7 +59,7 @@ const router = createRouter({
     ],
 });
 
-document.documentElement.classList.add(PLAYGROUND_THEMES[NavSettingsUtils.loadTheme()]);
+document.documentElement.classList.add(PLAYGROUND_PALETTES[NavSettingsUtils.loadTheme()]);
 document.documentElement.classList.add(PLAYGROUND_SKINS[NavSettingsUtils.loadSkin()]);
 
 createApp(App).use(router).mount("#root");

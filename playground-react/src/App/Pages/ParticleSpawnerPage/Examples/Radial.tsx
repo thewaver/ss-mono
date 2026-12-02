@@ -7,6 +7,7 @@ import {
 } from "@thewaver/ss-playground/App/Pages/ParticleSpawnerPage/ParticleSpawnerPage.const";
 import * as styles from "@thewaver/ss-playground/App/Pages/ParticleSpawnerPage/ParticleSpawnerPage.css";
 
+import { useThemed } from "../../../PageComponents/Theme/ThemeReact.const";
 import type { ParticleSpawnerExampleProps } from "../ParticleSpawnerPage.types";
 
 const TARGET_POSITIONS = [
@@ -19,7 +20,7 @@ const TARGET_POSITIONS = [
 ];
 
 export const RadialExample = (props: ParticleSpawnerExampleProps) => {
-    const [particleSrc] = useState(createParticleSrc);
+    const particleSrc = useThemed(createParticleSrc);
 
     const [targetRefs, setTargetRefs] = useState<(HTMLElement | undefined)[]>(() =>
         TARGET_POSITIONS.map(() => undefined),

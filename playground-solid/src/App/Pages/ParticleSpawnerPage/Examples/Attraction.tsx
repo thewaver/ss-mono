@@ -7,10 +7,11 @@ import {
 } from "@thewaver/ss-playground/App/Pages/ParticleSpawnerPage/ParticleSpawnerPage.const";
 import * as styles from "@thewaver/ss-playground/App/Pages/ParticleSpawnerPage/ParticleSpawnerPage.css";
 
+import { trackTheme } from "../../../PageComponents/Theme/ThemeSolid.const";
 import type { AttractionExampleProps } from "../ParticleSpawnerPage.types";
 
 export const AttractionExample = (props: AttractionExampleProps) => {
-    const particleSrc = createParticleSrc();
+    const getParticleSrc = createMemo(() => trackTheme(createParticleSrc));
 
     const [getTargetRef, setTargetRef] = createSignal<HTMLElement>();
     const [getAttractorRef, setAttractorRef] = createSignal<HTMLElement>();
@@ -41,7 +42,7 @@ export const AttractionExample = (props: AttractionExampleProps) => {
                     {...props}
                     targets={() => [getTargetRef()]}
                     modMarkers={() => [getAttractorRef()]}
-                    src={particleSrc}
+                    src={getParticleSrc}
                     particleModifiers={getModifiers()}
                     computeParticleAnimation={computeParticleAnimation}
                 />

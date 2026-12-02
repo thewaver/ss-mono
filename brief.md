@@ -29,7 +29,6 @@ Something that misbehaves, or a cost nobody has paid down.
 | 10  | **Any placed control**     | Nothing stops a layout outgrowing the room it is in — a ring can reach past the screen, and a placed toolbar has nothing to collapse into |
 | 10  | **`Menu`, hold and flick** | How far a flick must travel to pick an item is a guess — about 30px on the demo wheel — not a measured number                             |
 | 12  | **Every package**          | A lookup past the end of an array is used as if it found something; the compiler option that would catch it is off                        |
-| 18  | **Essentials painters**    | They still read the Theme for some colors, sizes, effects and timings; Stepper's and Toast's colors are deferred                          |
 
 ## Deliberately not built
 
@@ -60,6 +59,7 @@ They cluster, and no single item owns them.
 | 14  | **Solid 2**                                      | Waiting on TypeScript 7.1, done with it. A consumer on Solid 2 cannot install the Solid package cleanly               |
 | 15  | **TypeScript 7**                                 | Waiting on 7.1, since 7.0 broke some tools                                                                            |
 | 16  | **Joining scripts in the letter-by-letter text** | Decided, not yet built. Arabic and other joining scripts animate unjoined in ScrambleText, Typewriter and PaintedText |
+| 18  | **The painted set's Theme type**                 | Open, waiting on the user. Mixed color formats, a hidden `secondary`, no fonts, ring width, control size or durations |
 
 ## Waiting on browser support
 
