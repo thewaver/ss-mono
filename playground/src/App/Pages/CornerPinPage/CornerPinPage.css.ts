@@ -1,6 +1,6 @@
 import { style } from "@vanilla-extract/css";
 
-import { themeVars } from "../../Theme.css";
+import { FOCUS_RING_WIDTH, themeVars } from "../../Theme.css";
 
 const GRIP_SIZE = 20;
 
@@ -38,7 +38,7 @@ export const grip = style({
     backgroundColor: themeVars.color.secondary.light,
     backgroundImage: `radial-gradient(circle at 70% 30%, ${themeVars.color.secondary.light}, ${themeVars.color.secondary.dark})`,
     boxShadow: "0 0 0 1px rgba(0, 0, 0, 0.5)",
-    transition: `transform ${themeVars.animation.duration}`,
+    transition: `transform ${themeVars.animation.move}`,
 
     selectors: {
         [`&.${isDragging}`]: {
@@ -49,7 +49,7 @@ export const grip = style({
             boxShadow: `0 0 0 1px rgba(0, 0, 0, 0.5), 0 0 0 5px ${themeVars.color.secondary.main}`,
         },
         [`&.${isFocused}`]: {
-            outline: `2px solid ${themeVars.color.outline.main}`,
+            outline: `${FOCUS_RING_WIDTH}px solid ${themeVars.color.outline}`,
             outlineOffset: 2,
         },
     },

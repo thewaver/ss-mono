@@ -1,27 +1,26 @@
 import { style } from "@vanilla-extract/css";
 
-import { skinEntries, skinStates } from "../../Skins/Skin.css";
 import { themeVars } from "../../Theme.css";
+import { themeStyleEntries, themeStyleStates, themeStyleVars } from "../../ThemeStyles/ThemeStyle.css";
 
 const FIELD_WIDTH = 200;
-const FIELD_HEIGHT = 40;
 
-export const isHovered = style([skinStates.isHovered]);
-export const isEmpty = style([skinEntries.placeholder]);
-export const isDisabled = style([skinStates.isDisabled]);
-export const hasError = style([skinStates.hasError]);
+export const isHovered = style([themeStyleStates.isHovered]);
+export const isEmpty = style([themeStyleEntries.placeholder]);
+export const isDisabled = style([themeStyleStates.isDisabled]);
+export const hasError = style([themeStyleStates.hasError]);
 
 export const fileInputContent = style([
-    skinEntries.input,
+    themeStyleEntries.input,
     {
         display: "flex",
         alignItems: "center",
         gap: themeVars.spacing.full,
         boxSizing: "border-box",
         width: FIELD_WIDTH,
-        height: FIELD_HEIGHT,
+        height: themeStyleVars.size.input.height,
         padding: themeVars.spacing.full,
-        transition: `filter ${themeVars.animation.duration}, opacity ${themeVars.animation.duration}, border-color ${themeVars.animation.duration}`,
+        transition: `filter ${themeVars.animation.fast}, opacity ${themeVars.animation.fast}, border-color ${themeVars.animation.fast}`,
     },
 ]);
 

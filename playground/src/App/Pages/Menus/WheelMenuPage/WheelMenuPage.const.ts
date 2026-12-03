@@ -12,7 +12,7 @@ export const EXAMPLES_ROOT = "/src/App/Pages/Menus/WheelMenuPage/Examples";
 
 export const DOCS_ROOT = "/src/App/Pages/Menus/WheelMenuPage/Docs";
 
-export const FIELD_WIDTH = 110;
+export const FIELD_WIDTH = 120;
 
 export const HALF_TURN_DEGREES = 180;
 

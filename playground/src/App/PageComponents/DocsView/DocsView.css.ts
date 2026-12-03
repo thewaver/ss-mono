@@ -3,8 +3,8 @@ import { style } from "@vanilla-extract/css";
 import { LAYOUT } from "../../Layout.const";
 
 import { layoutVars } from "../../Layout.css";
-import { skinEntries } from "../../Skins/Skin.css";
 import { themeVars } from "../../Theme.css";
+import { themeStyleEntries } from "../../ThemeStyles/ThemeStyle.css";
 
 export const docsLayout = style({
     display: "flex",
@@ -81,7 +81,7 @@ export const docsEmpty = style({
 });
 
 export const docsTableScroller = style([
-    skinEntries.pageContainer,
+    themeStyleEntries.pageContainer,
     {
         overflowX: "auto",
     },
@@ -95,7 +95,7 @@ export const docsTable = style({
 });
 
 export const docsHeadCell = style([
-    skinEntries.divider,
+    themeStyleEntries.divider,
     {
         padding: themeVars.spacing.full,
         whiteSpace: "nowrap",
@@ -106,7 +106,7 @@ export const docsHeadCell = style([
 ]);
 
 export const docsCell = style([
-    skinEntries.divider,
+    themeStyleEntries.divider,
     {
         padding: themeVars.spacing.full,
         verticalAlign: "top",

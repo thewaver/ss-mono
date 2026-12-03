@@ -11,8 +11,8 @@ import {
 } from "@thewaver/ss-playground/App/Pages/TooltipPage/TooltipPage.const";
 import * as styles from "@thewaver/ss-playground/App/Pages/TooltipPage/TooltipPage.css";
 import { computeCirclingAim } from "@thewaver/ss-playground/App/Pages/TooltipPage/TooltipPage.utils";
-import { RANGE_THUMB_SIZE } from "@thewaver/ss-playground/App/StyledComponents/RangeContent/RangeContent.css";
 
+import { useThemeStyleSizes } from "../../../PageComponents/ThemeStyle/ThemeStyle.context";
 import PageRangeContent from "../../../StyledComponents/RangeContent/RangeContent.vue";
 import ArrowBedTooltip from "../ArrowBedTooltip.vue";
 import type { ArrowBedDocsExampleProps } from "../TooltipPageVue.types";
@@ -20,6 +20,8 @@ import type { ArrowBedDocsExampleProps } from "../TooltipPageVue.types";
 type Props = ArrowBedDocsExampleProps;
 
 defineProps<Props>();
+
+const themeStyleSizes = useThemeStyleSizes();
 
 const degrees = shallowRef(STARTING_CIRCLING_DEGREES);
 </script>
@@ -43,7 +45,7 @@ const degrees = shallowRef(STARTING_CIRCLING_DEGREES);
                 :max="CIRCLING_MAX_DEGREES"
                 :step="CIRCLING_STEP_DEGREES"
                 sizing="fill"
-                :thumb-size="RANGE_THUMB_SIZE"
+                :thumb-size="themeStyleSizes.range.thumb.width"
                 :ariaLabel="WHERE_ARROW_SITS_ROUND_LABEL"
             >
                 <template #renderContent="renderProps">

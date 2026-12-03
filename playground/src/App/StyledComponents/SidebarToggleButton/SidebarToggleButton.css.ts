@@ -1,14 +1,14 @@
 import { style } from "@vanilla-extract/css";
 
 import { layoutVars } from "../../Layout.css";
-import { skinEntries, skinLayer, skinStates } from "../../Skins/Skin.css";
 import { themeVars } from "../../Theme.css";
+import { themeStyleEntries, themeStyleLayer, themeStyleStates } from "../../ThemeStyles/ThemeStyle.css";
 
-export const isHovered = style([skinStates.isHovered]);
-export const isDisabled = style([skinStates.isDisabled]);
+export const isHovered = style([themeStyleStates.isHovered]);
+export const isDisabled = style([themeStyleStates.isDisabled]);
 
 export const sidebarToggle = style([
-    skinEntries.decoration,
+    themeStyleEntries.decoration,
     {
         "display": "flex",
         "alignItems": "center",
@@ -17,11 +17,11 @@ export const sidebarToggle = style([
         "width": layoutVars.iconButtonSize,
         "height": layoutVars.iconButtonSize,
         "padding": 0,
-        "@layer": { [skinLayer]: { border: "none" } },
+        "@layer": { [themeStyleLayer]: { border: "none" } },
         "font": "inherit",
         "fontSize": themeVars.fontSize.large,
         "cursor": "pointer",
-        "transition": `background-color ${themeVars.animation.duration}`,
+        "transition": `background-color ${themeVars.animation.fast}`,
 
         "selectors": {
             [`&.${isDisabled}`]: {

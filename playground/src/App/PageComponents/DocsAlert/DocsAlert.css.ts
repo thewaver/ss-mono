@@ -1,14 +1,14 @@
 import { createVar, style } from "@vanilla-extract/css";
 
 import { layoutVars } from "../../Layout.css";
-import { skinEntries } from "../../Skins/Skin.css";
 import { themeVars } from "../../Theme.css";
+import { themeStyleEntries } from "../../ThemeStyles/ThemeStyle.css";
 
 export const color = createVar();
 export const backgroundColor = createVar();
 
 export const docsAlertRoot = style([
-    skinEntries.pageContainer,
+    themeStyleEntries.pageContainer,
     {
         position: "relative",
         maxWidth: layoutVars.readingWidth,

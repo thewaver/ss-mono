@@ -3,10 +3,10 @@ import { useModel } from "vue";
 
 import { MediaQueryMonitorVueUtils, SHAPE_REVEAL_DEFAULTS, Toggle } from "@thewaver/ss-components-vue";
 import {
-    SKIN_FIELD_ID,
-    SKIN_OPTIONS,
     THEME_FIELD_ID,
     THEME_OPTIONS,
+    THEME_STYLE_FIELD_ID,
+    THEME_STYLE_OPTIONS,
     VIEWPORT_ANCHOR_OPTIONS,
 } from "@thewaver/ss-playground/App/PageComponents/NavSettings/NavSettings.const";
 import {
@@ -14,15 +14,20 @@ import {
     NO_MOTION_DURATION_MS,
 } from "@thewaver/ss-playground/App/PageComponents/NavSettings/NavSettings.const";
 import { EXAMPLES_ONLY_PROP } from "@thewaver/ss-playground/App/PageComponents/Prop/Prop.const";
-import { DEFAULT_SKIN } from "@thewaver/ss-playground/App/Skins/Skin.const";
+import { DEFAULT_THEME_STYLE } from "@thewaver/ss-playground/App/ThemeStyles/ThemeStyle.const";
 
 import PageToggleContent from "../../StyledComponents/ToggleContent/ToggleContent.vue";
 import PageExampleKnobsButton from "../ExampleKnobs/PageExampleKnobsButton.vue";
 import PageSelectField from "../Field/PageSelectField.vue";
 import PageProp from "../Prop/Prop.vue";
-import { appliedSkin, revealSkin } from "../Skin/SkinVue.const";
 import { appliedTheme, revealTheme } from "../Theme/ThemeVue.const";
-import type { PageNavSettingsProps, PlaygroundSkin, PlaygroundTheme, ViewportAnchor } from "./NavSettingsVue.types";
+import { appliedThemeStyle, revealThemeStyle } from "../ThemeStyle/ThemeStyleVue.const";
+import type {
+    PageNavSettingsProps,
+    PlaygroundTheme,
+    PlaygroundThemeStyle,
+    ViewportAnchor,
+} from "./NavSettingsVue.types";
 
 const computeViewportAnchorLabel = (anchor: ViewportAnchor) =>
     VIEWPORT_ANCHOR_OPTIONS.find((option) => option.value === anchor)?.label ?? String(anchor);
@@ -30,7 +35,8 @@ const computeViewportAnchorLabel = (anchor: ViewportAnchor) =>
 const computeThemeLabel = (theme: PlaygroundTheme) =>
     THEME_OPTIONS.find((option) => option.value === theme)?.label ?? theme;
 
-const computeSkinLabel = (skin: PlaygroundSkin) => SKIN_OPTIONS.find((option) => option.value === skin)?.label ?? skin;
+const computeThemeStyleLabel = (themeStyle: PlaygroundThemeStyle) =>
+    THEME_STYLE_OPTIONS.find((option) => option.value === themeStyle)?.label ?? themeStyle;
 
 const props = defineProps<PageNavSettingsProps>();
 
@@ -46,9 +52,9 @@ const pickTheme = (nextTheme: PlaygroundTheme) => {
     });
 };
 
-const pickSkin = (nextSkin: PlaygroundSkin) => {
-    void revealSkin(nextSkin, {
-        origin: document.getElementById(SKIN_FIELD_ID) ?? SHAPE_REVEAL_DEFAULTS.origin,
+const pickThemeStyle = (nextThemeStyle: PlaygroundThemeStyle) => {
+    void revealThemeStyle(nextThemeStyle, {
+        origin: document.getElementById(THEME_STYLE_FIELD_ID) ?? SHAPE_REVEAL_DEFAULTS.origin,
         durationMs: prefersReducedMotion.value ? NO_MOTION_DURATION_MS : SHAPE_REVEAL_DEFAULTS.durationMs,
     });
 };
@@ -109,19 +115,19 @@ const setViewportAnchor = (anchor: ViewportAnchor) => {
             </PageProp>
 
             <PageProp
-                item-key="skin"
+                item-key="themeStyle"
                 :controls="EXAMPLES_ONLY_PROP"
-                label="Skin"
-                hint="How the playground is drawn: the shapes, borders, shadows and fonts its controls are painted with, and where the theme's colors go. The new skin is uncovered by a circle growing from this field."
-                :default-value="computeSkinLabel(DEFAULT_SKIN)"
+                label="Theme style"
+                hint="How the playground is drawn: the shapes, borders, shadows and fonts its controls are painted with, and where the theme's colors go. The new theme style is uncovered by a circle growing from this field."
+                :default-value="computeThemeStyleLabel(DEFAULT_THEME_STYLE)"
             >
                 <PageSelectField
-                    :id="SKIN_FIELD_ID"
-                    :value="appliedSkin"
-                    :values="SKIN_OPTIONS.map((option) => option.value)"
-                    :compute-label="computeSkinLabel"
-                    ariaLabel="Skin"
-                    @change="pickSkin"
+                    :id="THEME_STYLE_FIELD_ID"
+                    :value="appliedThemeStyle"
+                    :values="THEME_STYLE_OPTIONS.map((option) => option.value)"
+                    :compute-label="computeThemeStyleLabel"
+                    ariaLabel="Theme style"
+                    @change="pickThemeStyle"
                 />
             </PageProp>
         </template>

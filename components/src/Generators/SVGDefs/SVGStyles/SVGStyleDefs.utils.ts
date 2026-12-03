@@ -1140,7 +1140,7 @@ const toJoinRadii = (radii: CornerRadii): ShapeJoinRadius[] => [
  *
  * The browser has already expanded shorthands and resolved `var()` in a computed style, so this reads only the
  * longhand values. A computed style is live but announces nothing, so call again when something that changes it has
- * happened: a Theme or Skin change, a hover.
+ * happened: a change of theme or of theme style, a hover.
  */
 export namespace SVGStyleDefsUtils {
     /**

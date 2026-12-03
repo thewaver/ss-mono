@@ -1,26 +1,32 @@
 import { style } from "@vanilla-extract/css";
 
-import { skinEntries, skinStates } from "../../Skins/Skin.css";
 import { themeVars } from "../../Theme.css";
+import { themeStyleEntries, themeStyleStates, themeStyleVars } from "../../ThemeStyles/ThemeStyle.css";
 
-export const SLIDE_BUTTON_THUMB_SIZE = 44;
 export const SLIDE_BUTTON_LENGTH = 280;
 
-export const isVertical = style([skinStates.isVertical]);
+const TRACK_THICKNESS = themeStyleVars.size.slideButton.track.thickness;
+const FILL_THICKNESS = themeStyleVars.size.slideButton.fill.thickness;
+export const SLIDE_BUTTON_THUMB_LENGTH = themeStyleVars.size.slideButton.thumb.width;
+const THUMB_BREADTH = themeStyleVars.size.slideButton.thumb.height;
+
+const centeredOn = (thickness: string) => `calc((100% - ${thickness}) * 0.5)`;
+
+export const isVertical = style([themeStyleStates.isVertical]);
 export const isRightToLeft = style({});
 export const isTracking = style({});
 export const isFocused = style({});
 export const isDisabled = style({});
-export const hasError = style([skinStates.hasError]);
+export const hasError = style([themeStyleStates.hasError]);
 
 export const slideButtonContent = style({
     position: "relative",
-    height: SLIDE_BUTTON_THUMB_SIZE,
-    transition: `filter ${themeVars.animation.duration}, opacity ${themeVars.animation.duration}`,
+    height: `max(${THUMB_BREADTH}, ${TRACK_THICKNESS}, ${FILL_THICKNESS})`,
+    transition: `filter ${themeVars.animation.fast}, opacity ${themeVars.animation.fast}`,
 
     selectors: {
         [`&.${isVertical}`]: {
-            width: SLIDE_BUTTON_THUMB_SIZE,
+            width: `max(${THUMB_BREADTH}, ${TRACK_THICKNESS}, ${FILL_THICKNESS})`,
         },
         [`&.${isDisabled}`]: {
             filter: themeVars.disabled.filter,
@@ -30,10 +36,13 @@ export const slideButtonContent = style({
 });
 
 export const slideButtonTrack = style([
-    skinEntries.slideButtonTrack,
+    themeStyleEntries.slideButtonTrack,
     {
         position: "absolute",
-        inset: 0,
+        left: 0,
+        right: 0,
+        top: centeredOn(TRACK_THICKNESS),
+        height: TRACK_THICKNESS,
         display: "flex",
         alignItems: "center",
         overflow: "hidden",
@@ -41,25 +50,33 @@ export const slideButtonTrack = style([
         selectors: {
             [`.${isVertical} &`]: {
                 flexDirection: "column",
+                top: 0,
+                bottom: 0,
+                left: centeredOn(TRACK_THICKNESS),
+                right: "auto",
+                width: TRACK_THICKNESS,
+                height: "auto",
             },
         },
     },
 ]);
 
 export const slideButtonFill = style([
-    skinEntries.slideButtonFill,
+    themeStyleEntries.slideButtonFill,
     {
         position: "absolute",
         left: 0,
-        top: 0,
-        bottom: 0,
-        transition: `width ${themeVars.animation.duration}`,
+        top: centeredOn(FILL_THICKNESS),
+        height: FILL_THICKNESS,
+        transition: `width ${themeVars.animation.move}`,
 
         selectors: {
             [`.${isVertical} &`]: {
                 top: "auto",
-                right: 0,
-                transition: `height ${themeVars.animation.duration}`,
+                bottom: 0,
+                left: centeredOn(FILL_THICKNESS),
+                width: FILL_THICKNESS,
+                transition: `height ${themeVars.animation.move}`,
             },
             [`.${isRightToLeft} &`]: {
                 left: "auto",
@@ -76,7 +93,7 @@ export const slideButtonHint = style({
     position: "relative",
     flex: 1,
     textAlign: "center",
-    paddingInline: SLIDE_BUTTON_THUMB_SIZE,
+    paddingInline: SLIDE_BUTTON_THUMB_LENGTH,
     whiteSpace: "nowrap",
 
     selectors: {
@@ -89,29 +106,32 @@ export const slideButtonHint = style({
 });
 
 export const slideButtonThumb = style([
-    skinEntries.slideButtonThumb,
+    themeStyleEntries.slideButtonThumb,
     {
         position: "absolute",
         left: 0,
-        top: 0,
-        width: SLIDE_BUTTON_THUMB_SIZE,
-        height: SLIDE_BUTTON_THUMB_SIZE,
+        top: centeredOn(THUMB_BREADTH),
+        width: SLIDE_BUTTON_THUMB_LENGTH,
+        height: THUMB_BREADTH,
         cursor: "grab",
-        transition: `left ${themeVars.animation.duration}, transform ${themeVars.animation.duration}`,
+        transition: `left ${themeVars.animation.move}, transform ${themeVars.animation.move}`,
 
         selectors: {
             [`.${isVertical} &`]: {
                 top: "auto",
                 bottom: 0,
-                transition: `bottom ${themeVars.animation.duration}, transform ${themeVars.animation.duration}`,
+                left: centeredOn(THUMB_BREADTH),
+                width: THUMB_BREADTH,
+                height: SLIDE_BUTTON_THUMB_LENGTH,
+                transition: `bottom ${themeVars.animation.move}, transform ${themeVars.animation.move}`,
             },
             [`.${isRightToLeft} &`]: {
                 left: "auto",
                 right: 0,
-                transition: `right ${themeVars.animation.duration}, transform ${themeVars.animation.duration}`,
+                transition: `right ${themeVars.animation.move}, transform ${themeVars.animation.move}`,
             },
             [`&.${isTracking}`]: {
-                transition: `transform ${themeVars.animation.duration}`,
+                transition: `transform ${themeVars.animation.move}`,
                 cursor: "grabbing",
             },
             [`&.${isFocused}`]: {

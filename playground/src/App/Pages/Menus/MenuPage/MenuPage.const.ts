@@ -23,7 +23,7 @@ export const EXAMPLES_ROOT = "/src/App/Pages/Menus/MenuPage/Examples";
 
 export const DOCS_ROOT = "/src/App/Pages/Menus/MenuPage/Docs";
 
-export const FIELD_WIDTH = 110;
+export const FIELD_WIDTH = 120;
 
 export const DOCS_SECTIONS = {
     submenus: {

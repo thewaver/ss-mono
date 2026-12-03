@@ -10,8 +10,8 @@ import {
 } from "@thewaver/ss-playground/App/Pages/TooltipPage/TooltipPage.const";
 import * as styles from "@thewaver/ss-playground/App/Pages/TooltipPage/TooltipPage.css";
 import { computeCirclingAim } from "@thewaver/ss-playground/App/Pages/TooltipPage/TooltipPage.utils";
-import { RANGE_THUMB_SIZE } from "@thewaver/ss-playground/App/StyledComponents/RangeContent/RangeContent.css";
 
+import { useThemeStyleSizes } from "../../../PageComponents/ThemeStyle/ThemeStyle.context";
 import { PageRangeContent } from "../../../StyledComponents/RangeContent/RangeContent";
 import { ArrowBedTooltip } from "../ArrowBedTooltip";
 import type { ArrowBedDocsExampleProps } from "../TooltipPageSolid.types";
@@ -19,6 +19,8 @@ import type { ArrowBedDocsExampleProps } from "../TooltipPageSolid.types";
 type Props = ArrowBedDocsExampleProps;
 
 export const CirclingDocsExample = (props: Props) => {
+    const getThemeStyleSizes = useThemeStyleSizes();
+
     const degrees = createSignal(STARTING_CIRCLING_DEGREES);
 
     return (
@@ -40,7 +42,7 @@ export const CirclingDocsExample = (props: Props) => {
                     max={CIRCLING_MAX_DEGREES}
                     step={CIRCLING_STEP_DEGREES}
                     sizing={"fill"}
-                    thumbSize={RANGE_THUMB_SIZE}
+                    thumbSize={() => getThemeStyleSizes().range.thumb.width}
                     ariaLabel={WHERE_ARROW_SITS_ROUND_LABEL}
                     renderContent={(getRenderProps) => <PageRangeContent renderProps={getRenderProps} />}
                 />

@@ -15,7 +15,7 @@ export const PageTileBoardTile = (props: PageTileBoardTileProps) => {
 
     const renderProps = props.renderProps;
 
-    const strokeColor = renderProps.isFocusVisible ? themeVars.color.outline.main : themeVars.color.primary.main;
+    const strokeColor = renderProps.isFocusVisible ? themeVars.color.outline : themeVars.color.primary.main;
 
     return (
         <div

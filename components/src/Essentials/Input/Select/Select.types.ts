@@ -71,7 +71,8 @@ export type BaseSelectValues = {
     /**
      * How much room is left inside the field, around its text. Its sides follow the text, as CSS's
      * `padding-inline-start` and its siblings do: in right-to-left text the inline start is on the right, and the
-     * clear button moves with the inline end.
+     * clear button moves with the inline end. A painter drawing the picked value gives it the same room, measured
+     * from the field's outer edge, or the text moves the moment typing starts.
      */
     padding?: CSSLogicalPadding | number;
     /** Whether there are more options to come, so the list can say so rather than looking finished. */

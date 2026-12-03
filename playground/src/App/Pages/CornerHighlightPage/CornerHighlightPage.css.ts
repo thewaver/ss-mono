@@ -1,10 +1,10 @@
 import { style } from "@vanilla-extract/css";
 
-import { skinEntries } from "../../Skins/Skin.css";
 import { themeVars } from "../../Theme.css";
+import { themeStyleEntries } from "../../ThemeStyles/ThemeStyle.css";
 
 export const frame = style([
-    skinEntries.panel,
+    themeStyleEntries.panel,
     {
         height: 160,
         borderRadius: themeVars.borderRadius.full,
@@ -28,7 +28,7 @@ export const controlRow = style({
 });
 
 export const panel = style([
-    skinEntries.panel,
+    themeStyleEntries.panel,
     {
         height: 180,
         borderRadius: themeVars.borderRadius.full,

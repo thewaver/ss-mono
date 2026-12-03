@@ -1,12 +1,12 @@
 import { style } from "@vanilla-extract/css";
 
-import { skinEntries, skinStates } from "../../Skins/Skin.css";
 import { FOCUS_RING_WIDTH, themeVars } from "../../Theme.css";
+import { themeStyleEntries, themeStyleStates } from "../../ThemeStyles/ThemeStyle.css";
 
 export const isCarried = style({});
 export const isHovered = style({});
 export const isFocusVisible = style({});
-export const isDisabled = style([skinStates.isDisabled]);
+export const isDisabled = style([themeStyleStates.isDisabled]);
 export const isTaken = style({});
 export const isSource = style({});
 export const isAimed = style({});
@@ -15,7 +15,7 @@ export const isIn = style({});
 export const isPending = style({});
 
 export const patchNode = style([
-    skinEntries.itemStatic,
+    themeStyleEntries.itemStatic,
     {
         display: "flex",
         flex: "1 1 auto",
@@ -27,14 +27,14 @@ export const patchNode = style([
         border: `2px solid ${themeVars.color.primary.main}`,
         borderRadius: themeVars.borderRadius.half,
         cursor: "grab",
-        transition: `border-color ${themeVars.animation.duration}, box-shadow ${themeVars.animation.duration}`,
+        transition: `border-color ${themeVars.animation.fast}, box-shadow ${themeVars.animation.fast}`,
 
         selectors: {
             [`&.${isHovered}`]: {
                 borderColor: themeVars.color.primary.main,
             },
             [`&.${isFocusVisible}`]: {
-                outline: `${FOCUS_RING_WIDTH}px solid ${themeVars.color.outline.main}`,
+                outline: `${FOCUS_RING_WIDTH}px solid ${themeVars.color.outline}`,
                 outlineOffset: 2,
             },
             [`&.${isCarried}`]: {
@@ -63,7 +63,7 @@ export const patchNodeKind = style({
 });
 
 export const patchSocket = style([
-    skinEntries.itemStatic,
+    themeStyleEntries.itemStatic,
     {
         flex: "1 1 auto",
         width: "100%",
@@ -72,7 +72,7 @@ export const patchSocket = style([
         borderRadius: "50%",
         border: `2px solid ${themeVars.color.primary.main}`,
         cursor: "crosshair",
-        transition: `background ${themeVars.animation.duration}, border-color ${themeVars.animation.duration}, transform ${themeVars.animation.duration}`,
+        transition: `background ${themeVars.animation.fast}, border-color ${themeVars.animation.fast}, transform ${themeVars.animation.move}`,
 
         selectors: {
             [`&.${isIn}`]: {
@@ -99,7 +99,7 @@ export const patchSocket = style([
                 borderStyle: "dashed",
             },
             [`&.${isFocusVisible}`]: {
-                outline: `${FOCUS_RING_WIDTH}px solid ${themeVars.color.outline.main}`,
+                outline: `${FOCUS_RING_WIDTH}px solid ${themeVars.color.outline}`,
                 outlineOffset: 2,
             },
             [`&.${isDisabled}`]: {

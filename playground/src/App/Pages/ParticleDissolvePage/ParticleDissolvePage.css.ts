@@ -1,7 +1,7 @@
 import { style } from "@vanilla-extract/css";
 
-import { skinEntries } from "../../Skins/Skin.css";
 import { themeVars } from "../../Theme.css";
+import { themeStyleEntries } from "../../ThemeStyles/ThemeStyle.css";
 
 export const stack = style({
     display: "flex",
@@ -16,7 +16,7 @@ export const buttonRow = style({
 });
 
 export const card = style([
-    skinEntries.panel,
+    themeStyleEntries.panel,
     {
         display: "flex",
         flexDirection: "column",

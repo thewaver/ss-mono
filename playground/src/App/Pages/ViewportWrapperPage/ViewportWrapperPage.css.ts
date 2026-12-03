@@ -1,7 +1,7 @@
 import { style } from "@vanilla-extract/css";
 
-import { skinEntries } from "../../Skins/Skin.css";
 import { themeVars } from "../../Theme.css";
+import { themeStyleEntries } from "../../ThemeStyles/ThemeStyle.css";
 
 export const HOST_SIZE = 400;
 
@@ -33,7 +33,7 @@ export const controls = style({
 });
 
 export const host = style([
-    skinEntries.panel,
+    themeStyleEntries.panel,
     {
         outline: "1px dashed color-mix(in srgb, currentColor 25%, transparent)",
         alignSelf: "center",

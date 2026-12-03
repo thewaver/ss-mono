@@ -3,16 +3,16 @@ import { computed } from "vue";
 
 import { DEFAULT_SLIDE_BUTTON_CONTENT_LENGTH } from "@thewaver/ss-playground/App/StyledComponents/SlideButtonContent/SlideButtonContent.const";
 import * as styles from "@thewaver/ss-playground/App/StyledComponents/SlideButtonContent/SlideButtonContent.css";
-import { themeVars } from "@thewaver/ss-playground/App/Theme.css";
+import { themeStyleVars } from "@thewaver/ss-playground/App/ThemeStyles/ThemeStyle.css";
 import { assignInlineVars } from "@vanilla-extract/dynamic";
 
 import { useLayerClass } from "../Layer/Layer.context";
 import type { SlideButtonContentProps } from "./SlideButtonContentVue.types";
 
-const travel = (ratio: number) => `calc(${ratio} * (100% - ${styles.SLIDE_BUTTON_THUMB_SIZE}px))`;
+const travel = (ratio: number) => `calc(${ratio} * (100% - ${styles.SLIDE_BUTTON_THUMB_LENGTH}))`;
 
 const covered = (ratio: number) =>
-    `calc(${ratio} * (100% - ${styles.SLIDE_BUTTON_THUMB_SIZE}px) + ${styles.SLIDE_BUTTON_THUMB_SIZE}px)`;
+    `calc(${ratio} * (100% - ${styles.SLIDE_BUTTON_THUMB_LENGTH}) + ${styles.SLIDE_BUTTON_THUMB_LENGTH})`;
 
 const props = defineProps<SlideButtonContentProps>();
 
@@ -29,7 +29,7 @@ const ratio = computed(() => (props.renderProps.isPressed ? 1 : props.renderProp
 const isTracking = computed(() => props.renderProps.isDragging || props.renderProps.isHolding);
 
 const valueVars = computed(() =>
-    assignInlineVars({ [themeVars.styles.startValue]: "0", [themeVars.styles.endValue]: `${ratio.value}` }),
+    assignInlineVars({ [themeStyleVars.startValue]: "0", [themeStyleVars.endValue]: `${ratio.value}` }),
 );
 
 const thumbStyle = computed(() => {

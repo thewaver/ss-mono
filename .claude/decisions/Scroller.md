@@ -161,6 +161,9 @@ What the build added on its own account:
   the painter, not on the painter's track. `aria-valuenow` is reported at a throttled rate, `ScratchCard`'s.
 - **A track press repeats after a delay, at a steady rate** — both guesses, private constants, the user's to tune. An Alt press
   jumps and then carries on as a drag if the pointer keeps moving, as macOS does.
+- **A held press stops when the thumb covers the pointer, judged on the uncapped progress at the pointer.** Capped to
+  `0`–`1`, every point past where the thumb's middle can go reads as the end, so a press near the end stopped paging
+  with the thumb still short of it. The cap belongs only where a position is scrolled to, and `scrollToRatios` applies it.
 - **The fading flag stays on while a thumb is held**, or a drag held still past the delay would fade its own bar.
 - **Two grids.** The root's tracks are written only where step buttons are, so its `gap` never surrounds an empty
   track; the inner area has no gap, so a kept bar sits flush against the box and the corner stays empty. An overlaid

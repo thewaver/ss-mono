@@ -1,7 +1,7 @@
 import { style } from "@vanilla-extract/css";
 
-import { skinEntries } from "../../Skins/Skin.css";
 import { themeVars } from "../../Theme.css";
+import { themeStyleEntries } from "../../ThemeStyles/ThemeStyle.css";
 
 export const frame = style({
     width: "100%",
@@ -19,7 +19,7 @@ export const column = style({
 });
 
 export const row = style([
-    skinEntries.itemStatic,
+    themeStyleEntries.itemStatic,
     {
         padding: themeVars.spacing.full,
     },
@@ -31,7 +31,7 @@ export const strip = style({
 });
 
 export const chip = style([
-    skinEntries.itemStatic,
+    themeStyleEntries.itemStatic,
     {
         display: "flex",
         justifyContent: "center",
@@ -51,7 +51,7 @@ export const grid = style({
 });
 
 export const tile = style([
-    skinEntries.itemStatic,
+    themeStyleEntries.itemStatic,
     {
         display: "flex",
         justifyContent: "center",

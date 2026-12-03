@@ -1,7 +1,7 @@
 import { style } from "@vanilla-extract/css";
 
-import { skinEntries } from "../../Skins/Skin.css";
 import { themeVars } from "../../Theme.css";
+import { themeStyleEntries } from "../../ThemeStyles/ThemeStyle.css";
 
 const cardFace = style({
     display: "flex",
@@ -15,7 +15,7 @@ const cardFace = style({
     userSelect: "none",
 });
 
-export const flipCardFront = style([skinEntries.panel, cardFace]);
+export const flipCardFront = style([themeStyleEntries.panel, cardFace]);
 
 export const flipCardBack = style([
     cardFace,

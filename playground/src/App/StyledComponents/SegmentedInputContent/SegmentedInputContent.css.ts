@@ -1,13 +1,11 @@
 import { style } from "@vanilla-extract/css";
 
-import { skinEntries, skinStates } from "../../Skins/Skin.css";
 import { FOCUS_RING_WIDTH, themeVars } from "../../Theme.css";
-import { FIELD_FONT_SIZE, FIELD_HEIGHT, fieldSurface } from "../TextFieldContent/TextFieldContent.css";
-
-const CELL_WIDTH = 36;
+import { themeStyleEntries, themeStyleStates, themeStyleVars } from "../../ThemeStyles/ThemeStyle.css";
+import { FIELD_FONT_SIZE, fieldSurface } from "../TextFieldContent/TextFieldContent.css";
 
 export const hasCaret = style({});
-export const isSelected = style([skinEntries.itemBase, skinStates.isSelected]);
+export const isSelected = style([themeStyleEntries.itemBase, themeStyleStates.isSelected]);
 
 export const segmentedInputCell = style([
     fieldSurface,
@@ -15,14 +13,14 @@ export const segmentedInputCell = style([
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        width: CELL_WIDTH,
-        height: FIELD_HEIGHT,
+        width: themeStyleVars.size.segmentedInput.cell.width,
+        height: themeStyleVars.size.input.height,
         fontSize: FIELD_FONT_SIZE,
         fontVariantNumeric: "tabular-nums",
 
         selectors: {
             [`&.${hasCaret}`]: {
-                outline: `${FOCUS_RING_WIDTH}px solid ${themeVars.color.outline.main}`,
+                outline: `${FOCUS_RING_WIDTH}px solid ${themeVars.color.outline}`,
             },
         },
     },

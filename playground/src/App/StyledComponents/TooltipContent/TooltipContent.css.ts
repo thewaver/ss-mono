@@ -1,7 +1,7 @@
 import { createVar, style, styleVariants } from "@vanilla-extract/css";
 
-import { skinEntries } from "../../Skins/Skin.css";
 import { themeVars } from "../../Theme.css";
+import { themeStyleEntries } from "../../ThemeStyles/ThemeStyle.css";
 
 const SHADOW_REACH = "32px";
 
@@ -22,8 +22,8 @@ export const tooltipText = style({
     display: "contents",
 });
 
-export const tooltipSkinProbe = style([
-    skinEntries.tooltip,
+export const tooltipThemeStyleProbe = style([
+    themeStyleEntries.tooltip,
     {
         position: "absolute",
         inset: 0,

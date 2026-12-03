@@ -16,19 +16,19 @@
 
 <Radio value={props.theme} ariaLabel={props.label} sizing={"fill"}>
     {#snippet renderContent(flags)}
-        <div id={computeThemeRowId(props.theme)} class={[styles.skinRow, PLAYGROUND_PALETTES[props.theme]]}>
-            <div class={styles.skinSamples}>
+        <div id={computeThemeRowId(props.theme)} class={[styles.themeStyleRow, PLAYGROUND_PALETTES[props.theme]]}>
+            <div class={styles.themeStyleSamples}>
                 <PageRadioContent {flags}>{props.label}</PageRadioContent>
 
                 <div class={styles.themeGrid} inert aria-hidden="true">
                     <span></span>
 
                     {#each THEME_SWATCH_FAMILIES as family (family)}
-                        <span class={styles.skinColumnName}>{family}</span>
+                        <span class={styles.themeStyleColumnName}>{family}</span>
                     {/each}
 
                     {#each THEME_SWATCH_SHADES as shade (shade)}
-                        <span class={styles.skinColumnName}>{shade}</span>
+                        <span class={styles.themeStyleColumnName}>{shade}</span>
 
                         {#each THEME_SWATCH_FAMILIES as family (family)}
                             <div class={styles.themeSwatches[family][shade]}></div>

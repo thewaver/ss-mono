@@ -1,7 +1,7 @@
 <script lang="ts">
     import { toStyle } from "@thewaver/ss-components-svelte";
     import * as styles from "@thewaver/ss-playground/App/StyledComponents/ProgressContent/ProgressContent.css";
-    import { themeVars } from "@thewaver/ss-playground/App/Theme.css";
+    import { themeStyleVars } from "@thewaver/ss-playground/App/ThemeStyles/ThemeStyle.css";
     import { assignInlineVars } from "@vanilla-extract/dynamic";
 
     import { getLayerClass } from "../Layer/Layer.context";
@@ -25,8 +25,8 @@
         isIndeterminate
             ? undefined
             : assignInlineVars({
-                  [themeVars.styles.startValue]: "0",
-                  [themeVars.styles.endValue]: `${props.state.ratio}`,
+                  [themeStyleVars.startValue]: "0",
+                  [themeStyleVars.endValue]: `${props.state.ratio}`,
               }),
     );
 </script>

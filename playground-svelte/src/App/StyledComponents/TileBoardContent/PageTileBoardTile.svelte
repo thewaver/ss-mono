@@ -17,7 +17,7 @@
     const renderProps = $derived(props.renderProps);
 
     const strokeColor = $derived(
-        renderProps.isFocusVisible ? themeVars.color.outline.main : themeVars.color.primary.main,
+        renderProps.isFocusVisible ? themeVars.color.outline : themeVars.color.primary.main,
     );
 </script>
 

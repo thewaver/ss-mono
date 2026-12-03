@@ -1,7 +1,7 @@
 import { style, styleVariants } from "@vanilla-extract/css";
 
-import { skinEntries } from "../../Skins/Skin.css";
 import { themeVars } from "../../Theme.css";
+import { themeStyleEntries } from "../../ThemeStyles/ThemeStyle.css";
 
 const FRAME_MAX_WIDTH = 520;
 const FRAME_HEIGHT = 240;
@@ -34,7 +34,7 @@ export const sidebarFrameVariants = styleVariants({
 });
 
 export const sidebarFrame = style([
-    skinEntries.panel,
+    themeStyleEntries.panel,
     {
         display: "flex",
         width: "100%",
@@ -45,7 +45,7 @@ export const sidebarFrame = style([
 ]);
 
 export const sidebarSurface = style([
-    skinEntries.drawer,
+    themeStyleEntries.drawer,
     {
         width: "100%",
         height: "100%",

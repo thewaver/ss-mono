@@ -1,7 +1,7 @@
 import { style } from "@vanilla-extract/css";
 
-import { skinEntries } from "../../Skins/Skin.css";
 import { themeVars } from "../../Theme.css";
+import { themeStyleEntries } from "../../ThemeStyles/ThemeStyle.css";
 import { exampleContainer, exampleDemo } from "../Examples/Examples.css";
 
 export const docsExampleStack = style({
@@ -13,7 +13,7 @@ export const docsExampleStack = style({
 
 export const docsExample = style([exampleContainer]);
 
-export const docsExampleCode = style([skinEntries.pageContainer]);
+export const docsExampleCode = style([themeStyleEntries.pageContainer]);
 
 export const docsExampleSection = style({
     display: "flex",
@@ -25,7 +25,7 @@ export const docsExampleSection = style({
 export const docsExampleDemo = style([exampleDemo, { flex: "60 1 0", alignItems: "center" }]);
 
 export const docsExampleDivider = style([
-    skinEntries.divider,
+    themeStyleEntries.divider,
     {
         flexShrink: 0,
         borderLeftWidth: 1,

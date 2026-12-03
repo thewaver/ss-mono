@@ -2,8 +2,8 @@ import { style, styleVariants } from "@vanilla-extract/css";
 
 import { GRID_SIZE } from "./ScrollerPage.const";
 
-import { skinEntries } from "../../Skins/Skin.css";
 import { themeVars } from "../../Theme.css";
+import { themeStyleEntries } from "../../ThemeStyles/ThemeStyle.css";
 
 export const root = style({
     display: "flex",
@@ -51,7 +51,7 @@ export const item = style({
 });
 
 export const chip = style([
-    skinEntries.itemStatic,
+    themeStyleEntries.itemStatic,
     {
         display: "flex",
         justifyContent: "center",

@@ -14,8 +14,8 @@ import {
     SCROLL_SIZE,
 } from "@thewaver/ss-playground/App/Pages/ViewportWrapperPage/ViewportWrapperPage.const";
 import * as styles from "@thewaver/ss-playground/App/Pages/ViewportWrapperPage/ViewportWrapperPage.css";
-import { RANGE_THUMB_SIZE } from "@thewaver/ss-playground/App/StyledComponents/RangeContent/RangeContent.css";
 
+import { useThemeStyleSizes } from "../../PageComponents/ThemeStyle/ThemeStyle.context";
 import type { VariantDefs } from "../../PageComponents/Variants/Variants.types";
 import PageVariants from "../../PageComponents/Variants/Variants.vue";
 import PageButtonContent from "../../StyledComponents/ButtonContent/ButtonContent.vue";
@@ -35,6 +35,8 @@ const INNER_TOAST_MARGINS = {
     marginBottom: INNER_TOAST_MARGIN,
     marginLeft: INNER_TOAST_MARGIN,
 };
+
+const themeStyleSizes = useThemeStyleSizes();
 
 const renderTooltip = (text: string): InteractionTooltipDefs<SelectFlags> => ({
     placement: { x: "center", y: "top_out" } as const,
@@ -95,7 +97,7 @@ const raiseInnerToast = () => {
                         id="roamerX"
                         v-model:value="roamerX"
                         ariaLabel="Horizontal position"
-                        :thumb-size="RANGE_THUMB_SIZE"
+                        :thumb-size="themeStyleSizes.range.thumb.width"
                     >
                         <template #renderContent="renderProps">
                             <PageRangeContent :render-props="renderProps" />
@@ -107,7 +109,7 @@ const raiseInnerToast = () => {
                         id="roamerY"
                         v-model:value="roamerY"
                         ariaLabel="Vertical position"
-                        :thumb-size="RANGE_THUMB_SIZE"
+                        :thumb-size="themeStyleSizes.range.thumb.width"
                     >
                         <template #renderContent="renderProps">
                             <PageRangeContent :render-props="renderProps" />
@@ -122,7 +124,7 @@ const raiseInnerToast = () => {
                         :min="ViewportWrapperKnobs.SCALE_MIN"
                         :max="ViewportWrapperKnobs.SCALE_MAX"
                         :step="ViewportWrapperKnobs.SCALE_STEP"
-                        :thumb-size="RANGE_THUMB_SIZE"
+                        :thumb-size="themeStyleSizes.range.thumb.width"
                     >
                         <template #renderContent="renderProps">
                             <PageRangeContent :render-props="renderProps" />

@@ -1,22 +1,22 @@
 import { style } from "@vanilla-extract/css";
 
-import { skinEntries, skinStates } from "../../Skins/Skin.css";
 import { themeVars } from "../../Theme.css";
+import { themeStyleEntries, themeStyleStates } from "../../ThemeStyles/ThemeStyle.css";
 
-export const isSelected = style([skinStates.isSelected]);
-export const isHovered = style([skinStates.isHovered]);
-export const isDisabled = style([skinStates.isDisabled]);
-export const hasHoverFloater = style([skinStates.hasHoverFloater]);
-export const hasSelectionFloater = style([skinStates.hasSelectionFloater]);
+export const isSelected = style([themeStyleStates.isSelected]);
+export const isHovered = style([themeStyleStates.isHovered]);
+export const isDisabled = style([themeStyleStates.isDisabled]);
+export const hasHoverFloater = style([themeStyleStates.hasHoverFloater]);
+export const hasSelectionFloater = style([themeStyleStates.hasSelectionFloater]);
 export const isVisible = style({});
 
 const tabBase = style({
     whiteSpace: "nowrap",
-    transition: `color ${themeVars.animation.duration}, opacity ${themeVars.animation.duration}`,
+    transition: `color ${themeVars.animation.fast}, opacity ${themeVars.animation.fast}`,
 });
 
 export const rowTab = style([
-    skinEntries.tabsItemBase,
+    themeStyleEntries.tabsItemBase,
     tabBase,
     {
         marginBlockEnd: 0,
@@ -24,20 +24,20 @@ export const rowTab = style([
 ]);
 
 export const columnTab = style([
-    skinEntries.tabsItemBase,
-    skinStates.isVertical,
+    themeStyleEntries.tabsItemBase,
+    themeStyleStates.isVertical,
     tabBase,
     {
         textAlign: "start",
     },
 ]);
 
-export const rowTabGutter = style([skinEntries.tabsTrack]);
+export const rowTabGutter = style([themeStyleEntries.tabsTrack]);
 
-export const columnTabGutter = style([skinEntries.tabsTrack, skinStates.isVertical]);
+export const columnTabGutter = style([themeStyleEntries.tabsTrack, themeStyleStates.isVertical]);
 
 export const rowTabFloater = style([
-    skinEntries.tabsItemSelectionFloater,
+    themeStyleEntries.tabsItemSelectionFloater,
     {
         transform: "scaleX(0)",
         transition: "transform",
@@ -51,8 +51,8 @@ export const rowTabFloater = style([
 ]);
 
 export const columnTabFloater = style([
-    skinEntries.tabsItemSelectionFloater,
-    skinStates.isVertical,
+    themeStyleEntries.tabsItemSelectionFloater,
+    themeStyleStates.isVertical,
     {
         width: "100%",
         height: "100%",
@@ -80,16 +80,16 @@ const tabHighlightFloaterBase = style({
     },
 });
 
-export const rowTabHighlightFloater = style([skinEntries.tabsItemHoverFloater, tabHighlightFloaterBase]);
+export const rowTabHighlightFloater = style([themeStyleEntries.tabsItemHoverFloater, tabHighlightFloaterBase]);
 
 export const columnTabHighlightFloater = style([
-    skinEntries.tabsItemHoverFloater,
-    skinStates.isVertical,
+    themeStyleEntries.tabsItemHoverFloater,
+    themeStyleStates.isVertical,
     tabHighlightFloaterBase,
 ]);
 
 export const tabPanel = style([
-    skinEntries.panel,
+    themeStyleEntries.panel,
     {
         padding: themeVars.spacing.full,
         fontSize: themeVars.fontSize.small,
@@ -99,7 +99,7 @@ export const tabPanel = style([
 const HEX_CLIP = "polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)";
 
 export const hexTab = style([
-    skinEntries.tabsItemBase,
+    themeStyleEntries.tabsItemBase,
     tabBase,
     {
         display: "grid",
@@ -108,7 +108,7 @@ export const hexTab = style([
         height: "100%",
         fontSize: themeVars.fontSize.xSmall,
         fontWeight: "bold",
-        transition: `color ${themeVars.animation.duration}, background-color ${themeVars.animation.duration}, opacity ${themeVars.animation.duration}`,
+        transition: `color ${themeVars.animation.fast}, background-color ${themeVars.animation.fast}, opacity ${themeVars.animation.fast}`,
 
         selectors: {
             [`&.${isHovered}`]: {
@@ -127,7 +127,7 @@ export const hexTab = style([
 ]);
 
 export const hexTabHighlightFloater = style([
-    skinEntries.itemHoverFloater,
+    themeStyleEntries.itemHoverFloater,
     {
         width: "100%",
         height: "100%",

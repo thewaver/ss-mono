@@ -5,13 +5,15 @@ import { TagInput } from "@thewaver/ss-components-vue";
 import { computeTagAriaLabel } from "@thewaver/ss-playground/App/PageComponents/Announcements/Announcements.const";
 import {
     FIELD_GAP,
-    FIELD_HEIGHT,
     FIELD_PADDING,
 } from "@thewaver/ss-playground/App/StyledComponents/TextFieldContent/TextFieldContent.css";
 
+import { useThemeStyleSizes } from "../../../PageComponents/ThemeStyle/ThemeStyle.context";
 import PageTagContent from "../../../StyledComponents/TagInputContent/PageTagContent.vue";
 import PageTagInputContent from "../../../StyledComponents/TagInputContent/PageTagInputContent.vue";
 import PageTagInputPlaceholder from "../../../StyledComponents/TagInputContent/PageTagInputPlaceholder.vue";
+
+const themeStyleSizes = useThemeStyleSizes();
 
 const value = shallowRef<string[]>([]);
 </script>
@@ -22,7 +24,7 @@ const value = shallowRef<string[]>([]);
         ariaLabel="New topics"
         :gap="FIELD_GAP"
         :padding="FIELD_PADDING"
-        :min-height="FIELD_HEIGHT"
+        :min-height="themeStyleSizes.input.height"
         :compute-tag-aria-label="computeTagAriaLabel"
     >
         <template #renderContent="flags">

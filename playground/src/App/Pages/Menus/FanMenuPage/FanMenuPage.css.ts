@@ -1,14 +1,14 @@
 import { style } from "@vanilla-extract/css";
 
-import { skinEntries, skinStates } from "../../../Skins/Skin.css";
 import { themeVars } from "../../../Theme.css";
+import { themeStyleEntries, themeStyleStates } from "../../../ThemeStyles/ThemeStyle.css";
 
-export const itemHighlighted = style([skinStates.isHovered]);
+export const itemHighlighted = style([themeStyleStates.isHovered]);
 
 export const item = style([
-    skinEntries.dropdown,
-    skinEntries.itemBase,
-    skinStates.hasHoverFloater,
+    themeStyleEntries.dropdown,
+    themeStyleEntries.itemBase,
+    themeStyleStates.hasHoverFloater,
     {
         display: "flex",
         position: "relative",
@@ -21,10 +21,10 @@ export const item = style([
         padding: `0 ${themeVars.spacing.full}`,
         fontSize: themeVars.fontSize.small,
         textAlign: "center",
-        transition: "background-color 120ms ease-out, color 120ms ease-out, transform 120ms ease-out",
+        transition: `background-color ${themeVars.animation.fast} ease-out, color ${themeVars.animation.fast} ease-out, transform ${themeVars.animation.move} ease-out`,
 
         selectors: {
-            [`&.${skinStates.isHovered}`]: {
+            [`&.${themeStyleStates.isHovered}`]: {
                 backgroundColor: "transparent",
                 backgroundImage: "none",
             },
@@ -33,7 +33,7 @@ export const item = style([
 ]);
 
 export const itemFloater = style([
-    skinEntries.itemHoverFloater,
+    themeStyleEntries.itemHoverFloater,
     {
         width: "100%",
         height: "100%",
@@ -46,7 +46,7 @@ export const itemFloaterVisible = style({
     opacity: 1,
 });
 
-export const itemDisabled = style([skinStates.isDisabled]);
+export const itemDisabled = style([themeStyleStates.isDisabled]);
 
 export const shortcut = style({
     border: "1px solid color-mix(in srgb, currentColor 25%, transparent)",

@@ -11,7 +11,7 @@ export const FILLERS = Array.from(
 
 export const DOCS_ROOT = "/src/App/Pages/DrawerPage/Docs";
 
-export const FIELD_WIDTH = 110;
+export const FIELD_WIDTH = 120;
 
 export const DOCS_SECTIONS = {
     swipingAway: {

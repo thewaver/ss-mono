@@ -2,7 +2,7 @@ import { style } from "@vanilla-extract/css";
 
 import { PREVIEW_WIDTH } from "./RichTextPage.const";
 
-import { themeVars } from "../../Theme.css";
+import { FOCUS_RING_WIDTH, themeVars } from "../../Theme.css";
 
 export const root = style({
     display: "flex",
@@ -66,7 +66,7 @@ export const glossaryTerm = style({
 
     selectors: {
         "&:focus-visible": {
-            outline: `2px solid ${themeVars.color.outline.main}`,
+            outline: `${FOCUS_RING_WIDTH}px solid ${themeVars.color.outline}`,
             outlineOffset: 2,
         },
     },
@@ -78,7 +78,7 @@ export const link = style({
 
     selectors: {
         "&:focus-visible": {
-            outline: `2px solid ${themeVars.color.outline.main}`,
+            outline: `${FOCUS_RING_WIDTH}px solid ${themeVars.color.outline}`,
             outlineOffset: 2,
         },
     },

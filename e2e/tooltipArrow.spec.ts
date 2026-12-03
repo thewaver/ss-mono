@@ -12,7 +12,7 @@ import { docsDemo, docsSettled, prop, revealProp } from "./helpers";
  * against the anchor it should line up with, and against the two size settings that were typed in.
  *
  * The contour is read from a path the `svg` paints directly (`:scope > path`), never the first path anywhere in it:
- * the Skin's paint brings definitions with paths of their own, such as a shadow's cut-out, and those come first.
+ * the theme style's paint brings definitions with paths of their own, such as a shadow's cut-out, and those come first.
  */
 const DOCS = "/src/App/Pages/TooltipPage/Docs";
 
@@ -243,7 +243,7 @@ test("the left arrow keeps its lean: its tip on the anchor, its base wholly to o
 const ARROW_BED = docsDemo(DOCS, "Arrows");
 
 /**
- * One tooltip's fill layer, the first `svg` a `Shape` draws. A Skin whose tooltip has a border adds a second, the
+ * One tooltip's fill layer, the first `svg` a `Shape` draws. A theme style whose tooltip has a border adds a second, the
  * stroke layer, which traces the same contour, so reading every `svg` would count each tooltip twice.
  */
 const FILL_LAYER = "div > svg:first-child";

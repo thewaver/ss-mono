@@ -2,12 +2,14 @@ import { createSignal } from "solid-js";
 
 import { Range } from "@thewaver/ss-components-solid";
 import * as exampleStyles from "@thewaver/ss-playground/App/PageComponents/Examples/Examples.css";
-import { RANGE_THUMB_SIZE } from "@thewaver/ss-playground/App/StyledComponents/RangeContent/RangeContent.css";
 import type { Span } from "@thewaver/ss-utils";
 
+import { useThemeStyleSizes } from "../../../PageComponents/ThemeStyle/ThemeStyle.context";
 import { PageRangeContent } from "../../../StyledComponents/RangeContent/RangeContent";
 
 export const RightToLeftDocsExample = () => {
+    const getThemeStyleSizes = useThemeStyleSizes();
+
     const rangeSignal = createSignal<Span>({ start: 20, end: 80 });
 
     return (
@@ -18,7 +20,7 @@ export const RightToLeftDocsExample = () => {
                     id={"rightToLeft"}
                     ariaLabel={"Price range"}
                     thumbLabels={() => ["Lowest price", "Highest price"]}
-                    thumbSize={RANGE_THUMB_SIZE}
+                    thumbSize={() => getThemeStyleSizes().range.thumb.width}
                     renderContent={(getRenderProps) => <PageRangeContent renderProps={getRenderProps} />}
                 />
             </div>

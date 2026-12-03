@@ -2,8 +2,8 @@ import { style } from "@vanilla-extract/css";
 
 import { themeVars } from "../../Theme.css";
 
-const VEHICLE_WIDTH = 44;
-const VEHICLE_HEIGHT = 22;
+const VEHICLE_WIDTH = 48;
+const VEHICLE_HEIGHT = 24;
 const MARKER_SIZE = 16;
 
 export const trailTrack = style({

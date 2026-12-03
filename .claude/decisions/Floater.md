@@ -64,7 +64,7 @@ had to ask a removed option for its index, which reads a row that filtering has 
 control that takes a floater and whose painter changes a box's background to show the hovered, highlighted or
 selected item shows it with a floater instead — `Select`, `MultiSelect`, `Listbox`, `Menu`, `ContextMenu`, `Tree`
 (the left nav included), the honeycomb `Tabs` and `FanMenu`. That holds per floater: a list that draws only a
-hover floater still paints its own selected state, through the Skin's `itemBase`. The painters shared with controls that take no floater
+hover floater still paints its own selected state, through the theme style's `itemBase`. The painters shared with controls that take no floater
 — the text field's suggestions, the menubar, the toolbar's overflow menu — keep their backgrounds, so the switch is
 on the painter, one prop per floater (`hasHoverFloater`, `hasSelectionFloater`), rather than a deletion from its
 styles. Painters that mark state by color, a

@@ -175,7 +175,7 @@ following the hovered or keyboard-focused link. The track does not glide across 
 separate on purpose. Their font matches the tree's top level and their color does not, also the user's call. A
 link drawn inside the group switches off its own `:hover` background through `hasHoverFloater`, so links outside
 one keep theirs. **The group tells each link whether it is the one the floater is on**, through a context, and the
-link sets the Skin's hovered state from it, as a tree row does: without it the Skin's hover-with-floater rules
+link sets the theme style's hovered state from it, as a tree row does: without it the theme style's hover-with-floater rules
 never reached these links, and a selected one kept its selected paint over the floater while a selected tree row gave
 it up.
 
@@ -405,48 +405,48 @@ category with nothing left in it was already there.
 display names and the folder names are free to disagree in case, and a
 name with no page renders as plain text rather than a dead link.
 
-### The Appearance page: one row per Theme and per Skin, picked like a radio
+### The Appearance page: one row per Theme and per theme style, picked like a radio
 
 `/appearance` sits under Gallery in the nav and holds two radio groups, Theme
-above Skin. **A Theme row is a grid of swatches** — the user's layout: a column per color family (every family in
+above theme style. **A Theme row is a grid of swatches** — the user's layout: a column per color family (every family in
 `themeVars.color` with all four shades, so `outline` is left out), a line per shade, in the order
 `THEME_SWATCH_FAMILIES` and `THEME_SWATCH_SHADES` give. The row carries its theme's class itself, so its frame,
 radio and swatches all resolve that theme's variables, and picking it calls `revealTheme` from the row, as the nav's
 Theme field does. Everything below about samples being a picture holds for the swatches too.
 
-Each Skin row draws the same samples in its own Skin (see _"A Skin's rules stop
-at `skinBoundary`"_) and picking a row applies that Skin to the whole Playground through `revealSkin`, the circle
-growing from the row; the nav's Skin field reads the same signal, so the two never disagree. **The samples are a
+Each theme style row draws the same samples in its own theme style (see _"A theme style's rules stop
+at `themeStyleBoundary`"_) and picking a row applies that theme style to the whole Playground through `revealThemeStyle`, the circle
+growing from the row; the nav's theme style field reads the same signal, so the two never disagree. **The samples are a
 picture, not controls** — the user's option A over live samples with a pick button per row. Each row is a `Radio`
 in a `RadioGroup`, the samples `inert` and `aria-hidden="true"`: a radio's contents are presentational (WAI-ARIA
 1.2, "children presentational"), so live controls inside it would be flattened for a screen reader, and a click on
 one would also pick the row. The cost is that hover and press are not shown; disabled, error, checked and pressed
 are drawn as fixed states instead. The nav previews made the same call.
 
-**Every part a Skin paints is shown** — the user's option C, laid out at their direction: a wrapping row of
-columns, each an example box on the Skin's own page background, each a grid of states for a control that has
+**Every part a theme style paints is shown** — the user's option C, laid out at their direction: a wrapping row of
+columns, each an example box on the theme style's own page background, each a grid of states for a control that has
 them; a control with no states to split (Surface, Tabs, Accordion) takes its column whole. **The columns are a
-grid of equal tracks** (`SKIN_COLUMN_MIN_WIDTH`, the user's number), each box filling its cell, and a group too wide
-for one track spans two (`skinWideColumn`: Input and Tags — the user's picks). **An empty cell left where
+grid of equal tracks** (`THEME_STYLE_COLUMN_MIN_WIDTH`, the user's number), each box filling its cell, and a group too wide
+for one track spans two (`themeStyleWideColumn`: Input and Tags — the user's picks). **An empty cell left where
 a wide group wraps is accepted**, the user's call over letting the grid fill holes out of order; the groups are
 ordered by hand to keep holes few, Tags always straight after Input. Bars stack one per line,
 since two side by side overlap at that width. **Nothing that opens a popup is sampled**, since a portalled popup
-leaves the row's Skin.
+leaves the row's theme style.
 
-**A row is the page Skin's `pageContainer`, filled with the row Skin's page background, title included** — the
+**A row is the page theme style's `pageContainer`, filled with the row theme style's page background, title included** — the
 user's call, after a full `surface` holding a page background read as a box inside a box. So the radio dot and name
-are drawn in the row's Skin too, and what marks the picked row differs from row to row; the frame clips its
+are drawn in the row's theme style too, and what marks the picked row differs from row to row; the frame clips its
 contents so the background follows its corners, which leaves the focus ring alone, since the radio input that
 draws it sits outside the clipped painter.
 
-**Porting: where the four differ.** The row's id comes from `computeSkinRowId` (and a Theme row's from `computeThemeRowId`) in the shared `AppearancePage.const.ts`,
+**Porting: where the four differ.** The row's id comes from `computeThemeStyleRowId` (and a Theme row's from `computeThemeRowId`) in the shared `AppearancePage.const.ts`,
 since the row and the page's reveal origin both need it and Vue's two live in different files. Vue and Svelte split
 the row, the samples and each sample helper into files of their own; the state grid and bar stack, which are a bare
 `div` each, are written inline there. **Vue's sample helpers default every boolean prop to `undefined`**
 (`withDefaults`), because Vue turns a missing boolean prop into `false`, and `Button` handed `isPressed: false`
 writes `aria-pressed="false"` — a toggle button where Solid draws a plain one. Svelte seeds each sample's own state
 from its props inside `untrack`, so the seed is read once, as Solid's `createSignal(props.x)` does. The spec is
-`e2e/appearancePage.spec.ts`, apart from `skins.spec.ts`, which tests the Skin machinery rather than this page.
+`e2e/appearancePage.spec.ts`, apart from `themeStyles.spec.ts`, which tests the theme style machinery rather than this page.
 
 ### The gallery page: every page's first example, live, on one page
 

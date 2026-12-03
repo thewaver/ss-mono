@@ -1,10 +1,12 @@
 <script lang="ts">
     import { Range } from "@thewaver/ss-components-svelte";
     import * as exampleStyles from "@thewaver/ss-playground/App/PageComponents/Examples/Examples.css";
-    import { RANGE_THUMB_SIZE } from "@thewaver/ss-playground/App/StyledComponents/RangeContent/RangeContent.css";
     import type { Span } from "@thewaver/ss-utils";
 
+    import { getThemeStyleSizes } from "../../../PageComponents/ThemeStyle/ThemeStyle.context";
     import PageRangeContent from "../../../StyledComponents/RangeContent/RangeContent.svelte";
+
+    const themeStyleSizes = $derived.by(getThemeStyleSizes());
 
     let range = $state<Span>({ start: 20, end: 80 });
 </script>
@@ -15,7 +17,7 @@
         id={"rightToLeft"}
         ariaLabel={"Price range"}
         thumbLabels={["Lowest price", "Highest price"]}
-        thumbSize={RANGE_THUMB_SIZE}
+        thumbSize={themeStyleSizes.range.thumb.width}
     >
         {#snippet renderContent(renderProps)}
             <PageRangeContent {renderProps} />

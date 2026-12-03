@@ -2,8 +2,8 @@ import { style } from "@vanilla-extract/css";
 
 import { themeVars } from "../../Theme.css";
 
-const SPIN_SIZE = 84;
-const PIP_SIZE = 20;
+const SPIN_SIZE = 88;
+const PIP_SIZE = 24;
 const PIP_OVERHANG_PERCENT = 50;
 const GLOW_NEAR = "6px";
 const GLOW_FAR = "14px";
@@ -133,7 +133,7 @@ const controlBase = style({
     justifyContent: "center",
     alignItems: "center",
     borderRadius: "50%",
-    transition: `color ${themeVars.animation.duration}, filter ${themeVars.animation.duration}, opacity ${themeVars.animation.duration}`,
+    transition: `color ${themeVars.animation.fast}, filter ${themeVars.animation.fast}, opacity ${themeVars.animation.fast}`,
 
     selectors: {
         [`&.${isHovered}`]: {

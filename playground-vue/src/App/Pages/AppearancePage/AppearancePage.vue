@@ -2,26 +2,26 @@
 import { MediaQueryMonitorVueUtils, RadioGroup, SHAPE_REVEAL_DEFAULTS } from "@thewaver/ss-components-vue";
 import {
     NO_MOTION_DURATION_MS,
-    SKIN_OPTIONS,
     THEME_OPTIONS,
+    THEME_STYLE_OPTIONS,
 } from "@thewaver/ss-playground/App/PageComponents/NavSettings/NavSettings.const";
 import type {
-    PlaygroundSkin,
     PlaygroundTheme,
+    PlaygroundThemeStyle,
 } from "@thewaver/ss-playground/App/PageComponents/NavSettings/NavSettings.types";
 import {
-    SKIN_DESCRIPTION,
-    SKIN_ROW_GAP,
     THEME_DESCRIPTION,
-    computeSkinRowId,
+    THEME_STYLE_DESCRIPTION,
+    THEME_STYLE_ROW_GAP,
     computeThemeRowId,
+    computeThemeStyleRowId,
 } from "@thewaver/ss-playground/App/Pages/AppearancePage/AppearancePage.const";
 import * as styles from "@thewaver/ss-playground/App/Pages/AppearancePage/AppearancePage.css";
 
-import { appliedSkin, revealSkin } from "../../PageComponents/Skin/SkinVue.const";
 import { appliedTheme, revealTheme } from "../../PageComponents/Theme/ThemeVue.const";
-import SkinRow from "./SkinRow.vue";
+import { appliedThemeStyle, revealThemeStyle } from "../../PageComponents/ThemeStyle/ThemeStyleVue.const";
 import ThemeRow from "./ThemeRow.vue";
+import ThemeStyleRow from "./ThemeStyleRow.vue";
 
 const prefersReducedMotion = MediaQueryMonitorVueUtils.useReducedMotion();
 
@@ -32,9 +32,9 @@ const pickTheme = (nextTheme: PlaygroundTheme) => {
     });
 };
 
-const pickSkin = (nextSkin: PlaygroundSkin) => {
-    void revealSkin(nextSkin, {
-        origin: document.getElementById(computeSkinRowId(nextSkin)) ?? SHAPE_REVEAL_DEFAULTS.origin,
+const pickThemeStyle = (nextThemeStyle: PlaygroundThemeStyle) => {
+    void revealThemeStyle(nextThemeStyle, {
+        origin: document.getElementById(computeThemeStyleRowId(nextThemeStyle)) ?? SHAPE_REVEAL_DEFAULTS.origin,
         durationMs: prefersReducedMotion.value ? NO_MOTION_DURATION_MS : SHAPE_REVEAL_DEFAULTS.durationMs,
     });
 };
@@ -53,7 +53,7 @@ const pickSkin = (nextSkin: PlaygroundSkin) => {
                 :value="appliedTheme"
                 ariaLabel="Theme"
                 orientation="vertical"
-                :gap="SKIN_ROW_GAP"
+                :gap="THEME_STYLE_ROW_GAP"
                 @update:value="pickTheme"
             >
                 <ThemeRow
@@ -66,21 +66,21 @@ const pickSkin = (nextSkin: PlaygroundSkin) => {
         </section>
 
         <section :class="styles.appearanceSection">
-            <h2 :class="styles.appearanceHeading">Skin</h2>
+            <h2 :class="styles.appearanceHeading">Theme style</h2>
 
-            <p :class="styles.appearanceDescription">{{ SKIN_DESCRIPTION }}</p>
+            <p :class="styles.appearanceDescription">{{ THEME_STYLE_DESCRIPTION }}</p>
 
             <RadioGroup
-                :value="appliedSkin"
-                ariaLabel="Skin"
+                :value="appliedThemeStyle"
+                ariaLabel="Theme style"
                 orientation="vertical"
-                :gap="SKIN_ROW_GAP"
-                @update:value="pickSkin"
+                :gap="THEME_STYLE_ROW_GAP"
+                @update:value="pickThemeStyle"
             >
-                <SkinRow
-                    v-for="option in SKIN_OPTIONS"
+                <ThemeStyleRow
+                    v-for="option in THEME_STYLE_OPTIONS"
                     :key="option.value"
-                    :skin="option.value"
+                    :themeStyle="option.value"
                     :label="option.label"
                 />
             </RadioGroup>

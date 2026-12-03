@@ -1,7 +1,7 @@
 import { style } from "@vanilla-extract/css";
 
-import { skinEntries } from "../../Skins/Skin.css";
 import { themeVars } from "../../Theme.css";
+import { themeStyleEntries } from "../../ThemeStyles/ThemeStyle.css";
 
 export const hasError = style({});
 
@@ -41,7 +41,7 @@ export const formSectionCaption = style({
 });
 
 export const formSectionBody = style([
-    skinEntries.divider,
+    themeStyleEntries.divider,
     {
         display: "flex",
         flexDirection: "column",

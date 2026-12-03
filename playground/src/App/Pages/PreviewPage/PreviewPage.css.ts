@@ -1,7 +1,7 @@
 import { style } from "@vanilla-extract/css";
 
-import { skinEntries } from "../../Skins/Skin.css";
 import { themeVars } from "../../Theme.css";
+import { themeStyleEntries } from "../../ThemeStyles/ThemeStyle.css";
 
 export const paragraphs = style({
     display: "flex",
@@ -11,7 +11,7 @@ export const paragraphs = style({
 });
 
 export const panel = style([
-    skinEntries.panel,
+    themeStyleEntries.panel,
     {
         padding: themeVars.spacing.full,
         backgroundColor: "black",

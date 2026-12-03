@@ -13,7 +13,7 @@ export const scrollerArc = style({
     display: "flex",
     flexGrow: 1,
     justifyContent: "center",
-    transition: `opacity ${themeVars.animation.duration}`,
+    transition: `opacity ${themeVars.animation.fast}`,
 
     selectors: {
         [`&.${isHidden}`]: {

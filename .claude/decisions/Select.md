@@ -346,6 +346,13 @@ the picked text, as in React Aria's combobox. Focus or a click selects the box's
 **The two writes on input are one update**: written separately, the box resynced to the empty query between them and
 the caret jumped to the start ("Por" typed as "orP"). A multi-select keeps an empty box.
 
+**The painted value and the typed text can disagree on padding, and that is left to the consumer** — the user's
+call. The typed text sits in the library's box, padded by `padding` from the field's outer edge; the picked value
+at rest is the painter's, padded by its own CSS. Nothing the library hands a painter can make it use a number, a
+forced padding on the painter's root misses by the painter's border width and stops at the outermost element, and
+showing the picked text in the box itself would take rich values away from every searchable `Select`. The prop's
+documentation says the two must match.
+
 ### `Select`: what the reference libraries do
 
 Checked against Radix, React Aria and Kobalte, which is the SolidJS one.

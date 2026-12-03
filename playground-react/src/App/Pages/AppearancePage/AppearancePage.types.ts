@@ -1,10 +1,10 @@
 import type {
-    PlaygroundSkin,
     PlaygroundTheme,
+    PlaygroundThemeStyle,
 } from "@thewaver/ss-playground/App/PageComponents/NavSettings/NavSettings.types";
 
-export type SkinRowProps = {
-    skin: PlaygroundSkin;
+export type ThemeStyleRowProps = {
+    themeStyle: PlaygroundThemeStyle;
     label: string;
 };
 
@@ -13,24 +13,24 @@ export type ThemeRowProps = {
     label: string;
 };
 
-export type SkinSamplesProps = {
-    skin: PlaygroundSkin;
+export type ThemeStyleSamplesProps = {
+    themeStyle: PlaygroundThemeStyle;
 };
 
-export type SkinSampleColumnProps = {
+export type ThemeStyleSampleColumnProps = {
     name: string;
     isWide?: boolean;
 };
 
-export type SkinStateGridProps = {
+export type ThemeStyleStateGridProps = {
     isFitted?: boolean;
 };
 
-export type SkinHoveredOptionProps = {
+export type ThemeStyleHoveredOptionProps = {
     isGliding?: boolean;
 };
 
-export type SkinStateProps = {
+export type ThemeStyleStateProps = {
     state: string;
     isHovered?: boolean;
     isReceiving?: boolean;

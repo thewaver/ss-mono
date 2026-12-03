@@ -1,10 +1,10 @@
 import type { Color } from "@thewaver/ss-utils";
 
-import type { ColorFamily } from "./Theme.const.ts";
+import type { ColorFamily, ThemeColorFamily } from "./Theme.types";
 
 const toHslCss = (hsl: Color.HSL) => `hsl(${hsl.h} ${hsl.s}% ${hsl.l}%)`;
 
-export const toCssFamily = (family: ColorFamily) => ({
+export const toCssFamily = (family: ColorFamily): ThemeColorFamily => ({
     dark: toHslCss(family.dark),
     main: toHslCss(family.main),
     light: toHslCss(family.light),

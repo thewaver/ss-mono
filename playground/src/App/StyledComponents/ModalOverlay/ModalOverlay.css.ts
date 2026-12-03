@@ -1,9 +1,9 @@
 import { styleVariants } from "@vanilla-extract/css";
 
-import { skinEntries } from "../../Skins/Skin.css";
+import { themeStyleEntries } from "../../ThemeStyles/ThemeStyle.css";
 
 export const blurredOverlayVariants = styleVariants({
-    on: [skinEntries.overlay],
+    on: [themeStyleEntries.overlay],
     off: { backdropFilter: "none" },
 });
 

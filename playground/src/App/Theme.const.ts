@@ -1,41 +1,36 @@
-import type { Color } from "@thewaver/ss-utils";
-
+import type { ColorFamily } from "./Theme.types";
 import { toCssFamily } from "./Theme.utils";
 
 export const BORDER_RADIUS_HALF = 5;
 export const BORDER_RADIUS_FULL = 10;
 
-export type ColorFamily = { dark: Color.HSL; main: Color.HSL; light: Color.HSL; contrast: Color.HSL };
-
 const SHARED_PALETTE = {
     scheme: "dark",
     info: {
-        dark: "hsl(210, 100%, 50%)",
-        main: "hsl(210, 100%, 60%)",
-        light: "hsl(210, 100%, 70%)",
-        contrast: "hsl(210, 100%, 0%)",
+        dark: "hsl(210, 100%, 70%)",
+        main: "hsl(210, 100%, 75%)",
+        light: "hsl(210, 100%, 80%)",
+        contrast: "hsl(210, 25%, 10%)",
     },
     success: {
-        dark: "hsl(90, 100%, 40%)",
-        main: "hsl(90, 100%, 50%)",
-        light: "hsl(90, 100%, 60%)",
-        contrast: "hsl(90, 100%, 0%)",
+        dark: "hsl(90, 100%, 70%)",
+        main: "hsl(90, 100%, 75%)",
+        light: "hsl(90, 100%, 80%)",
+        contrast: "hsl(90, 25%, 10%)",
     },
     alert: {
-        dark: "hsl(45, 100%, 40%)",
-        main: "hsl(45, 100%, 50%)",
-        light: "hsl(45, 100%, 60%)",
-        contrast: "hsl(45, 100%, 0%)",
+        dark: "hsl(45, 100%, 70%)",
+        main: "hsl(45, 100%, 75%)",
+        light: "hsl(45, 100%, 80%)",
+        contrast: "hsl(45, 25%, 10%)",
     },
     error: {
-        dark: "hsl(15, 100%, 50%)",
-        main: "hsl(15, 100%, 60%)",
-        light: "hsl(15, 100%, 70%)",
-        contrast: "hsl(15, 100%, 0%)",
+        dark: "hsl(0, 100%, 70%)",
+        main: "hsl(0, 100%, 75%)",
+        light: "hsl(0, 100%, 80%)",
+        contrast: "hsl(0, 25%, 10%)",
     },
-    outline: {
-        main: "rgb(255, 0, 255)",
-    },
+    outline: "rgb(255, 0, 255)",
 };
 
 export const SHARED_THEME_VALUES = {
@@ -68,7 +63,8 @@ export const SHARED_THEME_VALUES = {
         filter: "saturate(0.5)",
     },
     animation: {
-        duration: "100ms",
+        fast: "100ms",
+        move: "200ms",
     },
 } as const;
 
@@ -137,23 +133,23 @@ const CONTRAST_PALETTE = {
 } as const;
 
 const PRIMARY_GOLD: ColorFamily = {
-    dark: { h: 45, s: 100, l: 40 },
+    dark: { h: 45, s: 100, l: 45 },
     main: { h: 45, s: 100, l: 50 },
-    light: { h: 45, s: 100, l: 60 },
+    light: { h: 45, s: 100, l: 55 },
     contrast: { h: 45, s: 100, l: 0 },
 };
 
 const PRIMARY_LIME: ColorFamily = {
-    dark: { h: 75, s: 100, l: 40 },
+    dark: { h: 75, s: 100, l: 45 },
     main: { h: 75, s: 100, l: 50 },
-    light: { h: 75, s: 100, l: 60 },
+    light: { h: 75, s: 100, l: 55 },
     contrast: { h: 75, s: 100, l: 0 },
 };
 
 const PRIMARY_CYAN: ColorFamily = {
-    dark: { h: 180, s: 100, l: 40 },
+    dark: { h: 180, s: 100, l: 45 },
     main: { h: 180, s: 100, l: 50 },
-    light: { h: 180, s: 100, l: 60 },
+    light: { h: 180, s: 100, l: 55 },
     contrast: { h: 180, s: 100, l: 0 },
 };
 

@@ -3,15 +3,17 @@ import { shallowRef } from "vue";
 
 import { Range } from "@thewaver/ss-components-vue";
 import * as exampleStyles from "@thewaver/ss-playground/App/PageComponents/Examples/Examples.css";
-import { RANGE_THUMB_SIZE } from "@thewaver/ss-playground/App/StyledComponents/RangeContent/RangeContent.css";
 import type { Span } from "@thewaver/ss-utils";
 
+import { useThemeStyleSizes } from "../../../PageComponents/ThemeStyle/ThemeStyle.context";
 import PageRangeContent from "../../../StyledComponents/RangeContent/RangeContent.vue";
 import type { RangePairDocsExampleProps } from "../RangePageVue.types";
 
 type Props = RangePairDocsExampleProps;
 
 defineProps<Props>();
+
+const themeStyleSizes = useThemeStyleSizes();
 
 const range = shallowRef<Span>({ start: 20, end: 80 });
 </script>
@@ -23,7 +25,7 @@ const range = shallowRef<Span>({ start: 20, end: 80 });
         ariaLabel="Price range"
         :thumb-labels="['Lowest price', 'Highest price']"
         :is-disabled="isDisabled"
-        :thumb-size="RANGE_THUMB_SIZE"
+        :thumb-size="themeStyleSizes.range.thumb.width"
     >
         <template #renderContent="renderProps">
             <PageRangeContent :render-props="renderProps" />

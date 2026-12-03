@@ -1,7 +1,7 @@
 import { style } from "@vanilla-extract/css";
 
-import { skinEntries } from "../../../Skins/Skin.css";
 import { themeVars } from "../../../Theme.css";
+import { themeStyleEntries } from "../../../ThemeStyles/ThemeStyle.css";
 
 const panel = (from: string, to: string) => `linear-gradient(135deg, ${from}, ${to})`;
 
@@ -26,7 +26,7 @@ export const buttonRow = style({
 });
 
 export const prize = style([
-    skinEntries.panel,
+    themeStyleEntries.panel,
     {
         display: "grid",
         placeItems: "center",
@@ -46,7 +46,7 @@ export const foil = style({
 });
 
 export const pane = style([
-    skinEntries.panel,
+    themeStyleEntries.panel,
     {
         display: "flex",
         flexDirection: "column",
@@ -92,7 +92,7 @@ export const windows = style({
 });
 
 export const windowPrize = style([
-    skinEntries.panel,
+    themeStyleEntries.panel,
     {
         display: "grid",
         placeItems: "center",

@@ -1,4 +1,4 @@
 export const ICICLE_DEFAULTS = {
     columnCount: 3,
-    zoomDurationMs: 750,
+    zoomDurationMs: 600,
 };

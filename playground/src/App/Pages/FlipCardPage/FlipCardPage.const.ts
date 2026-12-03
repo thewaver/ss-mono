@@ -9,7 +9,7 @@ export const AXIS_LABELS: Record<FlipCardAxis, string> = {
     column: "About the horizontal axis",
 };
 
-export const FIELD_WIDTH = 110;
+export const FIELD_WIDTH = 120;
 
 export const SELECT_WIDTH = 220;
 

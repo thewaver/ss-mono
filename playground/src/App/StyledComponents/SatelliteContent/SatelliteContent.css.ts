@@ -1,12 +1,12 @@
 import { style } from "@vanilla-extract/css";
 
-import { skinEntries } from "../../Skins/Skin.css";
 import { themeVars } from "../../Theme.css";
+import { themeStyleEntries } from "../../ThemeStyles/ThemeStyle.css";
 
 const PILL_HEIGHT = 48;
 
 export const satelliteSubject = style([
-    skinEntries.panel,
+    themeStyleEntries.panel,
     {
         display: "flex",
         justifyContent: "center",

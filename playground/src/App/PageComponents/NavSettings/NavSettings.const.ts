@@ -1,5 +1,5 @@
 import { ALL_PALETTES } from "../../Theme.const";
-import type { NavSettingsOption, PlaygroundSkin, PlaygroundTheme, ViewportAnchor } from "./NavSettings.types";
+import type { NavSettingsOption, PlaygroundTheme, PlaygroundThemeStyle, ViewportAnchor } from "./NavSettings.types";
 
 export const DEFAULT_VIEWPORT_ANCHOR: ViewportAnchor = "auto";
 
@@ -11,7 +11,7 @@ export const SHOWS_DESCRIPTION_ONLY_OPTIONS = [true, false];
 
 export const THEME_FIELD_ID = "playgroundTheme";
 
-export const SKIN_FIELD_ID = "playgroundSkin";
+export const THEME_STYLE_FIELD_ID = "playgroundThemeStyle";
 
 export const VIEWPORT_ANCHOR_OPTIONS: NavSettingsOption<ViewportAnchor>[] = [
     { value: "none", label: "None" },
@@ -28,7 +28,7 @@ export const THEME_OPTIONS: NavSettingsOption<PlaygroundTheme>[] = [
         .map((theme) => ({ value: theme, label: theme })),
 ];
 
-export const SKIN_OPTIONS: NavSettingsOption<PlaygroundSkin>[] = [
+export const THEME_STYLE_OPTIONS: NavSettingsOption<PlaygroundThemeStyle>[] = [
     { value: "acrylic", label: "Acrylic" },
     { value: "blocky", label: "Blocky" },
     { value: "cartoon", label: "Cartoon" },

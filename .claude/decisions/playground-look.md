@@ -29,12 +29,12 @@ which way a bar runs or where in the painter's box the bar sits, so it could not
 leave their visible thumbs to the painter for the same reason. **The fill and the tip sit beside the track**, in a
 shared unpainted box, as Range's and SlideButton's fills and thumbs do, so a track border cannot put them out of line;
 the fill is unclipped, the user's call. Only an indeterminate bar keeps its fill inside the track, which clips the sweep.
-A zero-size element takes the position and centers the tip on it, so a Skin's `transform` on `progressTip` cannot
+A zero-size element takes the position and centers the tip on it, so a theme style's `transform` on `progressTip` cannot
 displace it and right to left needs no rule of its own. Its transition has to stay the same as the fill's. No tip while
-indeterminate: a sweeping fill has no end to follow. Every Skin's paint starts empty, the user's call; the base sizes the
-tip as a square as thick as the track, and a Skin overrides its width and height directly.
+indeterminate: a sweeping fill has no end to follow. Every theme style's paint starts empty, the user's call; the base sizes the
+tip as a square as thick as the track, and a theme style overrides its width and height directly.
 
-**`themeVars.styles.startValue` and `themeVars.styles.endValue`**, the user's names, carry a bar's position from 0 to 1 for Skins to
+**`themeStyleVars.startValue` and `themeStyleVars.endValue`**, the user's names, carry a bar's position from 0 to 1 for theme styles to
 read, written by the Progress, Range and SlideButton painters on their outermost element so every part inherits them.
 Start is 0 except on a two-thumb Range, where the two are its thumbs. An indeterminate bar leaves them unset.
 
@@ -42,7 +42,7 @@ Start is 0 except on a two-thumb Range, where the two are its thumbs. An indeter
 
 Settled by the user, when asked whether `App/Theme.css.ts`'s token shape deserved an entry
 here. It does not: **every value in it is as arbitrary as any consumer's own.** Four steps per color rather
-than a numeric ramp, one animation duration rather than a set, `half` / `full` / `double` / `quad` spacing —
+than a numeric ramp, two animation durations, `half` / `full` / `double` / `quad` spacing —
 none of it is a recommendation and none of it constrains the library, which paints nothing and reads no
 token. A consumer copying its shape is copying an example.
 
@@ -132,6 +132,64 @@ on the Sunburst's six top-level folders, and a chart slice painted `error` reads
 - **A family is a hue number, and `0` is one of them**, so a test for "has a family" compares against `undefined`
   rather than testing truthiness, which would draw hue `0` as Icicle's root.
 
+### The Theme type: what it holds, and what it leaves to the styles
+
+The user's answers, taken one by one when the painted set's Theme type was read as something a consumer fills in.
+The type is `ThemeValues` in `Theme.types.ts`, and `toThemeValues` in `Theme.css.ts` returns it.
+
+- **Every color is a CSS string**, `primary` and `secondary` included, and `secondary` is declared rather than
+  appearing only once the CSS is built. Our own palettes still define a primary as hue, saturation and lightness
+  numbers (`ColorFamily`), because `secondary` is computed from them; `toThemeValues` turns both into strings.
+- **No font token.** Global font settings belong to the styles' page entry (`body`, to be renamed `body`)
+  and are inherited from there.
+- **The focus ring's width is not a Theme value.** `FOCUS_RING_WIDTH` stays fixed at the minimum WCAG 2.4.13 (AAA)
+  asks for — "at least as large as the area of a 2 CSS pixel thick perimeter". No browser or operating system
+  setting for the thickness can be read from CSS.
+- **Two durations: `fast` for a change of state** (hover, press, color, border, opacity, filter) **and `move` for
+  anything that travels or turns** (a thumb, a mark, a chevron, a fill, a sliding highlight). A transition never
+  writes its own number — the user's "no outliers", after hand-written 120ms and 150ms hovers turned up with no
+  recorded reason. Not transitions and not covered: an endless animation's period (Progress, ProgressRing), an
+  effect timed as a whole (Ripple, which its code also waits on), and a sample's own loop. CirclePacking's label
+  fade runs alongside a zoom, so it reads `CIRCLE_PACKING_DEFAULTS.zoomDurationMs` rather than either token.
+- **No easing token.** Easing is chosen per component, by the kind of animation.
+- **Sizes are style variables, `themeStyleVars.size`, not Theme values and not CSS properties in a style** — the
+  user's call, matching Material UI in having no global height token, and reversing an earlier call that had styles
+  write `width` and `height`. It is grouped by component, then by part — the user's shape (`size.input.height`,
+  `size.toggle.thumb.width`, `size.range.track.thickness`); a component with one painted box (`button`, `tag`,
+  `input`) has no part level. A radio has its own `box`, apart from the checkbox's.
+  **A tick's font size is not a size but a share of its box's height** (`TICK_SIZE_RATIO` in `CheckboxContent.css.ts`,
+  read in `cqh` units against the box as a size container), one ratio for the checkbox and the select group's mark —
+  the user's call, so the two keep one proportion and a box resize carries its tick. Both ticks wear `checkboxMark`,
+  so a font size written per theme style could not tell them apart. Like colors, a style's sizes are defined in one place — the user's call:
+  `ThemeStyleBaseUtils.DEFAULT_SIZES` holds the defaults (exported, since `TextFieldContent`'s `FIELD_HEIGHT` reads the field height from it for `TagInput`'s numeric `minHeight`), a style passes `ThemeStyleBaseUtils.mergeSizes({ … })` with only what it changes
+  as `define`'s second argument (sizes before rules), and `define` writes every size once on the style's root, beside the level colors.
+  Painters read the inherited variables. An entry's own `vars` can still override one on that element. `ThemeStyleUtils.define` drops every sizing property from a style's rules (width, height,
+  their minimum and maximum, the logical sizes, `aspectRatio`) and warns, naming the entry's group where there is one.
+  The reason is that a painter often has to know a size to lay out around it — the toggle's thumb is placed from its
+  own size — and a size written as a CSS property in the styles layer cannot be read. A bar's part takes one
+  `thickness` and the painter applies it across the bar, swapping axes under `isVertical`. Every field-shaped
+  painter and the calendar's title read `size.input.height`, so they stay level with each other.
+- **The toggle's track and thumb resize freely.** The aim, the user's: the classic round thumb, a blocky thumb
+  filling half a 2:1 track, a slim track under a bigger thumb, a thumb a third of the track or a thin line. The
+  thumb's width and height are two variables; the gap at each end equals the gap at top and bottom (measured with
+  container query units on the track) and never goes below zero, so a thumb taller than the track stops flush with
+  its ends, as Range's thumb stays within its track.
+- **TagInput's minimum height is a component prop, and does not follow a style's field height.** A prop takes a
+  number, so the examples pass `FIELD_HEIGHT`, the same constant the base gives `field`; a style that changes the
+  field height leaves a TagInput at the old minimum.
+- **A field's in-field buttons and labels follow the field height** — the user's pick over giving each its own size.
+  `FIELD_DECORATION_SIZE` is the field height less `FIELD_DECORATION_INSET` at each side, so the date and time
+  triggers, the era and AM/PM cycles, the select's clear button and the text field's adornments scale with a style's
+  field height. The number input's two steppers do not fit that size stacked, so they split what the field height
+  leaves after their margin instead. The defaults sit on the user's 20/24 grid.
+- **SlideButton's track takes one `thickness`, across the bar**, as Range's does; its length is the component's.
+  The fill has its own `thickness`, as Range's does — the user's call, for consistency. The bar is as thick as the
+  largest of the three, and each is centered across it, so a thin track under a big thumb or a thick track around a
+  small one both work. The fill is not inside the track, so a fill thicker than the track shows past it, as Range's.
+- **SlideButton's thumb size is a style size, but the component's `thumbSize` is a number**, so the examples pass
+  `SLIDE_BUTTON_THUMB_SIZE`, which reads the base default, as TagInput's minimum height does; a style that changes
+  the thumb leaves the component's travel at the old size.
+
 ### The Playground's field look is one surface, and every field-shaped control wears it
 
 Extracted, after the user pointed out that `TagInput` did not look like the other inputs — it
@@ -152,6 +210,22 @@ is laid under it. Only the appearance is common. The metrics travel as the exist
 
 **Width is deliberately not matched.** A text field's width is its painter's; a tag box is as
 wide as its tags, which is the documented behavior of the control.
+
+**A field's insides follow three rules, the user's:**
+
+- **One gap between a field's value and anything beside it in the field**, `FIELD_GAP`. The text fields pass it to
+  `TextField` as `gap`, and Select's painter uses it between its value, clear button and chevron, where Select once
+  had a wider gap of its own. It is a constant, not a style size, because the field's padding is not one either.
+- **The things inside a field are as tall as they want and centered**: the pressable ones are `buttonSimple.height`
+  through `FIELD_DECORATION_SIZE`, the static adornment is as tall as its content. Nothing derives their size from
+  the field's height.
+- **The chevron is drawn in `em`**, so it scales with the font; Select and the menu trigger share it
+  (`chevronBorders`). `SELECT_CHEVRON_WIDTH` turns its width into pixels at `BODY_FONT_SIZE`, for the padding Select
+  is handed, which only takes numbers.
+
+**An input's width is a multiple of 20** — the user's rule, so the widths that grew one per page stay on one grid.
+They were rounded up, never down, so no field got narrower and no option label could start being cut off. Widths
+otherwise vary by page on purpose, and are the page's layout, untethered to the Theme.
 
 **`PageListboxSurface` wears it too**, at the user's request: a standalone `Listbox` is a field-shaped control,
 so it takes the black fill and shadow rather than sitting transparent on the card. It never receives the flag
@@ -251,7 +325,7 @@ pages are built.
 
 **The static painter reads no hover because the field hands it the field's state**, and "the field is hovered" is
 not "this icon is hovered". It used to be one painter that told the two apart by whether it sat inside a button, with
-a skin selector (`isHoveredPressable`) doing the same for hover. The user asked for the fix as low as it could go,
+a theme style selector (`isHoveredPressable`) doing the same for hover. The user asked for the fix as low as it could go,
 and the library was ruled out: a field's slots receiving the field's hover is true and documented, and a consumer
 may want an icon to brighten with the field, so dropping it would take that from every consumer to fix one painter.
 The painter is where "field hovered" was misread, so the split is there.

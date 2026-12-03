@@ -21,7 +21,7 @@ export const STRESS_ITEMS: StressTestDefs[] = [
 
 export const EXAMPLES_ROOT = "/src/App/Pages/ParticleDissolvePage/Examples";
 
-export const FIELD_WIDTH = 110;
+export const FIELD_WIDTH = 120;
 
 export const PARTICLE_SHARE = 0.6;
 

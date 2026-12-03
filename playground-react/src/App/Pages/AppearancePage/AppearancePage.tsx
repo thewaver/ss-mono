@@ -21,68 +21,66 @@ import {
 import { computeTagAriaLabel } from "@thewaver/ss-playground/App/PageComponents/Announcements/Announcements.const";
 import {
     NO_MOTION_DURATION_MS,
-    SKIN_OPTIONS,
     THEME_OPTIONS,
+    THEME_STYLE_OPTIONS,
 } from "@thewaver/ss-playground/App/PageComponents/NavSettings/NavSettings.const";
 import type {
-    PlaygroundSkin,
     PlaygroundTheme,
+    PlaygroundThemeStyle,
 } from "@thewaver/ss-playground/App/PageComponents/NavSettings/NavSettings.types";
 import { DOCS_GAP } from "@thewaver/ss-playground/App/Pages/Accordions/AccordionPage/AccordionPage.const";
 import {
-    SKIN_DESCRIPTION,
-    SKIN_ROW_GAP,
-    SKIN_SAMPLE_DROP_PROMPT,
-    SKIN_SAMPLE_EXPANDED_SECTIONS,
-    SKIN_SAMPLE_HOVERED_FLAGS,
-    SKIN_SAMPLE_HOVERED_OPTION,
-    SKIN_SAMPLE_INLINE_FLAGS,
-    SKIN_SAMPLE_INLINE_HOVERED_FLAGS,
-    SKIN_SAMPLE_OPTIONS,
-    SKIN_SAMPLE_PROGRESS,
-    SKIN_SAMPLE_RANGE,
-    SKIN_SAMPLE_SECTIONS,
-    SKIN_SAMPLE_SECTION_BODY,
-    SKIN_SAMPLE_SELECTED_OPTION,
-    SKIN_SAMPLE_SELECTED_TAB,
-    SKIN_SAMPLE_SLIDE_DESCRIPTION,
-    SKIN_SAMPLE_SPLIT,
-    SKIN_SAMPLE_STATIC_ITEMS,
-    SKIN_SAMPLE_TABS,
-    SKIN_SAMPLE_TAB_PANEL,
-    SKIN_SAMPLE_TAGS,
-    SKIN_SAMPLE_TOOLTIP_TEXT,
     THEME_DESCRIPTION,
+    THEME_STYLE_DESCRIPTION,
+    THEME_STYLE_ROW_GAP,
+    THEME_STYLE_SAMPLE_DROP_PROMPT,
+    THEME_STYLE_SAMPLE_EXPANDED_SECTIONS,
+    THEME_STYLE_SAMPLE_HOVERED_FLAGS,
+    THEME_STYLE_SAMPLE_HOVERED_OPTION,
+    THEME_STYLE_SAMPLE_INLINE_FLAGS,
+    THEME_STYLE_SAMPLE_INLINE_HOVERED_FLAGS,
+    THEME_STYLE_SAMPLE_OPTIONS,
+    THEME_STYLE_SAMPLE_PROGRESS,
+    THEME_STYLE_SAMPLE_RANGE,
+    THEME_STYLE_SAMPLE_SECTIONS,
+    THEME_STYLE_SAMPLE_SECTION_BODY,
+    THEME_STYLE_SAMPLE_SELECTED_OPTION,
+    THEME_STYLE_SAMPLE_SELECTED_TAB,
+    THEME_STYLE_SAMPLE_SLIDE_DESCRIPTION,
+    THEME_STYLE_SAMPLE_SPLIT,
+    THEME_STYLE_SAMPLE_STATIC_ITEMS,
+    THEME_STYLE_SAMPLE_TABS,
+    THEME_STYLE_SAMPLE_TAB_PANEL,
+    THEME_STYLE_SAMPLE_TAGS,
+    THEME_STYLE_SAMPLE_TOOLTIP_TEXT,
     THEME_SWATCH_FAMILIES,
     THEME_SWATCH_SHADES,
-    computeSkinRowId,
-    computeSkinSampleTooltipAim,
     computeThemeRowId,
+    computeThemeStyleRowId,
+    computeThemeStyleSampleTooltipAim,
 } from "@thewaver/ss-playground/App/Pages/AppearancePage/AppearancePage.const";
 import * as styles from "@thewaver/ss-playground/App/Pages/AppearancePage/AppearancePage.css";
 import { RADIO_GROUP_GAP } from "@thewaver/ss-playground/App/Pages/RadioPage/RadioPage.const";
 import { PAIR } from "@thewaver/ss-playground/App/Pages/SplitPanePage/SplitPanePage.const";
 import { ROW_TAB_GAP, getPanelId, getTabId } from "@thewaver/ss-playground/App/Pages/TabsPage/TabsPage.const";
-import { PLAYGROUND_SKINS } from "@thewaver/ss-playground/App/Skins/Skin.const";
-import { skinStates } from "@thewaver/ss-playground/App/Skins/Skin.css";
 import { NO_FILES } from "@thewaver/ss-playground/App/StyledComponents/FileDropZoneContent/FileDropZoneContent.const";
 import * as dropZoneStyles from "@thewaver/ss-playground/App/StyledComponents/FileDropZoneContent/FileDropZoneContent.css";
-import { RANGE_THUMB_SIZE } from "@thewaver/ss-playground/App/StyledComponents/RangeContent/RangeContent.css";
-import { SLIDE_BUTTON_THUMB_SIZE } from "@thewaver/ss-playground/App/StyledComponents/SlideButtonContent/SlideButtonContent.css";
 import {
     FIELD_GAP,
-    FIELD_HEIGHT,
     FIELD_PADDING,
 } from "@thewaver/ss-playground/App/StyledComponents/TextFieldContent/TextFieldContent.css";
 import * as tooltipStyles from "@thewaver/ss-playground/App/StyledComponents/TooltipContent/TooltipContent.css";
 import { computeTooltipGeometry } from "@thewaver/ss-playground/App/StyledComponents/TooltipContent/TooltipContent.utils";
 import { PLAYGROUND_PALETTES } from "@thewaver/ss-playground/App/Theme.css";
+import { PLAYGROUND_THEME_STYLES } from "@thewaver/ss-playground/App/ThemeStyles/ThemeStyle.const";
+import { themeStyleStates } from "@thewaver/ss-playground/App/ThemeStyles/ThemeStyle.css";
 import person from "@thewaver/ss-playground/App/person.svg";
 
 import { PageLayer } from "../../PageComponents/Layer/Layer";
-import { revealSkin, useAppliedSkin } from "../../PageComponents/Skin/SkinReact.const";
 import { PageTabPanel } from "../../PageComponents/TabPanel/TabPanel";
 import { revealTheme, useAppliedTheme } from "../../PageComponents/Theme/ThemeReact.const";
+import { ThemeStyleContextProvider, useThemeStyleSizes } from "../../PageComponents/ThemeStyle/ThemeStyle.context";
+import { revealThemeStyle, useAppliedThemeStyle } from "../../PageComponents/ThemeStyle/ThemeStyleReact.const";
 import {
     PageAccordionHeader,
     PageAccordionPanel,
@@ -123,26 +121,26 @@ import { PageTextFieldContent } from "../../StyledComponents/TextFieldContent/Te
 import { PageToggleContent } from "../../StyledComponents/ToggleContent/ToggleContent";
 import { PageTooltipSurface } from "../../StyledComponents/TooltipContent/TooltipSurface";
 import type {
-    SkinHoveredOptionProps,
-    SkinRowProps,
-    SkinSampleColumnProps,
-    SkinSamplesProps,
-    SkinStateGridProps,
-    SkinStateProps,
     ThemeRowProps,
+    ThemeStyleHoveredOptionProps,
+    ThemeStyleRowProps,
+    ThemeStyleSampleColumnProps,
+    ThemeStyleSamplesProps,
+    ThemeStyleStateGridProps,
+    ThemeStyleStateProps,
 } from "./AppearancePage.types";
 
-const SkinSampleColumn = (props: PropsWithChildren<SkinSampleColumnProps>) => {
+const ThemeStyleSampleColumn = (props: PropsWithChildren<ThemeStyleSampleColumnProps>) => {
     const nextLayerClass = useNextLayerClass();
 
     return (
         <div
-            className={[styles.skinColumn, nextLayerClass, props.isWide && styles.skinWideColumn]
+            className={[styles.themeStyleColumn, nextLayerClass, props.isWide && styles.themeStyleWideColumn]
                 .filter(Boolean)
                 .join(" ")}
         >
             <PageLayer>
-                <div className={styles.skinColumnName}>{props.name}</div>
+                <div className={styles.themeStyleColumnName}>{props.name}</div>
 
                 {props.children}
             </PageLayer>
@@ -150,23 +148,29 @@ const SkinSampleColumn = (props: PropsWithChildren<SkinSampleColumnProps>) => {
     );
 };
 
-const SkinStateGrid = (props: PropsWithChildren<SkinStateGridProps>) => (
-    <div className={[styles.skinStateGrid, props.isFitted && styles.skinFittedStateGrid].filter(Boolean).join(" ")}>
+const ThemeStyleStateGrid = (props: PropsWithChildren<ThemeStyleStateGridProps>) => (
+    <div
+        className={[styles.themeStyleStateGrid, props.isFitted && styles.themeStyleFittedStateGrid]
+            .filter(Boolean)
+            .join(" ")}
+    >
         {props.children}
     </div>
 );
 
-const SkinBarStack = (props: PropsWithChildren) => <div className={styles.skinBarStack}>{props.children}</div>;
+const ThemeStyleBarStack = (props: PropsWithChildren) => (
+    <div className={styles.themeStyleBarStack}>{props.children}</div>
+);
 
-const SkinBarCell = (props: PropsWithChildren<SkinStateProps>) => (
-    <div className={styles.skinBarCell}>
-        <div className={styles.skinBarCaption}>{props.state}</div>
+const ThemeStyleBarCell = (props: PropsWithChildren<ThemeStyleStateProps>) => (
+    <div className={styles.themeStyleBarCell}>
+        <div className={styles.themeStyleBarCaption}>{props.state}</div>
 
         {props.children}
     </div>
 );
 
-const SkinButtonSample = (props: SkinStateProps) => (
+const ThemeStyleButtonSample = (props: ThemeStyleStateProps) => (
     <Button
         sizing={"fill"}
         isPressed={props.isPressed}
@@ -176,7 +180,7 @@ const SkinButtonSample = (props: SkinStateProps) => (
     />
 );
 
-const SkinSimpleButtonSample = (props: SkinStateProps) => (
+const ThemeStyleSimpleButtonSample = (props: ThemeStyleStateProps) => (
     <Button
         isPressed={props.isPressed}
         isDisabled={props.isDisabled}
@@ -185,13 +189,15 @@ const SkinSimpleButtonSample = (props: SkinStateProps) => (
     />
 );
 
-const SkinInlineSample = (props: SkinStateProps) => (
-    <PageInlineEditContent flags={props.isHovered ? SKIN_SAMPLE_INLINE_HOVERED_FLAGS : SKIN_SAMPLE_INLINE_FLAGS}>
+const ThemeStyleInlineSample = (props: ThemeStyleStateProps) => (
+    <PageInlineEditContent
+        flags={props.isHovered ? THEME_STYLE_SAMPLE_INLINE_HOVERED_FLAGS : THEME_STYLE_SAMPLE_INLINE_FLAGS}
+    >
         {props.state}
     </PageInlineEditContent>
 );
 
-const SkinInputSample = (props: SkinStateProps) => {
+const ThemeStyleInputSample = (props: ThemeStyleStateProps) => {
     const valueState = useState(props.state);
 
     return (
@@ -221,7 +227,7 @@ const SkinInputSample = (props: SkinStateProps) => {
     );
 };
 
-const SkinToggleSample = (props: SkinStateProps) => {
+const ThemeStyleToggleSample = (props: ThemeStyleStateProps) => {
     const checkedState = useState(props.isChecked ?? false);
 
     return (
@@ -235,7 +241,7 @@ const SkinToggleSample = (props: SkinStateProps) => {
     );
 };
 
-const SkinCheckboxSample = (props: SkinStateProps) => {
+const ThemeStyleCheckboxSample = (props: ThemeStyleStateProps) => {
     const checkedState = useState(props.isChecked ?? false);
 
     return (
@@ -250,7 +256,7 @@ const SkinCheckboxSample = (props: SkinStateProps) => {
     );
 };
 
-const SkinRadioSample = (props: SkinStateProps) => {
+const ThemeStyleRadioSample = (props: ThemeStyleStateProps) => {
     const valueState = useState(props.isChecked ? props.state : undefined);
 
     return (
@@ -266,36 +272,40 @@ const SkinRadioSample = (props: SkinStateProps) => {
     );
 };
 
-const SkinProgressSample = (props: SkinStateProps) => (
-    <SkinBarCell state={props.state}>
+const ThemeStyleProgressSample = (props: ThemeStyleStateProps) => (
+    <ThemeStyleBarCell state={props.state}>
         <Progress
-            value={SKIN_SAMPLE_PROGRESS}
+            value={THEME_STYLE_SAMPLE_PROGRESS}
             hasError={props.hasError}
             ariaLabel={props.state}
             renderContent={(state) => <PageProgressContent state={state} />}
         />
-    </SkinBarCell>
+    </ThemeStyleBarCell>
 );
 
-const SkinRangeSample = (props: SkinStateProps) => {
-    const valueState = useState(SKIN_SAMPLE_RANGE);
+const ThemeStyleRangeSample = (props: ThemeStyleStateProps) => {
+    const themeStyleSizes = useThemeStyleSizes();
+
+    const valueState = useState(THEME_STYLE_SAMPLE_RANGE);
 
     return (
-        <SkinBarCell state={props.state}>
+        <ThemeStyleBarCell state={props.state}>
             <Range
                 value={valueState}
                 ariaLabel={props.state}
                 isDisabled={props.isDisabled}
                 hasError={props.hasError}
-                thumbSize={RANGE_THUMB_SIZE}
+                thumbSize={themeStyleSizes.range.thumb.width}
                 renderContent={(renderProps) => <PageRangeContent renderProps={renderProps} />}
             />
-        </SkinBarCell>
+        </ThemeStyleBarCell>
     );
 };
 
-const SkinTagSample = (props: SkinStateProps) => {
-    const valueState = useState(SKIN_SAMPLE_TAGS);
+const ThemeStyleTagSample = (props: ThemeStyleStateProps) => {
+    const themeStyleSizes = useThemeStyleSizes();
+
+    const valueState = useState(THEME_STYLE_SAMPLE_TAGS);
 
     return (
         <TagInput
@@ -303,7 +313,7 @@ const SkinTagSample = (props: SkinStateProps) => {
             ariaLabel={props.state}
             gap={FIELD_GAP}
             padding={FIELD_PADDING}
-            minHeight={FIELD_HEIGHT}
+            minHeight={themeStyleSizes.input.height}
             isDisabled={props.isDisabled}
             hasError={props.hasError}
             computeTagAriaLabel={computeTagAriaLabel}
@@ -314,8 +324,8 @@ const SkinTagSample = (props: SkinStateProps) => {
     );
 };
 
-const SkinSplitPaneSample = () => {
-    const ratios = useState(SKIN_SAMPLE_SPLIT);
+const ThemeStyleSplitPaneSample = () => {
+    const ratios = useState(THEME_STYLE_SAMPLE_SPLIT);
 
     return (
         <PageSplitPaneFrame>
@@ -333,40 +343,44 @@ const SkinSplitPaneSample = () => {
     );
 };
 
-const SkinDropZoneSample = (props: SkinStateProps) => (
+const ThemeStyleDropZoneSample = (props: ThemeStyleStateProps) => (
     <div
         className={[
-            styles.skinDropZoneSample,
-            props.isHovered && skinStates.isHovered,
-            props.isReceiving && skinStates.isReceiving,
-            props.isDisabled && skinStates.isDisabled,
-            props.hasError && skinStates.hasError,
+            styles.themeStyleDropZoneSample,
+            props.isHovered && themeStyleStates.isHovered,
+            props.isReceiving && themeStyleStates.isReceiving,
+            props.isDisabled && themeStyleStates.isDisabled,
+            props.hasError && themeStyleStates.hasError,
         ]
             .filter(Boolean)
             .join(" ")}
     >
-        <div className={dropZoneStyles.fileDropZonePrompt}>{SKIN_SAMPLE_DROP_PROMPT}</div>
+        <div className={dropZoneStyles.fileDropZonePrompt}>{THEME_STYLE_SAMPLE_DROP_PROMPT}</div>
         <div className={[dropZoneStyles.fileDropZoneNames, dropZoneStyles.isEmpty].join(" ")}>{NO_FILES}</div>
     </div>
 );
 
-const SkinTooltipSample = () => (
-    <div className={styles.skinTooltipSample}>
+const ThemeStyleTooltipSample = () => (
+    <div className={styles.themeStyleTooltipSample}>
         <PageTooltipSurface
             hasArrow={true}
             computeGeometry={(size, bodyStyle) =>
-                computeTooltipGeometry(size, { arrow: "even", arrowAim: computeSkinSampleTooltipAim(size) }, bodyStyle)
+                computeTooltipGeometry(
+                    size,
+                    { arrow: "even", arrowAim: computeThemeStyleSampleTooltipAim(size) },
+                    bodyStyle,
+                )
             }
         >
-            <div className={tooltipStyles.tooltipBody}>{SKIN_SAMPLE_TOOLTIP_TEXT}</div>
+            <div className={tooltipStyles.tooltipBody}>{THEME_STYLE_SAMPLE_TOOLTIP_TEXT}</div>
         </PageTooltipSurface>
     </div>
 );
 
-const SkinHoveredOption = (props: SkinHoveredOptionProps) => (
-    <div className={styles.skinHoveredOption}>
+const ThemeStyleHoveredOption = (props: ThemeStyleHoveredOptionProps) => (
+    <div className={styles.themeStyleHoveredOption}>
         {props.isGliding ? (
-            <div className={styles.skinHoveredFloater}>
+            <div className={styles.themeStyleHoveredFloater}>
                 <PageGlideFloater kind={"highlight"} visibilityTarget={1} transitionDurationMs={0} />
             </div>
         ) : null}
@@ -374,21 +388,21 @@ const SkinHoveredOption = (props: SkinHoveredOptionProps) => (
         <PageSelectOptionContent
             hasHoverFloater={props.isGliding}
             hasSelectionFloater={props.isGliding}
-            flags={SKIN_SAMPLE_HOVERED_FLAGS}
+            flags={THEME_STYLE_SAMPLE_HOVERED_FLAGS}
         >
-            {SKIN_SAMPLE_HOVERED_OPTION}
+            {THEME_STYLE_SAMPLE_HOVERED_OPTION}
         </PageSelectOptionContent>
     </div>
 );
 
-const SkinListboxSample = () => {
-    const valueState = useState<string | undefined>(SKIN_SAMPLE_SELECTED_OPTION);
+const ThemeStyleListboxSample = () => {
+    const valueState = useState<string | undefined>(THEME_STYLE_SAMPLE_SELECTED_OPTION);
 
     return (
         <PageListboxSurface>
             <Listbox
                 value={valueState}
-                options={SKIN_SAMPLE_OPTIONS}
+                options={THEME_STYLE_SAMPLE_OPTIONS}
                 ariaLabel={"Listbox"}
                 renderSelectionFloater={renderPageSelectionFloater}
                 renderHighlightFloater={renderPageHighlightFloater}
@@ -399,48 +413,52 @@ const SkinListboxSample = () => {
                 )}
             />
 
-            <SkinHoveredOption isGliding />
+            <ThemeStyleHoveredOption isGliding />
         </PageListboxSurface>
     );
 };
 
-const SkinListboxWithoutFloaterSample = () => {
-    const valueState = useState<string | undefined>(SKIN_SAMPLE_SELECTED_OPTION);
+const ThemeStyleListboxWithoutFloaterSample = () => {
+    const valueState = useState<string | undefined>(THEME_STYLE_SAMPLE_SELECTED_OPTION);
 
     return (
         <PageListboxSurface>
             <Listbox
                 value={valueState}
-                options={SKIN_SAMPLE_OPTIONS}
+                options={THEME_STYLE_SAMPLE_OPTIONS}
                 ariaLabel={"Listbox without floater"}
                 renderOption={(option, flags) => (
                     <PageSelectOptionContent flags={flags}>{option.value}</PageSelectOptionContent>
                 )}
             />
 
-            <SkinHoveredOption />
+            <ThemeStyleHoveredOption />
         </PageListboxSurface>
     );
 };
 
-const SkinSlideSample = (props: SkinStateProps) => (
-    <SlideButton
-        ariaDescription={SKIN_SAMPLE_SLIDE_DESCRIPTION}
-        thumbSize={SLIDE_BUTTON_THUMB_SIZE}
-        isDisabled={props.isDisabled}
-        hasError={props.hasError}
-        renderContent={(renderProps) => (
-            <PageSlideButtonContent renderProps={renderProps}>{props.state}</PageSlideButtonContent>
-        )}
-    />
-);
+const ThemeStyleSlideSample = (props: ThemeStyleStateProps) => {
+    const themeStyleSizes = useThemeStyleSizes();
 
-const SkinSamples = (props: SkinSamplesProps) => {
-    const expandedState = useState(SKIN_SAMPLE_EXPANDED_SECTIONS);
+    return (
+        <SlideButton
+            ariaDescription={THEME_STYLE_SAMPLE_SLIDE_DESCRIPTION}
+            thumbSize={themeStyleSizes.slideButton.thumb.width}
+            isDisabled={props.isDisabled}
+            hasError={props.hasError}
+            renderContent={(renderProps) => (
+                <PageSlideButtonContent renderProps={renderProps}>{props.state}</PageSlideButtonContent>
+            )}
+        />
+    );
+};
 
-    const idPrefix = `skin-${props.skin}`;
+const ThemeStyleSamples = (props: ThemeStyleSamplesProps) => {
+    const expandedState = useState(THEME_STYLE_SAMPLE_EXPANDED_SECTIONS);
 
-    const tabs = SKIN_SAMPLE_TABS.map((tab) => ({
+    const idPrefix = `theme-style-${props.themeStyle}`;
+
+    const tabs = THEME_STYLE_SAMPLE_TABS.map((tab) => ({
         ...tab,
         id: getTabId(idPrefix, tab.value),
         panelId: getPanelId(idPrefix, tab.value),
@@ -448,17 +466,17 @@ const SkinSamples = (props: SkinSamplesProps) => {
 
     return (
         <>
-            <SkinSampleColumn name={"Surface"}>
-                <div className={styles.skinPanel}>{"A panel inside a surface."}</div>
-            </SkinSampleColumn>
+            <ThemeStyleSampleColumn name={"Surface"}>
+                <div className={styles.themeStylePanel}>{"A panel inside a surface."}</div>
+            </ThemeStyleSampleColumn>
 
-            <SkinSampleColumn name={"Tabs"}>
-                <div className={styles.skinWideSample}>
+            <ThemeStyleSampleColumn name={"Tabs"}>
+                <div className={styles.themeStyleWideSample}>
                     <Tabs
                         tabGap={ROW_TAB_GAP}
                         ariaLabel={"Tabs"}
                         tabs={tabs}
-                        selectedValue={SKIN_SAMPLE_SELECTED_TAB}
+                        selectedValue={THEME_STYLE_SAMPLE_SELECTED_TAB}
                         renderGutter={() => <PageTabGutter orientation={"horizontal"} />}
                         renderSelectionFloater={(visibilityTarget, transitionDurationMs) => (
                             <PageTabFloater
@@ -471,7 +489,7 @@ const SkinSamples = (props: SkinSamplesProps) => {
                             <PageTabContent
                                 flags={flags}
                                 orientation={"horizontal"}
-                                isSelected={tab.value === SKIN_SAMPLE_SELECTED_TAB}
+                                isSelected={tab.value === THEME_STYLE_SAMPLE_SELECTED_TAB}
                             >
                                 {tab.value}
                             </PageTabContent>
@@ -479,130 +497,130 @@ const SkinSamples = (props: SkinSamplesProps) => {
                     />
 
                     <PageTabPanel
-                        id={getPanelId(idPrefix, SKIN_SAMPLE_SELECTED_TAB)}
-                        tabId={getTabId(idPrefix, SKIN_SAMPLE_SELECTED_TAB)}
+                        id={getPanelId(idPrefix, THEME_STYLE_SAMPLE_SELECTED_TAB)}
+                        tabId={getTabId(idPrefix, THEME_STYLE_SAMPLE_SELECTED_TAB)}
                     >
-                        {SKIN_SAMPLE_TAB_PANEL}
+                        {THEME_STYLE_SAMPLE_TAB_PANEL}
                     </PageTabPanel>
                 </div>
-            </SkinSampleColumn>
+            </ThemeStyleSampleColumn>
 
-            <SkinSampleColumn name={"Input"} isWide>
-                <SkinStateGrid isFitted>
-                    <SkinInputSample state={"Default"} />
-                    <SkinInputSample state={"Read-only"} isReadOnly />
-                    <SkinInputSample state={"Disabled"} isDisabled />
-                    <SkinInputSample state={"Error"} hasError />
-                    <SkinInlineSample state={"Inline"} />
-                    <SkinInlineSample state={"Inline hovered"} isHovered />
-                </SkinStateGrid>
-            </SkinSampleColumn>
+            <ThemeStyleSampleColumn name={"Input"} isWide>
+                <ThemeStyleStateGrid isFitted>
+                    <ThemeStyleInputSample state={"Default"} />
+                    <ThemeStyleInputSample state={"Read-only"} isReadOnly />
+                    <ThemeStyleInputSample state={"Disabled"} isDisabled />
+                    <ThemeStyleInputSample state={"Error"} hasError />
+                    <ThemeStyleInlineSample state={"Inline"} />
+                    <ThemeStyleInlineSample state={"Inline hovered"} isHovered />
+                </ThemeStyleStateGrid>
+            </ThemeStyleSampleColumn>
 
-            <SkinSampleColumn name={"Tags"} isWide>
-                <SkinStateGrid isFitted>
-                    <SkinTagSample state={"Default"} />
-                    <SkinTagSample state={"Disabled"} isDisabled />
-                    <SkinTagSample state={"Error"} hasError />
-                </SkinStateGrid>
-            </SkinSampleColumn>
+            <ThemeStyleSampleColumn name={"Tags"} isWide>
+                <ThemeStyleStateGrid isFitted>
+                    <ThemeStyleTagSample state={"Default"} />
+                    <ThemeStyleTagSample state={"Disabled"} isDisabled />
+                    <ThemeStyleTagSample state={"Error"} hasError />
+                </ThemeStyleStateGrid>
+            </ThemeStyleSampleColumn>
 
-            <SkinSampleColumn name={"Listbox"}>
-                <SkinBarStack>
-                    <SkinBarCell state={"With floater"}>
-                        <SkinListboxSample />
-                    </SkinBarCell>
+            <ThemeStyleSampleColumn name={"Listbox"}>
+                <ThemeStyleBarStack>
+                    <ThemeStyleBarCell state={"With floater"}>
+                        <ThemeStyleListboxSample />
+                    </ThemeStyleBarCell>
 
-                    <SkinBarCell state={"Without floater"}>
-                        <SkinListboxWithoutFloaterSample />
-                    </SkinBarCell>
-                </SkinBarStack>
-            </SkinSampleColumn>
+                    <ThemeStyleBarCell state={"Without floater"}>
+                        <ThemeStyleListboxWithoutFloaterSample />
+                    </ThemeStyleBarCell>
+                </ThemeStyleBarStack>
+            </ThemeStyleSampleColumn>
 
-            <SkinSampleColumn name={"Static item"}>
-                <SkinBarStack>
-                    {SKIN_SAMPLE_STATIC_ITEMS.map((item) => (
+            <ThemeStyleSampleColumn name={"Static item"}>
+                <ThemeStyleBarStack>
+                    {THEME_STYLE_SAMPLE_STATIC_ITEMS.map((item) => (
                         <PageSortableItemContent key={item.state} flags={item.flags}>
                             {item.state}
                         </PageSortableItemContent>
                     ))}
-                </SkinBarStack>
-            </SkinSampleColumn>
+                </ThemeStyleBarStack>
+            </ThemeStyleSampleColumn>
 
-            <SkinSampleColumn name={"Button"}>
-                <SkinStateGrid>
-                    <SkinButtonSample state={"Default"} />
-                    <SkinButtonSample state={"Pressed"} isPressed />
-                    <SkinButtonSample state={"Disabled"} isDisabled />
-                    <SkinButtonSample state={"Error"} hasError />
-                    <SkinButtonSample state={"Pressed Error"} isPressed hasError />
-                </SkinStateGrid>
-            </SkinSampleColumn>
+            <ThemeStyleSampleColumn name={"Button"}>
+                <ThemeStyleStateGrid>
+                    <ThemeStyleButtonSample state={"Default"} />
+                    <ThemeStyleButtonSample state={"Pressed"} isPressed />
+                    <ThemeStyleButtonSample state={"Disabled"} isDisabled />
+                    <ThemeStyleButtonSample state={"Error"} hasError />
+                    <ThemeStyleButtonSample state={"Pressed Error"} isPressed hasError />
+                </ThemeStyleStateGrid>
+            </ThemeStyleSampleColumn>
 
-            <SkinSampleColumn name={"Simple button"}>
-                <SkinStateGrid>
-                    <SkinSimpleButtonSample state={"Default"} />
-                    <SkinSimpleButtonSample state={"Pressed"} isPressed />
-                    <SkinSimpleButtonSample state={"Disabled"} isDisabled />
-                    <SkinSimpleButtonSample state={"Error"} hasError />
-                    <SkinSimpleButtonSample state={"Pressed Error"} isPressed hasError />
-                </SkinStateGrid>
-            </SkinSampleColumn>
+            <ThemeStyleSampleColumn name={"Simple button"}>
+                <ThemeStyleStateGrid>
+                    <ThemeStyleSimpleButtonSample state={"Default"} />
+                    <ThemeStyleSimpleButtonSample state={"Pressed"} isPressed />
+                    <ThemeStyleSimpleButtonSample state={"Disabled"} isDisabled />
+                    <ThemeStyleSimpleButtonSample state={"Error"} hasError />
+                    <ThemeStyleSimpleButtonSample state={"Pressed Error"} isPressed hasError />
+                </ThemeStyleStateGrid>
+            </ThemeStyleSampleColumn>
 
-            <SkinSampleColumn name={"Toggle"}>
-                <SkinStateGrid>
-                    <SkinToggleSample state={"Off"} />
-                    <SkinToggleSample state={"On"} isChecked />
-                    <SkinToggleSample state={"Disabled"} isDisabled />
-                    <SkinToggleSample state={"Error"} hasError />
-                </SkinStateGrid>
-            </SkinSampleColumn>
+            <ThemeStyleSampleColumn name={"Toggle"}>
+                <ThemeStyleStateGrid>
+                    <ThemeStyleToggleSample state={"Off"} />
+                    <ThemeStyleToggleSample state={"On"} isChecked />
+                    <ThemeStyleToggleSample state={"Disabled"} isDisabled />
+                    <ThemeStyleToggleSample state={"Error"} hasError />
+                </ThemeStyleStateGrid>
+            </ThemeStyleSampleColumn>
 
-            <SkinSampleColumn name={"Checkbox"}>
-                <SkinStateGrid>
-                    <SkinCheckboxSample state={"Off"} />
-                    <SkinCheckboxSample state={"On"} isChecked />
-                    <SkinCheckboxSample state={"Mixed"} isMixed />
-                    <SkinCheckboxSample state={"Disabled"} isDisabled />
-                    <SkinCheckboxSample state={"Error"} hasError />
-                </SkinStateGrid>
-            </SkinSampleColumn>
+            <ThemeStyleSampleColumn name={"Checkbox"}>
+                <ThemeStyleStateGrid>
+                    <ThemeStyleCheckboxSample state={"Off"} />
+                    <ThemeStyleCheckboxSample state={"On"} isChecked />
+                    <ThemeStyleCheckboxSample state={"Mixed"} isMixed />
+                    <ThemeStyleCheckboxSample state={"Disabled"} isDisabled />
+                    <ThemeStyleCheckboxSample state={"Error"} hasError />
+                </ThemeStyleStateGrid>
+            </ThemeStyleSampleColumn>
 
-            <SkinSampleColumn name={"Radio"}>
-                <SkinStateGrid>
-                    <SkinRadioSample state={"Off"} />
-                    <SkinRadioSample state={"On"} isChecked />
-                    <SkinRadioSample state={"Disabled"} isDisabled />
-                    <SkinRadioSample state={"Error"} hasError />
-                </SkinStateGrid>
-            </SkinSampleColumn>
+            <ThemeStyleSampleColumn name={"Radio"}>
+                <ThemeStyleStateGrid>
+                    <ThemeStyleRadioSample state={"Off"} />
+                    <ThemeStyleRadioSample state={"On"} isChecked />
+                    <ThemeStyleRadioSample state={"Disabled"} isDisabled />
+                    <ThemeStyleRadioSample state={"Error"} hasError />
+                </ThemeStyleStateGrid>
+            </ThemeStyleSampleColumn>
 
-            <SkinSampleColumn name={"Progress"}>
-                <SkinBarStack>
-                    <SkinProgressSample state={"Default"} />
-                    <SkinProgressSample state={"Error"} hasError />
-                </SkinBarStack>
-            </SkinSampleColumn>
+            <ThemeStyleSampleColumn name={"Progress"}>
+                <ThemeStyleBarStack>
+                    <ThemeStyleProgressSample state={"Default"} />
+                    <ThemeStyleProgressSample state={"Error"} hasError />
+                </ThemeStyleBarStack>
+            </ThemeStyleSampleColumn>
 
-            <SkinSampleColumn name={"Range"}>
-                <SkinBarStack>
-                    <SkinRangeSample state={"Default"} />
-                    <SkinRangeSample state={"Disabled"} isDisabled />
-                    <SkinRangeSample state={"Error"} hasError />
-                </SkinBarStack>
-            </SkinSampleColumn>
+            <ThemeStyleSampleColumn name={"Range"}>
+                <ThemeStyleBarStack>
+                    <ThemeStyleRangeSample state={"Default"} />
+                    <ThemeStyleRangeSample state={"Disabled"} isDisabled />
+                    <ThemeStyleRangeSample state={"Error"} hasError />
+                </ThemeStyleBarStack>
+            </ThemeStyleSampleColumn>
 
-            <SkinSampleColumn name={"Slide button"}>
-                <SkinBarStack>
-                    <SkinSlideSample state={"Default"} />
-                    <SkinSlideSample state={"Disabled"} isDisabled />
-                    <SkinSlideSample state={"Error"} hasError />
-                </SkinBarStack>
-            </SkinSampleColumn>
+            <ThemeStyleSampleColumn name={"Slide button"}>
+                <ThemeStyleBarStack>
+                    <ThemeStyleSlideSample state={"Default"} />
+                    <ThemeStyleSlideSample state={"Disabled"} isDisabled />
+                    <ThemeStyleSlideSample state={"Error"} hasError />
+                </ThemeStyleBarStack>
+            </ThemeStyleSampleColumn>
 
-            <SkinSampleColumn name={"Accordion"}>
-                <div className={styles.skinWideSample}>
+            <ThemeStyleSampleColumn name={"Accordion"}>
+                <div className={styles.themeStyleWideSample}>
                     <Accordion
-                        items={SKIN_SAMPLE_SECTIONS}
+                        items={THEME_STYLE_SAMPLE_SECTIONS}
                         gap={DOCS_GAP}
                         expanded={expandedState}
                         renderSection={(renderContent, _, flags) => (
@@ -616,58 +634,60 @@ const SkinSamples = (props: SkinSamplesProps) => {
                                 visibilityTarget={visibilityTarget}
                                 transitionDurationMs={transitionDurationMs}
                             >
-                                {SKIN_SAMPLE_SECTION_BODY}
+                                {THEME_STYLE_SAMPLE_SECTION_BODY}
                             </PageAccordionPanel>
                         )}
                     />
                 </div>
-            </SkinSampleColumn>
+            </ThemeStyleSampleColumn>
 
-            <SkinSampleColumn name={"Split pane"}>
-                <SkinSplitPaneSample />
-            </SkinSampleColumn>
+            <ThemeStyleSampleColumn name={"Split pane"}>
+                <ThemeStyleSplitPaneSample />
+            </ThemeStyleSampleColumn>
 
-            <SkinSampleColumn name={"Drop zone"}>
-                <SkinStateGrid>
-                    <SkinBarCell state={"Default"}>
-                        <SkinDropZoneSample state={"Default"} />
-                    </SkinBarCell>
-                    <SkinBarCell state={"Hovered"}>
-                        <SkinDropZoneSample state={"Hovered"} isHovered />
-                    </SkinBarCell>
-                    <SkinBarCell state={"Receiving"}>
-                        <SkinDropZoneSample state={"Receiving"} isReceiving />
-                    </SkinBarCell>
-                    <SkinBarCell state={"Disabled"}>
-                        <SkinDropZoneSample state={"Disabled"} isDisabled />
-                    </SkinBarCell>
-                    <SkinBarCell state={"Error"}>
-                        <SkinDropZoneSample state={"Error"} hasError />
-                    </SkinBarCell>
-                </SkinStateGrid>
-            </SkinSampleColumn>
+            <ThemeStyleSampleColumn name={"Drop zone"}>
+                <ThemeStyleStateGrid>
+                    <ThemeStyleBarCell state={"Default"}>
+                        <ThemeStyleDropZoneSample state={"Default"} />
+                    </ThemeStyleBarCell>
+                    <ThemeStyleBarCell state={"Hovered"}>
+                        <ThemeStyleDropZoneSample state={"Hovered"} isHovered />
+                    </ThemeStyleBarCell>
+                    <ThemeStyleBarCell state={"Receiving"}>
+                        <ThemeStyleDropZoneSample state={"Receiving"} isReceiving />
+                    </ThemeStyleBarCell>
+                    <ThemeStyleBarCell state={"Disabled"}>
+                        <ThemeStyleDropZoneSample state={"Disabled"} isDisabled />
+                    </ThemeStyleBarCell>
+                    <ThemeStyleBarCell state={"Error"}>
+                        <ThemeStyleDropZoneSample state={"Error"} hasError />
+                    </ThemeStyleBarCell>
+                </ThemeStyleStateGrid>
+            </ThemeStyleSampleColumn>
 
-            <SkinSampleColumn name={"Tooltip"}>
-                <SkinTooltipSample />
-            </SkinSampleColumn>
+            <ThemeStyleSampleColumn name={"Tooltip"}>
+                <ThemeStyleTooltipSample />
+            </ThemeStyleSampleColumn>
         </>
     );
 };
 
-const SkinRow = (props: SkinRowProps) => (
+const ThemeStyleRow = (props: ThemeStyleRowProps) => (
     <Radio
-        value={props.skin}
+        value={props.themeStyle}
         ariaLabel={props.label}
         sizing={"fill"}
         renderContent={(flags) => (
-            <div id={computeSkinRowId(props.skin)} className={styles.skinRow}>
-                <div className={styles.skinSampleBoundary}>
-                    <div className={PLAYGROUND_SKINS[props.skin]}>
-                        <div className={styles.skinSamples}>
+            <div id={computeThemeStyleRowId(props.themeStyle)} className={styles.themeStyleRow}>
+                <div className={styles.themeStyleSampleBoundary}>
+                    <div className={PLAYGROUND_THEME_STYLES[props.themeStyle]}>
+                        <div className={styles.themeStyleSamples}>
                             <PageRadioContent flags={flags}>{props.label}</PageRadioContent>
 
-                            <div className={styles.skinColumns} inert={true} aria-hidden="true">
-                                <SkinSamples skin={props.skin} />
+                            <div className={styles.themeStyleColumns} inert={true} aria-hidden="true">
+                                <ThemeStyleContextProvider value={{ themeStyle: props.themeStyle }}>
+                                    <ThemeStyleSamples themeStyle={props.themeStyle} />
+                                </ThemeStyleContextProvider>
                             </div>
                         </div>
                     </div>
@@ -685,23 +705,23 @@ const ThemeRow = (props: ThemeRowProps) => (
         renderContent={(flags) => (
             <div
                 id={computeThemeRowId(props.theme)}
-                className={`${styles.skinRow} ${PLAYGROUND_PALETTES[props.theme]}`}
+                className={`${styles.themeStyleRow} ${PLAYGROUND_PALETTES[props.theme]}`}
             >
-                <div className={styles.skinSamples}>
+                <div className={styles.themeStyleSamples}>
                     <PageRadioContent flags={flags}>{props.label}</PageRadioContent>
 
                     <div className={styles.themeGrid} inert={true} aria-hidden="true">
                         <span />
 
                         {THEME_SWATCH_FAMILIES.map((family) => (
-                            <span key={family} className={styles.skinColumnName}>
+                            <span key={family} className={styles.themeStyleColumnName}>
                                 {family}
                             </span>
                         ))}
 
                         {THEME_SWATCH_SHADES.map((shade) => (
                             <Fragment key={shade}>
-                                <span className={styles.skinColumnName}>{shade}</span>
+                                <span className={styles.themeStyleColumnName}>{shade}</span>
 
                                 {THEME_SWATCH_FAMILIES.map((family) => (
                                     <div key={family} className={styles.themeSwatches[family][shade]} />
@@ -717,7 +737,7 @@ const ThemeRow = (props: ThemeRowProps) => (
 
 export const AppearancePage = () => {
     const theme = useAppliedTheme();
-    const skin = useAppliedSkin();
+    const themeStyle = useAppliedThemeStyle();
 
     const prefersReducedMotion = MediaQueryMonitorReactUtils.useReducedMotion();
 
@@ -728,9 +748,9 @@ export const AppearancePage = () => {
         });
     };
 
-    const pickSkin = (nextSkin: PlaygroundSkin) => {
-        void revealSkin(nextSkin, {
-            origin: document.getElementById(computeSkinRowId(nextSkin)) ?? SHAPE_REVEAL_DEFAULTS.origin,
+    const pickThemeStyle = (nextThemeStyle: PlaygroundThemeStyle) => {
+        void revealThemeStyle(nextThemeStyle, {
+            origin: document.getElementById(computeThemeStyleRowId(nextThemeStyle)) ?? SHAPE_REVEAL_DEFAULTS.origin,
             durationMs: prefersReducedMotion ? NO_MOTION_DURATION_MS : SHAPE_REVEAL_DEFAULTS.durationMs,
         });
     };
@@ -744,7 +764,12 @@ export const AppearancePage = () => {
 
                 <p className={styles.appearanceDescription}>{THEME_DESCRIPTION}</p>
 
-                <RadioGroup value={[theme, pickTheme]} ariaLabel={"Theme"} orientation={"vertical"} gap={SKIN_ROW_GAP}>
+                <RadioGroup
+                    value={[theme, pickTheme]}
+                    ariaLabel={"Theme"}
+                    orientation={"vertical"}
+                    gap={THEME_STYLE_ROW_GAP}
+                >
                     {THEME_OPTIONS.map((option) => (
                         <ThemeRow key={option.value} theme={option.value} label={option.label} />
                     ))}
@@ -752,13 +777,18 @@ export const AppearancePage = () => {
             </section>
 
             <section className={styles.appearanceSection}>
-                <h2 className={styles.appearanceHeading}>{"Skin"}</h2>
+                <h2 className={styles.appearanceHeading}>{"Theme style"}</h2>
 
-                <p className={styles.appearanceDescription}>{SKIN_DESCRIPTION}</p>
+                <p className={styles.appearanceDescription}>{THEME_STYLE_DESCRIPTION}</p>
 
-                <RadioGroup value={[skin, pickSkin]} ariaLabel={"Skin"} orientation={"vertical"} gap={SKIN_ROW_GAP}>
-                    {SKIN_OPTIONS.map((option) => (
-                        <SkinRow key={option.value} skin={option.value} label={option.label} />
+                <RadioGroup
+                    value={[themeStyle, pickThemeStyle]}
+                    ariaLabel={"Theme style"}
+                    orientation={"vertical"}
+                    gap={THEME_STYLE_ROW_GAP}
+                >
+                    {THEME_STYLE_OPTIONS.map((option) => (
+                        <ThemeStyleRow key={option.value} themeStyle={option.value} label={option.label} />
                     ))}
                 </RadioGroup>
             </section>

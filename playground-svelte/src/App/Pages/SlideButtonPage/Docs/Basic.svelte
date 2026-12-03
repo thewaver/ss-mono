@@ -1,7 +1,7 @@
 <script lang="ts">
     import { SlideButton } from "@thewaver/ss-components-svelte";
-    import { SLIDE_BUTTON_THUMB_SIZE } from "@thewaver/ss-playground/App/StyledComponents/SlideButtonContent/SlideButtonContent.css";
 
+    import { getThemeStyleSizes } from "../../../PageComponents/ThemeStyle/ThemeStyle.context";
     import PageSlideButtonContent from "../../../StyledComponents/SlideButtonContent/SlideButtonContent.svelte";
     import type { SlideButtonDocsExampleProps } from "../SlideButtonPageSvelte.types";
     import { HOLD_ENTER_SPACE_SEND_DESCRIPTION } from "@thewaver/ss-playground/App/Pages/SlideButtonPage/SlideButtonPage.const";
@@ -10,12 +10,14 @@
 
     let props: Props = $props();
 
+    const themeStyleSizes = $derived.by(getThemeStyleSizes());
+
     let sends = $state(0);
 </script>
 
 <SlideButton
     ariaDescription={HOLD_ENTER_SPACE_SEND_DESCRIPTION}
-    thumbSize={SLIDE_BUTTON_THUMB_SIZE}
+    thumbSize={themeStyleSizes.slideButton.thumb.width}
     mode={props.mode}
     completionRatio={props.completionRatio}
     holdDurationMs={props.holdDurationMs}

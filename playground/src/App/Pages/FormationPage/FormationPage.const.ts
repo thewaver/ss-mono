@@ -2,7 +2,7 @@ export const EXAMPLE_NAMES = {
     default: "Default",
 };
 
-export const FIELD_WIDTH = 130;
+export const FIELD_WIDTH = 140;
 
 export const EXAMPLES_ROOT = "/src/App/Pages/FormationPage/Examples";
 

@@ -3,7 +3,8 @@ import type { SelectItemRecord, SelectOptionRecord } from "@thewaver/ss-componen
 import { PAGED_TOTAL, PAGE_DELAY_MS, PAGE_SIZE } from "./SelectPage.const";
 import type { Airport, Delivery } from "./SelectRecords.types";
 
-import { FIELD_CHEVRON_WIDTH, FIELD_GAP, FIELD_PADDING } from "../../StyledComponents/SelectContent/SelectContent.css";
+import { SELECT_CHEVRON_WIDTH } from "../../StyledComponents/SelectContent/SelectContent.css";
+import { FIELD_GAP, FIELD_PADDING } from "../../StyledComponents/TextFieldContent/TextFieldContent.css";
 
 const HOUR_COUNT = 24;
 
@@ -13,7 +14,7 @@ export const QUERY_PADDING = {
     paddingBlockStart: FIELD_PADDING,
     paddingBlockEnd: FIELD_PADDING,
     paddingInlineStart: FIELD_PADDING,
-    paddingInlineEnd: FIELD_PADDING + FIELD_GAP + FIELD_CHEVRON_WIDTH,
+    paddingInlineEnd: FIELD_PADDING + FIELD_GAP + SELECT_CHEVRON_WIDTH,
 };
 
 export const COUNTRIES: SelectOptionRecord<string, never>[] = [

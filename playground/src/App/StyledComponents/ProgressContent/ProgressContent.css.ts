@@ -1,13 +1,13 @@
 import { keyframes, style } from "@vanilla-extract/css";
 
-import { skinEntries, skinStates } from "../../Skins/Skin.css";
 import { themeVars } from "../../Theme.css";
+import { themeStyleEntries, themeStyleStates, themeStyleVars } from "../../ThemeStyles/ThemeStyle.css";
 
 const PROGRESS_LENGTH = 160;
 
 export const isIndeterminate = style({});
-export const hasError = style([skinStates.hasError]);
-export const isVertical = style([skinStates.isVertical]);
+export const hasError = style([themeStyleStates.hasError]);
+export const isVertical = style([themeStyleStates.isVertical]);
 
 const sweep = keyframes({
     "0%": { transform: "translateX(-100%)" },
@@ -25,10 +25,10 @@ const sweepUp = keyframes({
 });
 
 export const progressTrack = style([
-    skinEntries.progressTrack,
+    themeStyleEntries.progressTrack,
     {
         position: "relative",
-        transition: `border-color ${themeVars.animation.duration}`,
+        transition: `border-color ${themeVars.animation.fast}`,
 
         selectors: {
             [`&.${isIndeterminate}`]: {
@@ -36,8 +36,10 @@ export const progressTrack = style([
             },
             [`&:not(.${isVertical})`]: {
                 width: "100%",
+                height: themeStyleVars.size.progress.track.thickness,
             },
             [`&.${isVertical}`]: {
+                width: themeStyleVars.size.progress.track.thickness,
                 height: PROGRESS_LENGTH,
             },
         },
@@ -45,13 +47,13 @@ export const progressTrack = style([
 ]);
 
 export const progressFill = style([
-    skinEntries.progressFill,
+    themeStyleEntries.progressFill,
     {
         position: "absolute",
         top: 0,
         bottom: 0,
         insetInlineStart: 0,
-        transition: `width ${themeVars.animation.duration}`,
+        transition: `width ${themeVars.animation.move}`,
 
         selectors: {
             [`${progressTrack}.${isIndeterminate} &`]: {
@@ -66,7 +68,7 @@ export const progressFill = style([
                 top: "auto",
                 left: 0,
                 right: 0,
-                transition: `height ${themeVars.animation.duration}`,
+                transition: `height ${themeVars.animation.move}`,
             },
             [`${progressTrack}.${isIndeterminate} &.${isVertical}`]: {
                 width: "auto",
@@ -90,7 +92,7 @@ export const progressTipAnchor = style({
     justifyContent: "center",
     width: 0,
     pointerEvents: "none",
-    transition: `inset-inline-start ${themeVars.animation.duration}`,
+    transition: `inset-inline-start ${themeVars.animation.move}`,
 
     selectors: {
         [`&.${isVertical}`]: {
@@ -99,15 +101,24 @@ export const progressTipAnchor = style({
             right: 0,
             width: "auto",
             height: 0,
-            transition: `bottom ${themeVars.animation.duration}`,
+            transition: `bottom ${themeVars.animation.move}`,
         },
     },
 });
 
 export const progressTip = style([
-    skinEntries.progressTip,
+    themeStyleEntries.progressTip,
     {
         flexShrink: 0,
+        height: themeStyleVars.size.progress.tip.thickness,
+        aspectRatio: "1",
+
+        selectors: {
+            [`&.${isVertical}`]: {
+                width: themeStyleVars.size.progress.tip.thickness,
+                height: "auto",
+            },
+        },
     },
 ]);
 

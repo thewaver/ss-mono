@@ -1,7 +1,7 @@
 import { style } from "@vanilla-extract/css";
 
-import { skinEntries } from "../../../Skins/Skin.css";
 import { themeVars } from "../../../Theme.css";
+import { themeStyleEntries } from "../../../ThemeStyles/ThemeStyle.css";
 
 export const stage = style({
     display: "grid",
@@ -26,7 +26,7 @@ export const wedge = style({
     vectorEffect: "non-scaling-stroke",
     pointerEvents: "all",
     cursor: "pointer",
-    transition: "fill 120ms ease-out",
+    transition: `fill ${themeVars.animation.fast} ease-out`,
 });
 
 export const wedgeDefs = style({
@@ -78,7 +78,7 @@ export const shortcut = style({
 });
 
 export const closer = style([
-    skinEntries.buttonSimple,
+    themeStyleEntries.buttonSimple,
     {
         display: "grid",
         placeItems: "center",
@@ -86,7 +86,7 @@ export const closer = style([
         height: "100%",
         borderRadius: "50%",
         fontSize: themeVars.fontSize.medium,
-        transition: "background-color 120ms ease-out, color 120ms ease-out",
+        transition: `background-color ${themeVars.animation.fast} ease-out, color ${themeVars.animation.fast} ease-out`,
     },
 ]);
 

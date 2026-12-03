@@ -8,7 +8,7 @@ export const MONTH_TITLE_OPTIONS: Intl.DateTimeFormatOptions = { month: "long", 
 
 export const MONTH_STEP = 1;
 
-export const MONTH_FIELD_WIDTH = 122;
+export const MONTH_FIELD_WIDTH = 120;
 
 export const YEAR_FIELD_WIDTH = 80;
 

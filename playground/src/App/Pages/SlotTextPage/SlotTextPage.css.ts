@@ -1,7 +1,7 @@
 import { createVar, keyframes, style } from "@vanilla-extract/css";
 
-import { skinEntries } from "../../Skins/Skin.css";
 import { themeVars } from "../../Theme.css";
+import { themeStyleEntries } from "../../ThemeStyles/ThemeStyle.css";
 
 export const fadeDurationVar = createVar();
 
@@ -45,7 +45,7 @@ export const digit = style({
     fontSize: themeVars.fontSize.xLarge,
 });
 
-export const slotTile = style([skinEntries.input, digit]);
+export const slotTile = style([themeStyleEntries.input, digit]);
 
 export const fixed = style({
     fontFamily: "monospace",
@@ -53,7 +53,7 @@ export const fixed = style({
 });
 
 export const flapTile = style([
-    skinEntries.input,
+    themeStyleEntries.input,
     {
         "position": "relative",
         "display": "grid",
@@ -79,4 +79,4 @@ export const line = style({
     display: "flex",
 });
 
-export const numbersLine = style([skinEntries.input, line]);
+export const numbersLine = style([themeStyleEntries.input, line]);

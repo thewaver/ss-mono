@@ -60,7 +60,7 @@ export const sortableGridItemContour = style({
     fill: "black",
     stroke: `color-mix(in srgb, ${themeVars.color.primary.main} 50%, transparent)`,
     strokeWidth: 2,
-    transition: `fill ${themeVars.animation.duration}, stroke ${themeVars.animation.duration}`,
+    transition: `fill ${themeVars.animation.fast}, stroke ${themeVars.animation.fast}`,
 
     selectors: {
         [`.${isHovered} &`]: {
@@ -79,7 +79,7 @@ export const sortableGridItemTile = style({
     border: `1px solid hsl(${tileHue} 100% 50% / 65%)`,
     borderRadius: themeVars.borderRadius.half,
     backgroundColor: `hsl(${tileHue} 25% 25% / 90%)`,
-    transition: `background-color ${themeVars.animation.duration}, border-color ${themeVars.animation.duration}`,
+    transition: `background-color ${themeVars.animation.fast}, border-color ${themeVars.animation.fast}`,
 
     selectors: {
         [`.${isHovered} &`]: {
@@ -102,7 +102,7 @@ export const sortableGridItemGlyph = style({
     position: "absolute",
     fontSize: themeVars.fontSize.large,
     pointerEvents: "none",
-    transition: `opacity ${themeVars.animation.duration}`,
+    transition: `opacity ${themeVars.animation.fast}`,
 
     selectors: {
         [`.${isCarried} &`]: {
@@ -148,7 +148,7 @@ export const sortableGridSurface = style({
     zIndex: -1,
     borderRadius: themeVars.borderRadius.full,
     pointerEvents: "none",
-    transition: `border-color ${themeVars.animation.duration}, background-color ${themeVars.animation.duration}`,
+    transition: `border-color ${themeVars.animation.fast}, background-color ${themeVars.animation.fast}`,
 
     selectors: {
         [`&.${isCarrying}`]: {

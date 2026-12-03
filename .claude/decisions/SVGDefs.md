@@ -22,7 +22,7 @@ Part of the decisions record. Every heading is indexed in `.claude/decisions.md`
   solid shape rather than its paint and clipped as CSS clips it: outside the border box, or inside the padding box.
   With no spread the filter cuts the shadow against its own source; with a spread the source is the moved contour,
   so the cut is a clip, and **the clip is `fillGeom`'s `clip`, which `Shape` draws from its own contour** — the user's
-  pick. The converter knows only the box, so a clip it drew itself was a rounded rectangle: under a skin with a
+  pick. The converter knows only the box, so a clip it drew itself was a rounded rectangle: under a theme style with a
   spread glow, an octagon's cut corners showed the inset glow and an arrow caught the outer one.
 - **A gradient whose origin box differs from its clip box is tiled with a pattern**, as CSS repeats it, rather than
   skipped: the default origin is the padding box, so any gradient behind a translucent border needs it. The same
@@ -35,7 +35,7 @@ Part of the decisions record. Every heading is indexed in `.claude/decisions.md`
   maps one onto the other.
 - **Border-image `space` follows the spec, not Chromium**: the spec drops partial tiles and spreads the gaps evenly,
   and Chromium draws partial tiles at both ends of each edge, so that one mode does not match the browser.
-- **`backdrop-filter` is passed through, not converted** — the user's request, so a Skin's frosted tooltip reaches
+- **`backdrop-filter` is passed through, not converted** — the user's request, so a theme style's frosted tooltip reaches
   `Shape`. SVG has no way to read what lies behind it, so the converter hands the value back as written and the
   consumer draws a layer beside the `Shape` wearing it, cut to the contour `onContourChange` reports (see `Shape.md`).
   Filter Effects 2, §2.1: the filtered backdrop gets the element's own clips and opacity. Any ancestor that is a

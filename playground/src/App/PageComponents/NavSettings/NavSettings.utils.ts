@@ -1,11 +1,11 @@
-import { DEFAULT_SKIN } from "../../Skins/Skin.const";
+import { DEFAULT_THEME_STYLE } from "../../ThemeStyles/ThemeStyle.const";
 import {
     DEFAULT_THEME,
     DEFAULT_VIEWPORT_ANCHOR,
     NAV_SETTINGS_STORAGE_PREFIX,
     SHOWS_DESCRIPTION_ONLY_OPTIONS,
-    SKIN_OPTIONS,
     THEME_OPTIONS,
+    THEME_STYLE_OPTIONS,
     VIEWPORT_ANCHOR_OPTIONS,
 } from "./NavSettings.const";
 import type { NavSettingKey } from "./NavSettings.types";
@@ -41,11 +41,11 @@ export namespace NavSettingsUtils {
             THEME_OPTIONS.map((option) => option.value),
         ) ?? DEFAULT_THEME;
 
-    export const loadSkin = () =>
+    export const loadThemeStyle = () =>
         read(
-            "skin",
-            SKIN_OPTIONS.map((option) => option.value),
-        ) ?? DEFAULT_SKIN;
+            "themeStyle",
+            THEME_STYLE_OPTIONS.map((option) => option.value),
+        ) ?? DEFAULT_THEME_STYLE;
 
     export const loadViewportAnchor = () =>
         read(

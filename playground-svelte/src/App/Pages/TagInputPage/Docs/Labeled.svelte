@@ -4,16 +4,18 @@
     import { STARTING_TAGS } from "@thewaver/ss-playground/App/Pages/TagInputPage/TagInputPage.const";
     import {
         FIELD_GAP,
-        FIELD_HEIGHT,
         FIELD_PADDING,
     } from "@thewaver/ss-playground/App/StyledComponents/TextFieldContent/TextFieldContent.css";
 
+    import { getThemeStyleSizes } from "../../../PageComponents/ThemeStyle/ThemeStyle.context";
     import PageLabelCaption from "../../../StyledComponents/LabelCaption/LabelCaption.svelte";
     import PageTagContent from "../../../StyledComponents/TagInputContent/PageTagContent.svelte";
     import PageTagInputContent from "../../../StyledComponents/TagInputContent/PageTagInputContent.svelte";
     import PageTagInputPlaceholder from "../../../StyledComponents/TagInputContent/PageTagInputPlaceholder.svelte";
 
     const LABEL_GAP = 5;
+
+    const themeStyleSizes = $derived.by(getThemeStyleSizes());
 
     let value = $state.raw(STARTING_TAGS);
 </script>
@@ -25,7 +27,7 @@
         bind:value
         gap={FIELD_GAP}
         padding={FIELD_PADDING}
-        minHeight={FIELD_HEIGHT}
+        minHeight={themeStyleSizes.input.height}
         computeTagAriaLabel={computeTagAriaLabel}
     >
         {#snippet renderContent(flags)}

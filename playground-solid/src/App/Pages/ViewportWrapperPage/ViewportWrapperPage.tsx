@@ -22,9 +22,9 @@ import {
     SCROLL_SIZE,
 } from "@thewaver/ss-playground/App/Pages/ViewportWrapperPage/ViewportWrapperPage.const";
 import * as styles from "@thewaver/ss-playground/App/Pages/ViewportWrapperPage/ViewportWrapperPage.css";
-import { RANGE_THUMB_SIZE } from "@thewaver/ss-playground/App/StyledComponents/RangeContent/RangeContent.css";
 import type { ShapeArrowAim } from "@thewaver/ss-utils";
 
+import { useThemeStyleSizes } from "../../PageComponents/ThemeStyle/ThemeStyle.context";
 import { PageVariants } from "../../PageComponents/Variants/Variants";
 import { PageButtonContent } from "../../StyledComponents/ButtonContent/ButtonContent";
 import { renderPageHighlightFloater } from "../../StyledComponents/GlideFloater/GlideFloater";
@@ -82,6 +82,8 @@ const ViewportReadout = () => {
 };
 
 export const ViewportWrapperPage = () => {
+    const getThemeStyleSizes = useThemeStyleSizes();
+
     const [getRoamerX, setRoamerX] = createSignal(ViewportWrapperKnobs.STARTING_ROAMER_X);
     const [getRoamerY, setRoamerY] = createSignal(ViewportWrapperKnobs.STARTING_ROAMER_Y);
     const [getScalePercent, setScalePercent] = createSignal(PERCENT);
@@ -118,7 +120,7 @@ export const ViewportWrapperPage = () => {
                                     value={[getRoamerX, setRoamerX]}
                                     id={"roamerX"}
                                     ariaLabel={"Horizontal position"}
-                                    thumbSize={RANGE_THUMB_SIZE}
+                                    thumbSize={() => getThemeStyleSizes().range.thumb.width}
                                     renderContent={(getRenderProps) => (
                                         <PageRangeContent renderProps={getRenderProps} />
                                     )}
@@ -129,7 +131,7 @@ export const ViewportWrapperPage = () => {
                                     value={[getRoamerY, setRoamerY]}
                                     id={"roamerY"}
                                     ariaLabel={"Vertical position"}
-                                    thumbSize={RANGE_THUMB_SIZE}
+                                    thumbSize={() => getThemeStyleSizes().range.thumb.width}
                                     renderContent={(getRenderProps) => (
                                         <PageRangeContent renderProps={getRenderProps} />
                                     )}
@@ -143,7 +145,7 @@ export const ViewportWrapperPage = () => {
                                     min={ViewportWrapperKnobs.SCALE_MIN}
                                     max={ViewportWrapperKnobs.SCALE_MAX}
                                     step={ViewportWrapperKnobs.SCALE_STEP}
-                                    thumbSize={RANGE_THUMB_SIZE}
+                                    thumbSize={() => getThemeStyleSizes().range.thumb.width}
                                     renderContent={(getRenderProps) => (
                                         <PageRangeContent renderProps={getRenderProps} />
                                     )}

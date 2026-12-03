@@ -2,14 +2,14 @@ import { style } from "@vanilla-extract/css";
 
 import { MOSAIC_GAP } from "./WraparoundPage.const";
 
-import { skinEntries } from "../../Skins/Skin.css";
 import { themeVars } from "../../Theme.css";
+import { themeStyleEntries } from "../../ThemeStyles/ThemeStyle.css";
 
 const GRID_CELL_SIZE = 72;
 const MARQUEE_ROW_HEIGHT = 64;
 
 export const stage = style([
-    skinEntries.panel,
+    themeStyleEntries.panel,
     {
         width: "100%",
         height: 360,
@@ -40,7 +40,7 @@ export const gridCell = style({
     fontSize: themeVars.fontSize.large,
     fontWeight: "bold",
     cursor: "pointer",
-    transition: `background-color ${themeVars.animation.duration}`,
+    transition: `background-color ${themeVars.animation.fast}`,
 
     selectors: {
         "&:hover": {

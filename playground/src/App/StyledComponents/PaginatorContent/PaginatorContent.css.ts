@@ -1,12 +1,12 @@
 import { style } from "@vanilla-extract/css";
 
-import { skinEntries, skinStates } from "../../Skins/Skin.css";
 import { themeVars } from "../../Theme.css";
+import { themeStyleEntries, themeStyleStates } from "../../ThemeStyles/ThemeStyle.css";
 
-export const isCurrent = style([skinStates.isPressed]);
-export const isHovered = style([skinStates.isHovered]);
-export const isActive = style([skinStates.isActive]);
-export const isDisabled = style([skinStates.isDisabled]);
+export const isCurrent = style([themeStyleStates.isPressed]);
+export const isHovered = style([themeStyleStates.isHovered]);
+export const isActive = style([themeStyleStates.isActive]);
+export const isDisabled = style([themeStyleStates.isDisabled]);
 
 const cellBase = style({
     display: "flex",
@@ -15,7 +15,7 @@ const cellBase = style({
     minWidth: 32,
     height: 32,
     paddingInline: themeVars.spacing.half,
-    transition: `color ${themeVars.animation.duration}, filter ${themeVars.animation.duration}, opacity ${themeVars.animation.duration}, background-color ${themeVars.animation.duration}`,
+    transition: `color ${themeVars.animation.fast}, filter ${themeVars.animation.fast}, opacity ${themeVars.animation.fast}, background-color ${themeVars.animation.fast}`,
 });
 
 const cellText = style({
@@ -23,9 +23,9 @@ const cellText = style({
     fontSize: themeVars.fontSize.small,
 });
 
-export const paginatorPage = style([skinEntries.buttonSimple, cellBase]);
+export const paginatorPage = style([themeStyleEntries.buttonSimple, cellBase]);
 
-export const paginatorStep = style([skinEntries.buttonSimple, cellBase]);
+export const paginatorStep = style([themeStyleEntries.buttonSimple, cellBase]);
 
 export const paginatorGap = style([
     cellBase,
@@ -73,7 +73,7 @@ export const paginatorWedgeShape = style({
     strokeOpacity: 0.25,
     vectorEffect: "non-scaling-stroke",
     pointerEvents: "all",
-    transition: `fill ${themeVars.animation.duration}, stroke-opacity ${themeVars.animation.duration}`,
+    transition: `fill ${themeVars.animation.fast}, stroke-opacity ${themeVars.animation.fast}`,
 
     selectors: {
         [`.${isHovered} &`]: {
@@ -95,7 +95,7 @@ export const paginatorWedgeShape = style({
 export const paginatorWedgeFill = style({
     opacity: 0,
     pointerEvents: "none",
-    transition: `opacity ${themeVars.animation.duration}`,
+    transition: `opacity ${themeVars.animation.fast}`,
 
     selectors: {
         [`.${isCurrent} &`]: {
@@ -124,7 +124,7 @@ export const paginatorWedgeLabel = style({
     fontSize: themeVars.fontSize.small,
     textAlign: "center",
     pointerEvents: "none",
-    transition: `color ${themeVars.animation.duration}`,
+    transition: `color ${themeVars.animation.fast}`,
 
     selectors: {
         [`.${isCurrent} &`]: {
@@ -145,7 +145,7 @@ export const paginatorDemo = style({
 });
 
 export const paginatorPanel = style([
-    skinEntries.panel,
+    themeStyleEntries.panel,
     {
         display: "flex",
         flexDirection: "column",
@@ -162,7 +162,7 @@ export const paginatorPanelSummary = style({
 });
 
 export const paginatorPanelRow = style([
-    skinEntries.divider,
+    themeStyleEntries.divider,
     {
         display: "flex",
         justifyContent: "space-between",

@@ -8,10 +8,10 @@ import {
 } from "@thewaver/ss-playground/App/Pages/TagInputPage/TagInputPage.const";
 import {
     FIELD_GAP,
-    FIELD_HEIGHT,
     FIELD_PADDING,
 } from "@thewaver/ss-playground/App/StyledComponents/TextFieldContent/TextFieldContent.css";
 
+import { useThemeStyleSizes } from "../../../PageComponents/ThemeStyle/ThemeStyle.context";
 import {
     PageTagContent,
     PageTagInputContent,
@@ -19,6 +19,8 @@ import {
 } from "../../../StyledComponents/TagInputContent/TagInputContent";
 
 export const RightToLeftDocsExample = () => {
+    const themeStyleSizes = useThemeStyleSizes();
+
     const valueState = useState(STARTING_TAGS);
 
     return (
@@ -28,7 +30,7 @@ export const RightToLeftDocsExample = () => {
                 ariaLabel={TOPICS_RIGHT_LEFT_BOX_LABEL}
                 gap={FIELD_GAP}
                 padding={FIELD_PADDING}
-                minHeight={FIELD_HEIGHT}
+                minHeight={themeStyleSizes.input.height}
                 computeTagAriaLabel={computeTagAriaLabel}
                 renderContent={(flags) => <PageTagInputContent flags={flags} />}
                 renderPlaceholder={() => <PageTagInputPlaceholder>Type and press Enter</PageTagInputPlaceholder>}

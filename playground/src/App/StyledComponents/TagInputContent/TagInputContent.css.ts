@@ -1,13 +1,13 @@
 import { style } from "@vanilla-extract/css";
 
-import { skinEntries, skinStates } from "../../Skins/Skin.css";
-import { themeVars } from "../../Theme.css";
+import { FOCUS_RING_WIDTH, themeVars } from "../../Theme.css";
+import { themeStyleEntries, themeStyleStates, themeStyleVars } from "../../ThemeStyles/ThemeStyle.css";
 import { FIELD_FONT_SIZE, fieldSurface } from "../TextFieldContent/TextFieldContent.css";
 
-export const isHovered = style([skinStates.isHovered]);
+export const isHovered = style([themeStyleStates.isHovered]);
 export const isFocused = style({});
-export const isDisabled = style([skinStates.isDisabled]);
-export const hasError = style([skinStates.hasError]);
+export const isDisabled = style([themeStyleStates.isDisabled]);
+export const hasError = style([themeStyleStates.hasError]);
 
 export const tagInputContent = style([
     fieldSurface,
@@ -18,18 +18,18 @@ export const tagInputContent = style([
 ]);
 
 export const tagContent = style([
-    skinEntries.tag,
+    themeStyleEntries.tag,
     {
         display: "flex",
         alignItems: "center",
         gap: themeVars.spacing.half,
-        height: 24,
+        height: themeStyleVars.size.tag.height,
         whiteSpace: "nowrap",
-        transition: `filter ${themeVars.animation.duration}, opacity ${themeVars.animation.duration}`,
+        transition: `filter ${themeVars.animation.fast}, opacity ${themeVars.animation.fast}`,
 
         selectors: {
             [`&.${isFocused}`]: {
-                outline: `2px solid ${themeVars.color.outline.main}`,
+                outline: `${FOCUS_RING_WIDTH}px solid ${themeVars.color.outline}`,
                 outlineOffset: 1,
             },
         },
@@ -42,7 +42,7 @@ export const tagRemove = style({
 });
 
 export const tagInputPlaceholder = style([
-    skinEntries.placeholder,
+    themeStyleEntries.placeholder,
     {
         fontSize: FIELD_FONT_SIZE,
         pointerEvents: "none",

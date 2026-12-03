@@ -1,7 +1,7 @@
 <script lang="ts">
     import { toStyle } from "@thewaver/ss-components-svelte";
     import * as styles from "@thewaver/ss-playground/App/StyledComponents/RangeContent/RangeContent.css";
-    import { themeVars } from "@thewaver/ss-playground/App/Theme.css";
+    import { themeStyleVars } from "@thewaver/ss-playground/App/ThemeStyles/ThemeStyle.css";
     import { assignInlineVars } from "@vanilla-extract/dynamic";
 
     import { getLayerClass } from "../Layer/Layer.context";
@@ -10,10 +10,10 @@
         DEFAULT_RANGE_CONTENT_LENGTH,
     } from "@thewaver/ss-playground/App/StyledComponents/RangeContent/RangeContent.const";
 
-    const travel = (ratio: number) => `calc(${ratio} * (100% - ${styles.RANGE_THUMB_SIZE}px))`;
+    const travel = (ratio: number) => `calc(${ratio} * (100% - ${styles.RANGE_THUMB_LENGTH}))`;
 
     const center = (ratio: number) =>
-        `calc(${ratio} * (100% - ${styles.RANGE_THUMB_SIZE}px) + ${styles.RANGE_THUMB_SIZE * 0.5}px)`;
+        `calc(${ratio} * (100% - ${styles.RANGE_THUMB_LENGTH}) + ${styles.RANGE_THUMB_LENGTH} * 0.5)`;
 
     let props: RangeContentProps = $props();
 
@@ -41,7 +41,7 @@
     ]}
     style={toStyle(
         orientation === "vertical" ? { height: `${length}px` } : { width: `${length}px` },
-        assignInlineVars({ [themeVars.styles.startValue]: `${fill.start}`, [themeVars.styles.endValue]: `${fill.end}` }),
+        assignInlineVars({ [themeStyleVars.startValue]: `${fill.start}`, [themeStyleVars.endValue]: `${fill.end}` }),
     )}
 >
     <div

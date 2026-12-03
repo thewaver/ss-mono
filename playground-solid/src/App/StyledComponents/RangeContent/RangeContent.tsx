@@ -3,16 +3,16 @@ import { For } from "solid-js";
 import { access } from "@thewaver/ss-components-solid";
 import { DEFAULT_RANGE_CONTENT_LENGTH } from "@thewaver/ss-playground/App/StyledComponents/RangeContent/RangeContent.const";
 import * as styles from "@thewaver/ss-playground/App/StyledComponents/RangeContent/RangeContent.css";
-import { themeVars } from "@thewaver/ss-playground/App/Theme.css";
+import { themeStyleVars } from "@thewaver/ss-playground/App/ThemeStyles/ThemeStyle.css";
 import { assignInlineVars } from "@vanilla-extract/dynamic";
 
 import { useLayerClass } from "../Layer/Layer.context";
 import type { RangeContentProps } from "./RangeContentSolid.types";
 
-const travel = (ratio: number) => `calc(${ratio} * (100% - ${styles.RANGE_THUMB_SIZE}px))`;
+const travel = (ratio: number) => `calc(${ratio} * (100% - ${styles.RANGE_THUMB_LENGTH}))`;
 
 const center = (ratio: number) =>
-    `calc(${ratio} * (100% - ${styles.RANGE_THUMB_SIZE}px) + ${styles.RANGE_THUMB_SIZE * 0.5}px)`;
+    `calc(${ratio} * (100% - ${styles.RANGE_THUMB_LENGTH}) + ${styles.RANGE_THUMB_LENGTH} * 0.5)`;
 
 export const PageRangeContent = (props: RangeContentProps) => {
     const getLayerClass = useLayerClass();
@@ -33,8 +33,8 @@ export const PageRangeContent = (props: RangeContentProps) => {
             style={{
                 ...(getOrientation() === "vertical" ? { height: `${getLength()}px` } : { width: `${getLength()}px` }),
                 ...assignInlineVars({
-                    [themeVars.styles.startValue]: `${access(props.renderProps).fill.start}`,
-                    [themeVars.styles.endValue]: `${access(props.renderProps).fill.end}`,
+                    [themeStyleVars.startValue]: `${access(props.renderProps).fill.start}`,
+                    [themeStyleVars.endValue]: `${access(props.renderProps).fill.end}`,
                 }),
             }}
             classList={{

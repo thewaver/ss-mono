@@ -3,9 +3,9 @@ import { shallowRef } from "vue";
 
 import { Range } from "@thewaver/ss-components-vue";
 import * as exampleStyles from "@thewaver/ss-playground/App/PageComponents/Examples/Examples.css";
-import { RANGE_THUMB_SIZE } from "@thewaver/ss-playground/App/StyledComponents/RangeContent/RangeContent.css";
 import type { Span } from "@thewaver/ss-utils";
 
+import { useThemeStyleSizes } from "../../../PageComponents/ThemeStyle/ThemeStyle.context";
 import PageRangeContent from "../../../StyledComponents/RangeContent/RangeContent.vue";
 
 const MIN = 0;
@@ -13,6 +13,8 @@ const MAX = 500;
 const STEP = 10;
 
 const PRICE_FORMAT = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
+
+const themeStyleSizes = useThemeStyleSizes();
 
 const range = shallowRef<Span>({ start: 100, end: 350 });
 const settled = shallowRef<number[]>();
@@ -27,7 +29,7 @@ const settled = shallowRef<number[]>();
         :min="MIN"
         :max="MAX"
         :step="STEP"
-        :thumb-size="RANGE_THUMB_SIZE"
+        :thumb-size="themeStyleSizes.range.thumb.width"
         :compute-value-text="(value: number) => PRICE_FORMAT.format(value)"
         @change-end="(values: number[]) => (settled = values)"
     >

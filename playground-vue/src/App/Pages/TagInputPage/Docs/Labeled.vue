@@ -6,16 +6,18 @@ import { computeTagAriaLabel } from "@thewaver/ss-playground/App/PageComponents/
 import { STARTING_TAGS } from "@thewaver/ss-playground/App/Pages/TagInputPage/TagInputPage.const";
 import {
     FIELD_GAP,
-    FIELD_HEIGHT,
     FIELD_PADDING,
 } from "@thewaver/ss-playground/App/StyledComponents/TextFieldContent/TextFieldContent.css";
 
+import { useThemeStyleSizes } from "../../../PageComponents/ThemeStyle/ThemeStyle.context";
 import PageLabelCaption from "../../../StyledComponents/LabelCaption/LabelCaption.vue";
 import PageTagContent from "../../../StyledComponents/TagInputContent/PageTagContent.vue";
 import PageTagInputContent from "../../../StyledComponents/TagInputContent/PageTagInputContent.vue";
 import PageTagInputPlaceholder from "../../../StyledComponents/TagInputContent/PageTagInputPlaceholder.vue";
 
 const LABEL_GAP = 5;
+
+const themeStyleSizes = useThemeStyleSizes();
 
 const value = shallowRef(STARTING_TAGS);
 </script>
@@ -28,7 +30,7 @@ const value = shallowRef(STARTING_TAGS);
             v-model:value="value"
             :gap="FIELD_GAP"
             :padding="FIELD_PADDING"
-            :min-height="FIELD_HEIGHT"
+            :min-height="themeStyleSizes.input.height"
             :compute-tag-aria-label="computeTagAriaLabel"
         >
             <template #renderContent="flags">

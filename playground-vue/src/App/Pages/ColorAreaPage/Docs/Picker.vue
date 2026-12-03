@@ -7,6 +7,7 @@ import {
     SATURATION_BRIGHTNESS_LABEL,
     STARTING_PICKER_HSV,
 } from "@thewaver/ss-playground/App/Pages/ColorAreaPage/ColorAreaPage.const";
+import { HUE_THUMB_SIZE } from "@thewaver/ss-playground/App/StyledComponents/ColorAreaContent/ColorAreaContent.const";
 import { Color } from "@thewaver/ss-utils";
 
 import PageColorChannels from "../../../PageComponents/ColorChannels/ColorChannels.vue";
@@ -19,7 +20,6 @@ import PageColorSwatch from "../../../StyledComponents/ColorAreaContent/PageColo
 import PageHueSlider from "../../../StyledComponents/ColorAreaContent/PageHueSlider.vue";
 
 const AREA_SIZE = 160;
-const HUE_THUMB_SIZE = 18;
 const HUE_MAX = 360;
 
 const popupId = useId();

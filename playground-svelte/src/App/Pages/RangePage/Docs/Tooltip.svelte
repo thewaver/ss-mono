@@ -1,8 +1,8 @@
 <script lang="ts">
     import type { ShapeArrowAim } from "@thewaver/ss-utils";
     import { Range } from "@thewaver/ss-components-svelte";
-    import { RANGE_THUMB_SIZE } from "@thewaver/ss-playground/App/StyledComponents/RangeContent/RangeContent.css";
 
+    import { getThemeStyleSizes } from "../../../PageComponents/ThemeStyle/ThemeStyle.context";
     import PageRangeContent from "../../../StyledComponents/RangeContent/RangeContent.svelte";
     import PageTooltipContent from "../../../StyledComponents/TooltipContent/TooltipContent.svelte";
     import type { RangeTooltipDocsExampleProps } from "../RangePageSvelte.types";
@@ -11,6 +11,8 @@
     type Props = RangeTooltipDocsExampleProps;
 
     let props: Props = $props();
+
+    const themeStyleSizes = $derived.by(getThemeStyleSizes());
 
     let value = $state(75);
 </script>
@@ -21,7 +23,7 @@
     ariaLabel={DISABLED_BUT_REACHABLE_RANGE_LABEL}
     isDisabled={props.isDisabled}
     isReachableWhenDisabled={props.isReachableWhenDisabled}
-    thumbSize={RANGE_THUMB_SIZE}
+    thumbSize={themeStyleSizes.range.thumb.width}
     tooltipDefs={{
         placement: { x: "center", y: "top_out" },
         offset: { x: 0, y: 10 },

@@ -44,7 +44,7 @@ export const VARIANTS: {
 
 export const DOCS_ROOT = "/src/App/Pages/SidebarPage/Docs";
 
-export const FIELD_WIDTH = 110;
+export const FIELD_WIDTH = 120;
 
 export const COLLAPSED_SIZE = 48;
 

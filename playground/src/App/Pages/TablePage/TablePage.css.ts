@@ -1,10 +1,10 @@
 import { style } from "@vanilla-extract/css";
 
-import { skinEntries } from "../../Skins/Skin.css";
+import { themeStyleEntries } from "../../ThemeStyles/ThemeStyle.css";
 import { docsAccordion } from "../Accordions/Accordions.css";
 
 export const tableFrame = style([
-    skinEntries.panel,
+    themeStyleEntries.panel,
     {
         width: "100%",
         overflow: "auto",

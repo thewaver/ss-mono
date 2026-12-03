@@ -4,6 +4,6 @@ export const EXAMPLE_NAMES = {
 
 export const EXAMPLES_ROOT = "/src/App/Pages/ShapeRevealPage/Examples";
 
-export const FIELD_WIDTH = 110;
+export const FIELD_WIDTH = 120;
 
-export const SHAPE_FIELD_WIDTH = 170;
+export const SHAPE_FIELD_WIDTH = 180;

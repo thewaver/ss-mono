@@ -1,16 +1,16 @@
 import { style } from "@vanilla-extract/css";
 
-import { skinEntries } from "../../Skins/Skin.css";
 import { themeVars } from "../../Theme.css";
+import { themeStyleEntries } from "../../ThemeStyles/ThemeStyle.css";
 import { controlButtonBase, isActive, isDisabled, isHovered } from "../ControlButtonContent/ControlButtonContent.css";
 
-export const CAROUSEL_SLIDE_HEIGHT = 140;
+export const CAROUSEL_SLIDE_HEIGHT = 144;
 
 export const isCurrent = style({});
 export { isActive, isDisabled, isHovered };
 
 export const carouselSlide = style([
-    skinEntries.panel,
+    themeStyleEntries.panel,
     {
         display: "flex",
         flexDirection: "column",
@@ -33,7 +33,7 @@ export const carouselSlideBody = style({
 });
 
 export const carouselSlideBack = style([
-    skinEntries.panel,
+    themeStyleEntries.panel,
     {
         height: "100%",
         minHeight: "100%",

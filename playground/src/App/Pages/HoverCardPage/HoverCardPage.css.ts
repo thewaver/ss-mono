@@ -1,6 +1,6 @@
 import { style } from "@vanilla-extract/css";
 
-import { themeVars } from "../../Theme.css";
+import { FOCUS_RING_WIDTH, themeVars } from "../../Theme.css";
 
 export const sentence = style({});
 
@@ -17,7 +17,7 @@ export const handle = style({
             textDecoration: "underline",
         },
         "&:focus-visible": {
-            outline: `2px solid ${themeVars.color.outline.main}`,
+            outline: `${FOCUS_RING_WIDTH}px solid ${themeVars.color.outline}`,
             outlineOffset: 2,
         },
     },

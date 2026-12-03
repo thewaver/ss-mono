@@ -5,10 +5,10 @@ import { computeTagAriaLabel } from "@thewaver/ss-playground/App/PageComponents/
 import { STARTING_TAGS } from "@thewaver/ss-playground/App/Pages/TagInputPage/TagInputPage.const";
 import {
     FIELD_GAP,
-    FIELD_HEIGHT,
     FIELD_PADDING,
 } from "@thewaver/ss-playground/App/StyledComponents/TextFieldContent/TextFieldContent.css";
 
+import { useThemeStyleSizes } from "../../../PageComponents/ThemeStyle/ThemeStyle.context";
 import {
     PageTagContent,
     PageTagInputContent,
@@ -16,6 +16,8 @@ import {
 } from "../../../StyledComponents/TagInputContent/TagInputContent";
 
 export const UniqueDocsExample = () => {
+    const getThemeStyleSizes = useThemeStyleSizes();
+
     const valueSignal = createSignal(STARTING_TAGS);
 
     return (
@@ -24,7 +26,7 @@ export const UniqueDocsExample = () => {
             ariaLabel={"Unique topics"}
             gap={FIELD_GAP}
             padding={FIELD_PADDING}
-            minHeight={FIELD_HEIGHT}
+            minHeight={() => getThemeStyleSizes().input.height}
             computeTag={(text) => {
                 const tag = text.trim().toLowerCase();
 

@@ -17,4 +17,4 @@ export const CORNER_LABELS: Record<QuadCorner, string> = {
     bottom_right: "Bottom right",
 };
 
-export const FIELD_WIDTH = 110;
+export const FIELD_WIDTH = 120;

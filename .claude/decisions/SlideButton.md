@@ -87,7 +87,7 @@ so the thumb does not jump under the pointer.
 **The thumb's size is the library's to know and the painter's to draw, which is `Range`'s cost paid again.**
 `getThumbSize` feeds the hit test and the painter positions its own thumb with
 `calc(ratio * (100% - thumbSize))`; nothing enforces agreement, and the Playground keeps them honest with one
-shared `SLIDE_BUTTON_THUMB_SIZE`. Handing the size out through the flags was dropped for consistency with
+value, the theme style's `size.slideButton.thumb.width` (_"The sizes a component needs as a number"_, in `ThemeStyles.md`). Handing the size out through the flags was dropped for consistency with
 `Range`, which had the choice first.
 
 **The track is measured with `clientWidth` rather than `getBoundingClientRect`.** The thumb size arrives in

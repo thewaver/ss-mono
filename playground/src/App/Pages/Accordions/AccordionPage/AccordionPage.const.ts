@@ -2,7 +2,7 @@ import type { AccordionPolicy } from "./AccordionPage.types";
 
 export const DOCS_ROOT = "/src/App/Pages/Accordions/AccordionPage/Docs";
 
-export const FIELD_WIDTH = 110;
+export const FIELD_WIDTH = 120;
 
 export const DOCS_GAP = 5;
 

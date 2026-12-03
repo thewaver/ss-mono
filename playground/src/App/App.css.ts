@@ -1,11 +1,11 @@
 import { globalStyle, style } from "@vanilla-extract/css";
 
 import { layoutVars } from "./Layout.css";
-import { skinEntries } from "./Skins/Skin.css";
 import { themeVars } from "./Theme.css";
+import { themeStyleEntries } from "./ThemeStyles/ThemeStyle.css";
 
 export const appRoot = style([
-    skinEntries.pageBackground,
+    themeStyleEntries.body,
     {
         position: "relative",
         width: "100%",
@@ -31,7 +31,7 @@ export const appContent = style({
 });
 
 export const leftMenu = style([
-    skinEntries.drawer,
+    themeStyleEntries.drawer,
     {
         boxSizing: "border-box",
         width: "100%",
@@ -199,7 +199,7 @@ globalStyle(`${dependencyDisclosure} [aria-expanded]`, {
 });
 
 export const dependencySummary = style([
-    skinEntries.panel,
+    themeStyleEntries.panel,
     {
         display: "flex",
         alignItems: "center",
@@ -207,7 +207,7 @@ export const dependencySummary = style([
         padding: `${themeVars.spacing.half} ${themeVars.spacing.full}`,
         fontFamily: "monospace",
         whiteSpace: "nowrap",
-        transition: `filter ${themeVars.animation.duration}`,
+        transition: `filter ${themeVars.animation.fast}`,
 
         selectors: {
             [`&.${isHovered}`]: {
@@ -219,7 +219,7 @@ export const dependencySummary = style([
 
 export const dependencySummaryMarker = style({
     fontSize: themeVars.fontSize.xSmall,
-    transition: `transform ${themeVars.animation.duration}`,
+    transition: `transform ${themeVars.animation.move}`,
 
     selectors: {
         [`${dependencySummary}.${isExpanded} &`]: {
@@ -242,7 +242,7 @@ export const dependencyLabel = style({
 });
 
 const dependencyChip = style([
-    skinEntries.panel,
+    themeStyleEntries.panel,
     {
         padding: `${themeVars.spacing.half} ${themeVars.spacing.full}`,
         fontFamily: "monospace",

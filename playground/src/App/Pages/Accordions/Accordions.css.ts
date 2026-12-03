@@ -1,7 +1,7 @@
 import { createVar, keyframes, style } from "@vanilla-extract/css";
 
-import { skinEntries, skinStates } from "../../Skins/Skin.css";
 import { themeVars } from "../../Theme.css";
+import { themeStyleEntries, themeStyleStates } from "../../ThemeStyles/ThemeStyle.css";
 
 export const textWithPanel = style({
     display: "flex",
@@ -70,16 +70,16 @@ export const orientationExample = style([
 const whenHorizontal = `${orientationExample}[data-orientation="horizontal"] &`;
 const whenVertical = `${orientationExample}[data-orientation="vertical"] &`;
 
-export const isExpanded = style([skinStates.isExpanded]);
-export const isHovered = style([skinStates.isHovered]);
+export const isExpanded = style([themeStyleStates.isExpanded]);
+export const isHovered = style([themeStyleStates.isHovered]);
 
 export const orientationStrip = style([
-    skinEntries.accordionHeader,
+    themeStyleEntries.accordionHeader,
     {
         display: "flex",
         alignItems: "center",
         padding: themeVars.spacing.full,
-        transition: `filter ${themeVars.animation.duration}`,
+        transition: `filter ${themeVars.animation.fast}`,
 
         selectors: {
             [whenHorizontal]: {
@@ -106,7 +106,7 @@ export const orientationLabel = style({
 export const isEntering = style({});
 
 export const orientationPanel = style([
-    skinEntries.accordionPanel,
+    themeStyleEntries.accordionPanel,
     {
         vars: { [moveVar]: "0" },
         display: "flex",

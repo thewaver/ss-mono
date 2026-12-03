@@ -1,7 +1,7 @@
 import { globalStyle, style, styleVariants } from "@vanilla-extract/css";
 
-import { skinEntries } from "../../Skins/Skin.css";
 import { RAINBOW, RAINBOW_HUES, themeVars } from "../../Theme.css";
+import { themeStyleEntries } from "../../ThemeStyles/ThemeStyle.css";
 
 export const PAGE_SUNBURST_FAMILIES = RAINBOW_HUES;
 
@@ -32,7 +32,7 @@ export const sunburstText = style({
     fontSize: themeVars.fontSize.xSmall,
     pointerEvents: "none",
     userSelect: "none",
-    transition: `fill-opacity ${themeVars.animation.duration}`,
+    transition: `fill-opacity ${themeVars.animation.fast}`,
 });
 
 export const sunburstHub = style({
@@ -52,7 +52,7 @@ globalStyle(`button:has(${sunburstHub})`, {
     borderRadius: "50%",
 });
 
-export const sunburstHubHovered = style([skinEntries.itemStatic]);
+export const sunburstHubHovered = style([themeStyleEntries.itemStatic]);
 
 export const sunburstHubAtRoot = style({
     cursor: "default",

@@ -1,13 +1,13 @@
 import { style, styleVariants } from "@vanilla-extract/css";
 
-import { skinEntries, skinStates } from "../../Skins/Skin.css";
 import { themeVars } from "../../Theme.css";
+import { themeStyleEntries, themeStyleStates, themeStyleVars } from "../../ThemeStyles/ThemeStyle.css";
 
-export const isHovered = style([skinStates.isHovered]);
-export const isActive = style([skinStates.isActive]);
-export const isDisabled = style([skinStates.isDisabled]);
+export const isHovered = style([themeStyleStates.isHovered]);
+export const isActive = style([themeStyleStates.isActive]);
+export const isDisabled = style([themeStyleStates.isDisabled]);
 
-const GLYPH_SIZE = 10;
+const GLYPH_SIZE = 8;
 
 export const scrollerButtonGlyph = style({
     display: "block",
@@ -43,13 +43,13 @@ export const scrollerButtonGlyphVariants = {
 };
 
 export const scrollerButton = style([
-    skinEntries.buttonSimple,
+    themeStyleEntries.buttonSimple,
     {
         display: "flex",
         justifyContent: "center",
         alignItems: "center",
-        width: 28,
-        height: 28,
-        transition: `filter ${themeVars.animation.duration}, opacity ${themeVars.animation.duration}`,
+        width: themeStyleVars.size.buttonSimple.height,
+        height: themeStyleVars.size.buttonSimple.height,
+        transition: `filter ${themeVars.animation.fast}, opacity ${themeVars.animation.fast}`,
     },
 ]);

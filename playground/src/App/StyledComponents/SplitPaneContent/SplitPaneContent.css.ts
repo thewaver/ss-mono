@@ -1,19 +1,19 @@
 import { style } from "@vanilla-extract/css";
 
-import { skinEntries, skinStates } from "../../Skins/Skin.css";
 import { themeVars } from "../../Theme.css";
+import { themeStyleEntries, themeStyleStates, themeStyleVars } from "../../ThemeStyles/ThemeStyle.css";
 
-const FRAME_MAX_WIDTH = 380;
+const FRAME_MAX_WIDTH = 384;
 const PICTURE_ASPECT = 1;
 
-export const isDragging = style([skinStates.isActive]);
+export const isDragging = style([themeStyleStates.isActive]);
 export const isDisabled = style({});
 
 const gutterBase = {
     display: "flex",
     justifyContent: "center",
     alignItems: "center",
-    transition: `background-color ${themeVars.animation.duration}, opacity ${themeVars.animation.duration}`,
+    transition: `background-color ${themeVars.animation.fast}, opacity ${themeVars.animation.fast}`,
 
     selectors: {
         [`&.${isDisabled}`]: {
@@ -22,23 +22,39 @@ const gutterBase = {
     },
 } as const;
 
-export const rowGutter = style([skinEntries.splitPaneGutter, { ...gutterBase, width: "100%", height: "100%" }]);
+export const rowGutter = style([themeStyleEntries.splitPaneGutter, { ...gutterBase, width: "100%", height: "100%" }]);
 
-export const columnGutter = style([skinEntries.splitPaneGutter, { ...gutterBase, width: "100%", height: "100%" }]);
+export const columnGutter = style([
+    themeStyleEntries.splitPaneGutter,
+    { ...gutterBase, width: "100%", height: "100%" },
+]);
 
 export const gutterGrip = style([
-    skinEntries.splitPaneGrip,
+    themeStyleEntries.splitPaneGrip,
     {
         backgroundColor: "currentColor",
     },
 ]);
 
-export const rowGrip = style([gutterGrip]);
+export const rowGrip = style([
+    gutterGrip,
+    {
+        width: themeStyleVars.size.splitPane.grip.thickness,
+        height: themeStyleVars.size.splitPane.grip.length,
+    },
+]);
 
-export const columnGrip = style([gutterGrip, skinStates.isVertical]);
+export const columnGrip = style([
+    gutterGrip,
+    themeStyleStates.isVertical,
+    {
+        width: themeStyleVars.size.splitPane.grip.length,
+        height: themeStyleVars.size.splitPane.grip.thickness,
+    },
+]);
 
 export const splitPaneBox = style([
-    skinEntries.panel,
+    themeStyleEntries.panel,
     {
         width: "100%",
         height: "100%",
@@ -49,11 +65,11 @@ export const splitPaneBox = style([
 ]);
 
 export const splitPaneFrame = style([
-    skinEntries.splitPaneFrame,
+    themeStyleEntries.splitPaneFrame,
     {
         width: "100%",
         maxWidth: FRAME_MAX_WIDTH,
-        height: 220,
+        height: 240,
         padding: themeVars.spacing.half,
     },
 ]);

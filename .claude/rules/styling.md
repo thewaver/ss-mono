@@ -25,8 +25,8 @@ a store has to write themselves.
 
 The user's rule. A color group is `dark` / `main` / `light` / `contrast` (or without `main`):
 
-- **A background drawn as a gradient from `dark` to `light` is Shaded's look**, written in its Skin file — not a
-  rule for painters, which the user withdrew once Skins existed.
+- **A background drawn as a gradient from `dark` to `light` is Shaded's look**, written in its theme style file — not a
+  rule for painters, which the user withdrew once theme styles existed.
 - **`color` only takes `main` or `contrast`**: `main` for a colored accent on a dark surface, `contrast` on its own
   family's background. Never `dark` or `light`.
 

@@ -5,10 +5,10 @@ import { computeTagAriaLabel } from "@thewaver/ss-playground/App/PageComponents/
 import { STARTING_TAGS } from "@thewaver/ss-playground/App/Pages/TagInputPage/TagInputPage.const";
 import {
     FIELD_GAP,
-    FIELD_HEIGHT,
     FIELD_PADDING,
 } from "@thewaver/ss-playground/App/StyledComponents/TextFieldContent/TextFieldContent.css";
 
+import { useThemeStyleSizes } from "../../../PageComponents/ThemeStyle/ThemeStyle.context";
 import { PageLabelCaption } from "../../../StyledComponents/LabelCaption/LabelCaption";
 import {
     PageTagContent,
@@ -19,6 +19,8 @@ import {
 const LABEL_GAP = 5;
 
 export const LabeledDocsExample = () => {
+    const themeStyleSizes = useThemeStyleSizes();
+
     const valueState = useState(STARTING_TAGS);
 
     return (
@@ -29,7 +31,7 @@ export const LabeledDocsExample = () => {
                 value={valueState}
                 gap={FIELD_GAP}
                 padding={FIELD_PADDING}
-                minHeight={FIELD_HEIGHT}
+                minHeight={themeStyleSizes.input.height}
                 computeTagAriaLabel={computeTagAriaLabel}
                 renderContent={(flags) => <PageTagInputContent flags={flags} />}
                 renderPlaceholder={() => <PageTagInputPlaceholder>Type and press Enter</PageTagInputPlaceholder>}

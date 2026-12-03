@@ -1,17 +1,17 @@
 import { style } from "@vanilla-extract/css";
 
-import { skinEntries, skinStates } from "../../Skins/Skin.css";
 import { themeVars } from "../../Theme.css";
+import { themeStyleEntries, themeStyleStates } from "../../ThemeStyles/ThemeStyle.css";
 
-export const isCarried = style([skinStates.isCarried]);
-export const isHovered = style([skinStates.isHovered]);
+export const isCarried = style([themeStyleStates.isCarried]);
+export const isHovered = style([themeStyleStates.isHovered]);
 const disabled = style({});
-export const isDisabled = style([disabled, skinStates.isDisabled]);
-export const isReceiving = style([skinStates.isReceiving]);
-export const isCarrying = style([skinStates.isCarrying]);
+export const isDisabled = style([disabled, themeStyleStates.isDisabled]);
+export const isReceiving = style([themeStyleStates.isReceiving]);
+export const isCarrying = style([themeStyleStates.isCarrying]);
 
 export const sortableItemContent = style([
-    skinEntries.itemStatic,
+    themeStyleEntries.itemStatic,
     {
         display: "flex",
         alignItems: "center",
@@ -20,7 +20,7 @@ export const sortableItemContent = style([
         fontSize: themeVars.fontSize.medium,
         whiteSpace: "nowrap",
         cursor: "grab",
-        transition: `opacity ${themeVars.animation.duration}, border-color ${themeVars.animation.duration}, background-color ${themeVars.animation.duration}`,
+        transition: `opacity ${themeVars.animation.fast}, border-color ${themeVars.animation.fast}, background-color ${themeVars.animation.fast}`,
 
         selectors: {
             [`&.${isCarried}`]: {
@@ -46,7 +46,7 @@ export const sortableItemDetail = style({
 });
 
 export const sortableSurface = style([
-    skinEntries.dropZone,
+    themeStyleEntries.dropZone,
     {
         display: "flex",
         justifyContent: "center",
@@ -55,7 +55,7 @@ export const sortableSurface = style([
         inset: `calc(-1 * ${themeVars.spacing.full})`,
         zIndex: -1,
         pointerEvents: "none",
-        transition: `border-color ${themeVars.animation.duration}, background-color ${themeVars.animation.duration}`,
+        transition: `border-color ${themeVars.animation.fast}, background-color ${themeVars.animation.fast}`,
     },
 ]);
 

@@ -1,11 +1,11 @@
 import type { TabsOrientation } from "@thewaver/ss-components-solid";
 import type {
-    PlaygroundSkin,
     PlaygroundTheme,
+    PlaygroundThemeStyle,
 } from "@thewaver/ss-playground/App/PageComponents/NavSettings/NavSettings.types";
 
-export type SkinRowProps = {
-    skin: PlaygroundSkin;
+export type ThemeStyleRowProps = {
+    themeStyle: PlaygroundThemeStyle;
     label: string;
 };
 
@@ -14,24 +14,24 @@ export type ThemeRowProps = {
     label: string;
 };
 
-export type SkinSamplesProps = {
-    skin: PlaygroundSkin;
+export type ThemeStyleSamplesProps = {
+    themeStyle: PlaygroundThemeStyle;
 };
 
-export type SkinTabsSampleProps = {
-    skin: PlaygroundSkin;
+export type ThemeStyleTabsSampleProps = {
+    themeStyle: PlaygroundThemeStyle;
     orientation: TabsOrientation;
 };
 
-export type SkinSampleColumnProps = {
+export type ThemeStyleSampleColumnProps = {
     name: string;
 };
 
-export type SkinHoveredOptionProps = {
+export type ThemeStyleHoveredOptionProps = {
     isGliding?: boolean;
 };
 
-export type SkinStateProps = {
+export type ThemeStyleStateProps = {
     state: string;
     isHovered?: boolean;
     isReceiving?: boolean;

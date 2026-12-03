@@ -1,17 +1,16 @@
 import { style } from "@vanilla-extract/css";
 
-import { skinEntries, skinStates } from "../../Skins/Skin.css";
 import { themeVars } from "../../Theme.css";
-import { FIELD_HEIGHT } from "../TextFieldContent/TextFieldContent.css";
+import { themeStyleEntries, themeStyleStates, themeStyleVars } from "../../ThemeStyles/ThemeStyle.css";
 
-const CELL_SIZE = 46;
-const WIDE_CELL_WIDTH = 92;
+const CELL_WIDTH = themeStyleVars.size.calendar.cell.width;
+const CELL_HEIGHT = themeStyleVars.size.calendar.cell.height;
 
-export const isSelected = style([skinStates.isSelected]);
+export const isSelected = style([themeStyleStates.isSelected]);
 export const isToday = style({});
 export const isOutsideMonth = style({});
-export const isHovered = style([skinStates.isHovered]);
-export const isDisabled = style([skinStates.isDisabled]);
+export const isHovered = style([themeStyleStates.isHovered]);
+export const isDisabled = style([themeStyleStates.isDisabled]);
 export const isInRange = style({});
 export const isRangeStart = style({});
 export const isRangeEnd = style({});
@@ -21,15 +20,15 @@ const calendarDayBase = style({
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
-    width: CELL_SIZE,
-    height: CELL_SIZE,
+    width: CELL_WIDTH,
+    height: CELL_HEIGHT,
     fontSize: themeVars.fontSize.small,
     fontVariantNumeric: "tabular-nums",
-    transition: `background-color ${themeVars.animation.duration}, color ${themeVars.animation.duration}, filter ${themeVars.animation.duration}, opacity ${themeVars.animation.duration}`,
+    transition: `background-color ${themeVars.animation.fast}, color ${themeVars.animation.fast}, filter ${themeVars.animation.fast}, opacity ${themeVars.animation.fast}`,
 
     selectors: {
         [`&.${isWide}`]: {
-            width: WIDE_CELL_WIDTH,
+            width: themeStyleVars.size.calendar.wideCell.width,
         },
         [`&.${isOutsideMonth}:not(.${isDisabled})`]: {
             opacity: 0.5,
@@ -49,32 +48,32 @@ const calendarDayBase = style({
     },
 });
 
-export const calendarDay = style([skinEntries.itemBase, calendarDayBase]);
+export const calendarDay = style([themeStyleEntries.itemBase, calendarDayBase]);
 
 export const calendarWeekday = style({
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
-    width: CELL_SIZE,
-    height: CELL_SIZE,
+    width: CELL_WIDTH,
+    height: CELL_HEIGHT,
     fontSize: themeVars.fontSize.xSmall,
     textTransform: "uppercase",
     opacity: 0.75,
 });
 
 export const calendarTitle = style([
-    skinEntries.decoration,
+    themeStyleEntries.decoration,
     {
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        height: FIELD_HEIGHT,
+        height: themeStyleVars.size.input.height,
         paddingInline: themeVars.spacing.full,
         borderRadius: themeVars.borderRadius.half,
         fontSize: themeVars.fontSize.small,
         fontWeight: "bold",
         whiteSpace: "nowrap",
-        transition: `color ${themeVars.animation.duration}, background-color ${themeVars.animation.duration}`,
+        transition: `color ${themeVars.animation.fast}, background-color ${themeVars.animation.fast}`,
     },
 ]);
 
@@ -89,7 +88,7 @@ export const calendarHeader = style({
 });
 
 export const calendarFrame = style([
-    skinEntries.dropdown,
+    themeStyleEntries.dropdown,
     {
         display: "flex",
         flexDirection: "column",

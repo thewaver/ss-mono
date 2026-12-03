@@ -3,14 +3,16 @@ import { shallowRef } from "vue";
 
 import { Range } from "@thewaver/ss-components-vue";
 import * as exampleStyles from "@thewaver/ss-playground/App/PageComponents/Examples/Examples.css";
-import { RANGE_THUMB_SIZE } from "@thewaver/ss-playground/App/StyledComponents/RangeContent/RangeContent.css";
 
+import { useThemeStyleSizes } from "../../../PageComponents/ThemeStyle/ThemeStyle.context";
 import PageRangeContent from "../../../StyledComponents/RangeContent/RangeContent.vue";
 import type { RangeSteppingDocsExampleProps } from "../RangePageVue.types";
 
 type Props = RangeSteppingDocsExampleProps;
 
 defineProps<Props>();
+
+const themeStyleSizes = useThemeStyleSizes();
 
 const value = shallowRef(3);
 </script>
@@ -23,7 +25,7 @@ const value = shallowRef(3);
         :min="min"
         :max="max"
         :step="step"
-        :thumb-size="RANGE_THUMB_SIZE"
+        :thumb-size="themeStyleSizes.range.thumb.width"
     >
         <template #renderContent="renderProps">
             <PageRangeContent :render-props="renderProps" />

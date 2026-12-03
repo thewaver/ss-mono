@@ -6,7 +6,7 @@ import {
     PERCENT,
 } from "@thewaver/ss-playground/App/StyledComponents/ProgressContent/ProgressContent.const";
 import * as styles from "@thewaver/ss-playground/App/StyledComponents/ProgressContent/ProgressContent.css";
-import { themeVars } from "@thewaver/ss-playground/App/Theme.css";
+import { themeStyleVars } from "@thewaver/ss-playground/App/ThemeStyles/ThemeStyle.css";
 import { assignInlineVars } from "@vanilla-extract/dynamic";
 
 import { useLayerClass } from "../Layer/Layer.context";
@@ -25,8 +25,8 @@ export const PageProgressContent = (props: ProgressContentProps) => {
         getIsIndeterminate()
             ? {}
             : assignInlineVars({
-                  [themeVars.styles.startValue]: "0",
-                  [themeVars.styles.endValue]: `${access(props.state).ratio}`,
+                  [themeStyleVars.startValue]: "0",
+                  [themeStyleVars.endValue]: `${access(props.state).ratio}`,
               });
 
     const renderFill = () => (

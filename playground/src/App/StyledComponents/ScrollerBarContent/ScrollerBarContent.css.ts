@@ -1,19 +1,19 @@
 import { style, styleVariants } from "@vanilla-extract/css";
 
-import { skinEntries, skinStates } from "../../Skins/Skin.css";
 import { themeVars } from "../../Theme.css";
+import { themeStyleEntries, themeStyleStates, themeStyleVars } from "../../ThemeStyles/ThemeStyle.css";
 
-export const SCROLLER_BAR_THICKNESS = 24;
-export const SCROLLER_BAR_LINE = 6;
+const SCROLLER_BAR_THICKNESS = themeStyleVars.size.scroller.bar.thickness;
+const SCROLLER_BAR_LINE = themeStyleVars.size.scroller.line.thickness;
 
 export const isHidden = style({});
-export const isDragging = style([skinStates.isActive]);
+export const isDragging = style([themeStyleStates.isActive]);
 
 export const scrollerBar = style({
     display: "flex",
     flexGrow: 1,
     justifyContent: "center",
-    transition: `opacity ${themeVars.animation.duration}`,
+    transition: `opacity ${themeVars.animation.fast}`,
 
     selectors: {
         [`&.${isHidden}`]: {
@@ -34,7 +34,7 @@ export const scrollerBarVariants = styleVariants({
 });
 
 export const scrollerBarTrack = style([
-    skinEntries.scrollerTrack,
+    themeStyleEntries.scrollerTrack,
     {
         position: "relative",
         flexGrow: 1,
@@ -75,7 +75,7 @@ export const scrollerBarTrackVariants = styleVariants({
 });
 
 export const scrollerBarThumb = style([
-    skinEntries.scrollerThumb,
+    themeStyleEntries.scrollerThumb,
     {
         position: "absolute",
 

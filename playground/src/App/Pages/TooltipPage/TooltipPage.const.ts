@@ -27,7 +27,7 @@ export const ARROW_BED_CHAMFER_RATIO = 0.25;
 
 export const DOCS_ROOT = "/src/App/Pages/TooltipPage/Docs";
 
-export const FIELD_WIDTH = 110;
+export const FIELD_WIDTH = 120;
 
 export const CIRCLING_MIN_DEGREES = 0;
 

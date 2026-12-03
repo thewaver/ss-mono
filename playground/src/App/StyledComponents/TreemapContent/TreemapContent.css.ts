@@ -1,12 +1,12 @@
 import { style } from "@vanilla-extract/css";
 
-import { skinEntries } from "../../Skins/Skin.css";
 import { themeVars } from "../../Theme.css";
+import { themeStyleEntries } from "../../ThemeStyles/ThemeStyle.css";
 
 const panel = (from: string, to: string) => `linear-gradient(215deg, ${from}, ${to})`;
 
 export const treemapTile = style([
-    skinEntries.itemStatic,
+    themeStyleEntries.itemStatic,
     {
         border: "1px solid color-mix(in srgb, currentColor 25%, transparent)",
         display: "flex",
@@ -31,13 +31,13 @@ export const treemapTileWeight = style({
 });
 
 export const treemapBar = style([
-    skinEntries.itemStatic,
+    themeStyleEntries.itemStatic,
     {
         display: "flex",
         alignItems: "center",
         gap: themeVars.spacing.full,
         width: "100%",
-        height: 30,
+        height: 32,
         paddingInline: themeVars.spacing.half,
         fontSize: themeVars.fontSize.xSmall,
         cursor: "pointer",

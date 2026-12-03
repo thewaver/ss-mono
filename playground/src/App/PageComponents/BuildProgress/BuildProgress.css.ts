@@ -51,7 +51,7 @@ export const buildProgressFill = style({
     bottom: 0,
     left: 0,
     backgroundColor: `color-mix(in srgb, ${themeVars.color.info.contrast} 15%, transparent)`,
-    transition: `width ${themeVars.animation.duration}`,
+    transition: `width ${themeVars.animation.move}`,
 });
 
 export const buildProgressText = style({

@@ -35,7 +35,7 @@ export const STRESS_ITEMS: (StressTestDefs & { size: number })[] = [
     {
         count: 640,
         colCount: 32,
-        gap: 5,
+        gap: 4,
         size: 40,
     },
 ];

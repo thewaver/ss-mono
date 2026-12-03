@@ -42,7 +42,7 @@ export const progressRingFill = style({
     fill: "none",
     stroke: themeVars.color.primary.main,
     strokeLinecap: "round",
-    transition: `stroke-dashoffset ${themeVars.animation.duration}`,
+    transition: `stroke-dashoffset ${themeVars.animation.move}`,
 
     selectors: {
         [`${progressRing}.${hasError} &`]: {

@@ -44,7 +44,7 @@ export const EXAMPLE_NAMES = {
     cramped: "Minimums that do not fit",
 };
 
-export const GUTTER_FIELD_WIDTH = 90;
+export const GUTTER_FIELD_WIDTH = 100;
 
 export const PERCENT = 100;
 

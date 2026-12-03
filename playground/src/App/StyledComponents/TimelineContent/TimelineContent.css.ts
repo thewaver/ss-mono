@@ -1,9 +1,9 @@
 import { style, styleVariants } from "@vanilla-extract/css";
 
-import { skinEntries } from "../../Skins/Skin.css";
 import { FOCUS_RING_WIDTH, RAINBOW, RAINBOW_HUES, themeVars } from "../../Theme.css";
+import { themeStyleEntries } from "../../ThemeStyles/ThemeStyle.css";
 
-export const AXIS_HEIGHT = 22;
+export const AXIS_HEIGHT = 24;
 
 export const PAGE_TIMELINE_FAMILIES = RAINBOW_HUES;
 
@@ -21,7 +21,7 @@ const MARKER_HEAD = 8;
 const HELD_EDGE_WIDTH = 3;
 
 export const timelineFrame = style([
-    skinEntries.panel,
+    themeStyleEntries.panel,
     {
         border: "1px solid color-mix(in srgb, currentColor 25%, transparent)",
         display: "flex",
@@ -107,21 +107,21 @@ export const timelineBlock = style({
     borderRadius: themeVars.borderRadius.half,
     cursor: "pointer",
     overflow: "hidden",
-    transition: `filter ${themeVars.animation.duration}`,
+    transition: `filter ${themeVars.animation.fast}`,
 
     selectors: {
         [`&.${isHovered}`]: {
             filter: "brightness(1.2)",
         },
         [`&.${isFocusVisible}`]: {
-            outline: `${FOCUS_RING_WIDTH}px solid ${themeVars.color.outline.main}`,
+            outline: `${FOCUS_RING_WIDTH}px solid ${themeVars.color.outline}`,
             outlineOffset: 1,
         },
         [`&.${isHeldStart}`]: {
-            boxShadow: `inset ${HELD_EDGE_WIDTH}px 0 0 ${themeVars.color.outline.main}`,
+            boxShadow: `inset ${HELD_EDGE_WIDTH}px 0 0 ${themeVars.color.outline}`,
         },
         [`&.${isHeldEnd}`]: {
-            boxShadow: `inset -${HELD_EDGE_WIDTH}px 0 0 ${themeVars.color.outline.main}`,
+            boxShadow: `inset -${HELD_EDGE_WIDTH}px 0 0 ${themeVars.color.outline}`,
         },
         [`&.${isDisabled}`]: {
             filter: themeVars.disabled.filter,

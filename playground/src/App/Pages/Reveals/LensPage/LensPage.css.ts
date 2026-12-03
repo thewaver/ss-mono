@@ -1,14 +1,14 @@
 import { globalStyle, style } from "@vanilla-extract/css";
 
-import { skinEntries } from "../../../Skins/Skin.css";
 import { FOCUS_RING_WIDTH, themeVars } from "../../../Theme.css";
+import { themeStyleEntries } from "../../../ThemeStyles/ThemeStyle.css";
 
 export const root = style({
     borderRadius: themeVars.borderRadius.full,
     overflow: "hidden",
     selectors: {
         "&:has(> :focus-visible)": {
-            outline: `${FOCUS_RING_WIDTH}px solid ${themeVars.color.outline.main}`,
+            outline: `${FOCUS_RING_WIDTH}px solid ${themeVars.color.outline}`,
         },
     },
 });
@@ -25,7 +25,7 @@ export const photo = style({
 });
 
 export const print = style([
-    skinEntries.panel,
+    themeStyleEntries.panel,
     {
         display: "flex",
         flexDirection: "column",

@@ -278,8 +278,8 @@ _"Documentation blocks"_ describes:
 - every member of an exported `*Props` type in the library, and the types that feed one;
 - the generated-file warning `libraryTree.mjs` writes atop `playground/src/App/LibraryTree.generated.ts`.
 
-**Commented-out lines in `playground/src/App/Skins/Variants/` are the user's own** — definitions they keep while
-working on the Skins. Leave them be, and do not report them.
+**Commented-out lines in `playground/src/App/ThemeStyles/Variants/` are the user's own** — definitions they keep while
+working on the theme styles. Leave them be, and do not report them.
 
 The Playground's own `*.utils.ts` files stay bare. **`utils/` (`@thewaver/ss-utils`) is the opposite**: every export
 there is documented; read its neighbors and keep doing so. **`e2e/` welcomes explanatory blocks**, as its specs show.

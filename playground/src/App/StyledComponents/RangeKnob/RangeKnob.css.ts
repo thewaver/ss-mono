@@ -1,16 +1,16 @@
 import { style } from "@vanilla-extract/css";
 
-import { skinEntries } from "../../Skins/Skin.css";
 import { themeVars } from "../../Theme.css";
+import { themeStyleEntries } from "../../ThemeStyles/ThemeStyle.css";
 
-export const KNOB_SIZE = 96;
+const KNOB_SIZE = 96;
 
 export const isFocused = style({});
 export const isDisabled = style({});
 export const hasError = style({});
 
 export const rangeKnob = style([
-    skinEntries.rangeThumb,
+    themeStyleEntries.rangeThumb,
     {
         position: "relative",
         display: "grid",
@@ -18,7 +18,7 @@ export const rangeKnob = style([
         width: KNOB_SIZE,
         height: KNOB_SIZE,
         borderRadius: "50%",
-        transition: `box-shadow ${themeVars.animation.duration}`,
+        transition: `box-shadow ${themeVars.animation.fast}`,
 
         selectors: {
             [`&.${isFocused}`]: {

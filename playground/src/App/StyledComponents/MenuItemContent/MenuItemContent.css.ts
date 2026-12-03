@@ -1,13 +1,13 @@
 import { globalStyle, style } from "@vanilla-extract/css";
 
-import { skinEntries, skinStates } from "../../Skins/Skin.css";
 import { themeVars } from "../../Theme.css";
+import { themeStyleEntries, themeStyleStates } from "../../ThemeStyles/ThemeStyle.css";
 
-export const isHovered = style([skinStates.isHovered]);
+export const isHovered = style([themeStyleStates.isHovered]);
 export const isActive = style({});
-export const isDisabled = style([skinStates.isDisabled]);
-export const hasHoverFloater = style([skinStates.hasHoverFloater]);
-export const hasSelectionFloater = style([skinStates.hasSelectionFloater]);
+export const isDisabled = style([themeStyleStates.isDisabled]);
+export const hasHoverFloater = style([themeStyleStates.hasHoverFloater]);
+export const hasSelectionFloater = style([themeStyleStates.hasSelectionFloater]);
 
 const menuItemBase = style({
     display: "flex",
@@ -16,7 +16,7 @@ const menuItemBase = style({
     gap: themeVars.spacing.double,
     padding: themeVars.spacing.full,
     whiteSpace: "nowrap",
-    transition: `background-color ${themeVars.animation.duration}, filter ${themeVars.animation.duration}, opacity ${themeVars.animation.duration}`,
+    transition: `background-color ${themeVars.animation.fast}, filter ${themeVars.animation.fast}, opacity ${themeVars.animation.fast}`,
 
     selectors: {
         [`&.${isActive}`]: {
@@ -25,7 +25,7 @@ const menuItemBase = style({
     },
 });
 
-export const menuItemContent = style([skinEntries.itemBase, menuItemBase]);
+export const menuItemContent = style([themeStyleEntries.itemBase, menuItemBase]);
 
 export const menuItemShortcut = style({
     opacity: 0.5,
@@ -49,7 +49,7 @@ globalStyle(`${menuItemMark} + div`, {
 });
 
 export const menuGroupBox = style([
-    skinEntries.itemGroup,
+    themeStyleEntries.itemGroup,
     {
         paddingBottom: themeVars.spacing.half,
         marginBottom: themeVars.spacing.half,

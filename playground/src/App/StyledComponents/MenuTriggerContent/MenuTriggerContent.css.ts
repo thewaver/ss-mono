@@ -1,25 +1,24 @@
 import { style } from "@vanilla-extract/css";
 
-import { skinEntries, skinStates } from "../../Skins/Skin.css";
 import { themeVars } from "../../Theme.css";
+import { themeStyleEntries, themeStyleStates, themeStyleVars } from "../../ThemeStyles/ThemeStyle.css";
+import { chevronBorders } from "../SelectContent/SelectContent.css";
 
-const TRIGGER_CHEVRON_WIDTH = 10;
-
-export const isHovered = style([skinStates.isHovered]);
-export const isActive = style([skinStates.isActive]);
+export const isHovered = style([themeStyleStates.isHovered]);
+export const isActive = style([themeStyleStates.isActive]);
 export const isOpen = style({});
-export const isDisabled = style([skinStates.isDisabled]);
+export const isDisabled = style([themeStyleStates.isDisabled]);
 
 export const menuTriggerContent = style([
-    skinEntries.button,
+    themeStyleEntries.button,
     {
         display: "flex",
         alignItems: "center",
         gap: themeVars.spacing.full,
         boxSizing: "border-box",
-        height: 40,
+        height: themeStyleVars.size.button.height,
         whiteSpace: "nowrap",
-        transition: `filter ${themeVars.animation.duration}, opacity ${themeVars.animation.duration}`,
+        transition: `filter ${themeVars.animation.fast}, opacity ${themeVars.animation.fast}`,
 
         selectors: {
             [`&.${isOpen}`]: {
@@ -33,10 +32,8 @@ export const menuTriggerChevron = style({
     flexShrink: 0,
     width: 0,
     height: 0,
-    borderLeft: `${TRIGGER_CHEVRON_WIDTH * 0.5}px solid transparent`,
-    borderRight: `${TRIGGER_CHEVRON_WIDTH * 0.5}px solid transparent`,
-    borderTop: "6px solid currentColor",
-    transition: `transform ${themeVars.animation.duration}`,
+    ...chevronBorders,
+    transition: `transform ${themeVars.animation.move}`,
 
     selectors: {
         [`${menuTriggerContent}.${isOpen} &`]: {

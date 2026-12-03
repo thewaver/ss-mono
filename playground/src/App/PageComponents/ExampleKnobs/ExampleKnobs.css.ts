@@ -1,14 +1,14 @@
 import { style } from "@vanilla-extract/css";
 
-import { skinEntries } from "../../Skins/Skin.css";
 import { themeVars } from "../../Theme.css";
+import { themeStyleEntries } from "../../ThemeStyles/ThemeStyle.css";
 
 const KNOBS_WIDTH = 360;
 
 export const isVisible = style({});
 
 export const exampleKnobsSurface = style([
-    skinEntries.surface,
+    themeStyleEntries.surface,
     {
         boxSizing: "border-box",
         minWidth: KNOBS_WIDTH,

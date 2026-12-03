@@ -42,6 +42,9 @@ const TRACK_PRESS_INTERVAL_MS = 100;
 /** Half of anything. */
 const HALF = 0.5;
 
+const computeTravelShare = (position: number, travel: number, thumbLength: number) =>
+    (position - thumbLength * HALF) / travel;
+
 /**
  * Where each box's latest step on each axis began and where it is heading, kept until the box arrives or is moved
  * elsewhere.
@@ -546,7 +549,7 @@ export namespace ScrollerUtils {
     export const computeRatioAtPosition = (position: number, trackLength: number, thumbLength: number) => {
         const travel = trackLength - thumbLength;
 
-        return travel <= 0 ? RATIO_MIN : MathUtils.clamp01((position - thumbLength * HALF) / travel);
+        return travel <= 0 ? RATIO_MIN : MathUtils.clamp01(computeTravelShare(position, travel, thumbLength));
     };
 
     /**
@@ -568,7 +571,8 @@ export namespace ScrollerUtils {
     /**
      * Which way a press on a track pages: towards the press, or nowhere once the thumb has reached it.
      *
-     * @param pressedRatio The progress at the press.
+     * @param pressedRatio The progress at the press, not held between `0` and `1`, so a press beyond where the
+     * thumb's middle can go still reads as beyond the thumb.
      * @param ratio The progress the thumb is at, or heading to.
      * @param reach How far either side of its progress the thumb covers, from {@link computeThumbReach}.
      * @returns `next` for a press beyond the thumb, `previous` for one before it, and `undefined` for one it covers.
@@ -643,15 +647,13 @@ export namespace ScrollerUtils {
             const rect = track.getBoundingClientRect();
             const compute = defs.getComputeProgressAtPoint();
 
-            if (compute) return MathUtils.clamp01(compute(defs.axis, point, rect));
+            if (compute) return compute(defs.axis, point, rect);
 
             const position = computeClientPosition(point, rect, defs.axis, DOMUtils.getIsRightToLeft(track));
+            const thumbLength = readThumbLength(rect);
+            const travel = (defs.axis === "x" ? rect.width : rect.height) - thumbLength;
 
-            return computeRatioAtPosition(
-                position - grabOffset,
-                defs.axis === "x" ? rect.width : rect.height,
-                readThumbLength(rect),
-            );
+            return travel <= 0 ? RATIO_MIN : computeTravelShare(position - grabOffset, travel, thumbLength);
         };
 
         const readReach = () => {

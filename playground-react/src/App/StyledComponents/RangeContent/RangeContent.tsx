@@ -2,16 +2,16 @@ import type { CSSProperties } from "react";
 
 import { DEFAULT_RANGE_CONTENT_LENGTH } from "@thewaver/ss-playground/App/StyledComponents/RangeContent/RangeContent.const";
 import * as styles from "@thewaver/ss-playground/App/StyledComponents/RangeContent/RangeContent.css";
-import { themeVars } from "@thewaver/ss-playground/App/Theme.css";
+import { themeStyleVars } from "@thewaver/ss-playground/App/ThemeStyles/ThemeStyle.css";
 import { assignInlineVars } from "@vanilla-extract/dynamic";
 
 import { useLayerClass } from "../Layer/Layer.context";
 import type { RangeContentProps } from "./RangeContentReact.types";
 
-const travel = (ratio: number) => `calc(${ratio} * (100% - ${styles.RANGE_THUMB_SIZE}px))`;
+const travel = (ratio: number) => `calc(${ratio} * (100% - ${styles.RANGE_THUMB_LENGTH}))`;
 
 const center = (ratio: number) =>
-    `calc(${ratio} * (100% - ${styles.RANGE_THUMB_SIZE}px) + ${styles.RANGE_THUMB_SIZE * 0.5}px)`;
+    `calc(${ratio} * (100% - ${styles.RANGE_THUMB_LENGTH}) + ${styles.RANGE_THUMB_LENGTH} * 0.5)`;
 
 export const PageRangeContent = (props: RangeContentProps) => {
     const layerClass = useLayerClass();
@@ -41,8 +41,8 @@ export const PageRangeContent = (props: RangeContentProps) => {
             style={{
                 ...(orientation === "vertical" ? { height: `${length}px` } : { width: `${length}px` }),
                 ...(assignInlineVars({
-                    [themeVars.styles.startValue]: `${fill.start}`,
-                    [themeVars.styles.endValue]: `${fill.end}`,
+                    [themeStyleVars.startValue]: `${fill.start}`,
+                    [themeStyleVars.endValue]: `${fill.end}`,
                 }) as CSSProperties),
             }}
         >

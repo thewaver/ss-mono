@@ -2,7 +2,7 @@ export const EXAMPLE_NAMES = {
     default: "Default",
 };
 
-export const FIELD_WIDTH = 110;
+export const FIELD_WIDTH = 120;
 
 export const STAIRCASE_WIDTH = 340;
 

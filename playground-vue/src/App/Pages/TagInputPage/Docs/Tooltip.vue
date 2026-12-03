@@ -10,10 +10,10 @@ import {
 } from "@thewaver/ss-playground/App/Pages/TagInputPage/TagInputPage.const";
 import {
     FIELD_GAP,
-    FIELD_HEIGHT,
     FIELD_PADDING,
 } from "@thewaver/ss-playground/App/StyledComponents/TextFieldContent/TextFieldContent.css";
 
+import { useThemeStyleSizes } from "../../../PageComponents/ThemeStyle/ThemeStyle.context";
 import PageTagContent from "../../../StyledComponents/TagInputContent/PageTagContent.vue";
 import PageTagInputContent from "../../../StyledComponents/TagInputContent/PageTagInputContent.vue";
 import PageTagInputPlaceholder from "../../../StyledComponents/TagInputContent/PageTagInputPlaceholder.vue";
@@ -23,6 +23,8 @@ import type { TagInputTooltipDocsExampleProps } from "../TagInputPageVue.types";
 type Props = TagInputTooltipDocsExampleProps;
 
 defineProps<Props>();
+
+const themeStyleSizes = useThemeStyleSizes();
 
 const value = shallowRef(STARTING_TAGS);
 
@@ -44,7 +46,7 @@ const tooltipDefs: InteractionTooltipDefs<TagInputFlags> = {
         :ariaLabel="DISABLED_BUT_REACHABLE_TOPICS_LABEL"
         :gap="FIELD_GAP"
         :padding="FIELD_PADDING"
-        :min-height="FIELD_HEIGHT"
+        :min-height="themeStyleSizes.input.height"
         :is-disabled="isDisabled"
         :is-reachable-when-disabled="isReachableWhenDisabled"
         :compute-tag-aria-label="computeTagAriaLabel"

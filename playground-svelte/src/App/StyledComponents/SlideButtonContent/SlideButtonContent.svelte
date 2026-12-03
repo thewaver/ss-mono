@@ -3,7 +3,7 @@
 
     import { toStyle } from "@thewaver/ss-components-svelte";
     import * as styles from "@thewaver/ss-playground/App/StyledComponents/SlideButtonContent/SlideButtonContent.css";
-    import { themeVars } from "@thewaver/ss-playground/App/Theme.css";
+    import { themeStyleVars } from "@thewaver/ss-playground/App/ThemeStyles/ThemeStyle.css";
     import { assignInlineVars } from "@vanilla-extract/dynamic";
 
     import { getLayerClass } from "../Layer/Layer.context";
@@ -12,10 +12,10 @@
         DEFAULT_SLIDE_BUTTON_CONTENT_LENGTH,
     } from "@thewaver/ss-playground/App/StyledComponents/SlideButtonContent/SlideButtonContent.const";
 
-    const travel = (ratio: number) => `calc(${ratio} * (100% - ${styles.SLIDE_BUTTON_THUMB_SIZE}px))`;
+    const travel = (ratio: number) => `calc(${ratio} * (100% - ${styles.SLIDE_BUTTON_THUMB_LENGTH}))`;
 
     const covered = (ratio: number) =>
-        `calc(${ratio} * (100% - ${styles.SLIDE_BUTTON_THUMB_SIZE}px) + ${styles.SLIDE_BUTTON_THUMB_SIZE}px)`;
+        `calc(${ratio} * (100% - ${styles.SLIDE_BUTTON_THUMB_LENGTH}) + ${styles.SLIDE_BUTTON_THUMB_LENGTH})`;
 
     let props: SlideButtonContentProps & { children?: Snippet } = $props();
 
@@ -42,7 +42,7 @@
     ]}
     style={toStyle(
         isVertical ? { height: `${length}px` } : { width: `${length}px` },
-        assignInlineVars({ [themeVars.styles.startValue]: "0", [themeVars.styles.endValue]: `${ratio}` }),
+        assignInlineVars({ [themeStyleVars.startValue]: "0", [themeStyleVars.endValue]: `${ratio}` }),
     )}
 >
     <div

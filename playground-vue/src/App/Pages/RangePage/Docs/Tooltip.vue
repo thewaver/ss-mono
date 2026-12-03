@@ -4,8 +4,8 @@ import { h, shallowRef } from "vue";
 import { Range } from "@thewaver/ss-components-vue";
 import type { InteractionTooltipDefs, RangeRenderProps } from "@thewaver/ss-components-vue";
 import { DISABLED_BUT_REACHABLE_RANGE_LABEL } from "@thewaver/ss-playground/App/Pages/RangePage/RangePage.const";
-import { RANGE_THUMB_SIZE } from "@thewaver/ss-playground/App/StyledComponents/RangeContent/RangeContent.css";
 
+import { useThemeStyleSizes } from "../../../PageComponents/ThemeStyle/ThemeStyle.context";
 import PageRangeContent from "../../../StyledComponents/RangeContent/RangeContent.vue";
 import PageTooltipContent from "../../../StyledComponents/TooltipContent/TooltipContent.vue";
 import type { RangeTooltipDocsExampleProps } from "../RangePageVue.types";
@@ -13,6 +13,8 @@ import type { RangeTooltipDocsExampleProps } from "../RangePageVue.types";
 type Props = RangeTooltipDocsExampleProps;
 
 defineProps<Props>();
+
+const themeStyleSizes = useThemeStyleSizes();
 
 const value = shallowRef(75);
 
@@ -36,7 +38,7 @@ const tooltipDefs: InteractionTooltipDefs<RangeRenderProps> = {
         :ariaLabel="DISABLED_BUT_REACHABLE_RANGE_LABEL"
         :is-disabled="isDisabled"
         :is-reachable-when-disabled="isReachableWhenDisabled"
-        :thumb-size="RANGE_THUMB_SIZE"
+        :thumb-size="themeStyleSizes.range.thumb.width"
         :tooltip-defs="tooltipDefs"
     >
         <template #renderContent="renderProps">

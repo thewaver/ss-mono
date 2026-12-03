@@ -6,7 +6,7 @@ export const EXAMPLE_NAMES = {
 
 export const EXAMPLES_ROOT = "/src/App/Pages/PointerEffects/LightCatcherPage/Examples";
 
-export const FIELD_WIDTH = 110;
+export const FIELD_WIDTH = 120;
 
 export const BOX_HEIGHT = 200;
 

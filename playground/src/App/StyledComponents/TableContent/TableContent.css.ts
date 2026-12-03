@@ -1,20 +1,21 @@
 import { style, styleVariants } from "@vanilla-extract/css";
 
-import { skinEntries, skinStates } from "../../Skins/Skin.css";
 import { themeVars } from "../../Theme.css";
+import { themeStyleEntries, themeStyleStates, themeStyleVars } from "../../ThemeStyles/ThemeStyle.css";
 
-const CONTROL_SIZE = 24;
-const RESIZER_WIDTH = 8;
+const ICON_SLOT_WIDTH = themeStyleVars.size.table.iconSlot.width;
+const ICON_SLOT_HEIGHT = themeStyleVars.size.table.iconSlot.height;
+const RESIZER_WIDTH = themeStyleVars.size.table.resizer.width;
 
-export const isSortable = style([skinStates.isSortable]);
+export const isSortable = style([themeStyleStates.isSortable]);
 export const isResizable = style({});
-export const isSorted = style([skinStates.isSorted]);
-export const isHovered = style([skinStates.isHovered]);
-export const isSelected = style([skinStates.isSelected]);
+export const isSorted = style([themeStyleStates.isSorted]);
+export const isHovered = style([themeStyleStates.isHovered]);
+export const isSelected = style([themeStyleStates.isSelected]);
 export const isResizing = style({});
 export const isDisabled = style({});
-export const isPinnedStart = style([skinStates.isPinned]);
-export const isPinnedEnd = style([skinStates.isPinned]);
+export const isPinnedStart = style([themeStyleStates.isPinned]);
+export const isPinnedEnd = style([themeStyleStates.isPinned]);
 export const isExpanded = style({});
 
 export const alignVariants = styleVariants({
@@ -23,7 +24,7 @@ export const alignVariants = styleVariants({
 });
 
 export const tableHeaderContent = style([
-    skinEntries.tableHeader,
+    themeStyleEntries.tableHeader,
     {
         display: "flex",
         alignItems: "center",
@@ -37,7 +38,7 @@ export const tableHeaderContent = style([
         textOverflow: "ellipsis",
         borderBottomWidth: 2,
         borderBottomStyle: "solid",
-        transition: `background-color ${themeVars.animation.duration}, color ${themeVars.animation.duration}`,
+        transition: `background-color ${themeVars.animation.fast}, color ${themeVars.animation.fast}`,
 
         selectors: {
             [`&.${isSortable}`]: {
@@ -73,8 +74,8 @@ const headerControl = {
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
-    width: CONTROL_SIZE,
-    height: CONTROL_SIZE,
+    width: ICON_SLOT_WIDTH,
+    height: ICON_SLOT_HEIGHT,
 } as const;
 
 export const tableHeaderText = style([
@@ -97,7 +98,7 @@ export const tableSortMarker = style({
 });
 
 export const tableCellContent = style([
-    skinEntries.tableCell,
+    themeStyleEntries.tableCell,
     {
         display: "flex",
         alignItems: "center",
@@ -109,7 +110,7 @@ export const tableCellContent = style([
         textOverflow: "ellipsis",
         borderBottomWidth: 1,
         borderBottomStyle: "solid",
-        transition: `background-color ${themeVars.animation.duration}, color ${themeVars.animation.duration}`,
+        transition: `background-color ${themeVars.animation.fast}, color ${themeVars.animation.fast}`,
 
         selectors: {
             [`&.${isExpanded}`]: {
@@ -136,8 +137,8 @@ export const tableCellLeading = style({
     flexShrink: 0,
     alignItems: "center",
     justifyContent: "center",
-    width: CONTROL_SIZE,
-    height: CONTROL_SIZE,
+    width: ICON_SLOT_WIDTH,
+    height: ICON_SLOT_HEIGHT,
     marginInlineEnd: themeVars.spacing.half,
 });
 
@@ -156,7 +157,7 @@ export const tableRowExpander = style({
 });
 
 export const tableDetailContent = style([
-    skinEntries.tableDetail,
+    themeStyleEntries.tableDetail,
     {
         padding: themeVars.spacing.full,
         fontSize: themeVars.fontSize.small,
@@ -174,12 +175,12 @@ export const tableDetailContent = style([
 ]);
 
 export const tableResizerHandle = style([
-    skinEntries.grip,
+    themeStyleEntries.grip,
     {
         width: "100%",
         height: "100%",
         borderRight: "2px solid currentColor",
-        transition: `border-color ${themeVars.animation.duration}`,
+        transition: `border-color ${themeVars.animation.fast}`,
 
         selectors: {
             [`&:hover, &.${isResizing}`]: {

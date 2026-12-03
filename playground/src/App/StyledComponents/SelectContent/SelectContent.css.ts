@@ -1,40 +1,47 @@
 import { style } from "@vanilla-extract/css";
 
-import { skinEntries, skinStates } from "../../Skins/Skin.css";
-import { themeVars } from "../../Theme.css";
-import { SELECT_CLEAR_SIZE } from "../SelectClear/SelectClear.css";
+import { BODY_FONT_SIZE, themeVars } from "../../Theme.css";
+import { themeStyleEntries, themeStyleStates, themeStyleVars } from "../../ThemeStyles/ThemeStyle.css";
+import {
+    FIELD_BORDER,
+    FIELD_DECORATION_SIZE,
+    FIELD_GAP,
+    FIELD_PADDING,
+    FIELD_WIDTH,
+} from "../TextFieldContent/TextFieldContent.css";
 
-const FIELD_WIDTH = 240;
-const FIELD_HEIGHT = 40;
-const FIELD_BORDER = 2;
-const FIELD_BOX_PADDING = 10;
+const CHEVRON_WIDTH_EM = 0.5;
+const CHEVRON_HEIGHT_EM = 0.5;
 
-export const FIELD_PADDING = FIELD_BOX_PADDING + FIELD_BORDER;
-export const FIELD_CHEVRON_WIDTH = 10;
-export const FIELD_GAP = 10;
-export const FIELD_FONT_SIZE = themeVars.fontSize.medium;
+export const SELECT_CHEVRON_WIDTH = CHEVRON_WIDTH_EM * BODY_FONT_SIZE;
+
+export const chevronBorders = {
+    borderLeft: `${CHEVRON_WIDTH_EM * 0.5}em solid transparent`,
+    borderRight: `${CHEVRON_WIDTH_EM * 0.5}em solid transparent`,
+    borderTop: `${CHEVRON_HEIGHT_EM}em solid currentColor`,
+};
 
 export const isEmpty = style({});
-export const isValueEmpty = style([skinEntries.placeholder]);
+export const isValueEmpty = style([themeStyleEntries.placeholder]);
 export const isFiltering = style({});
-export const isHovered = style([skinStates.isHovered]);
+export const isHovered = style([themeStyleStates.isHovered]);
 export const isActive = style({});
 export const isOpen = style({});
-export const isDisabled = style([skinStates.isDisabled]);
-export const hasError = style([skinStates.hasError]);
+export const isDisabled = style([themeStyleStates.isDisabled]);
+export const hasError = style([themeStyleStates.hasError]);
 
 export const selectContent = style([
-    skinEntries.input,
+    themeStyleEntries.input,
     {
         display: "flex",
         alignItems: "center",
         gap: FIELD_GAP,
         boxSizing: "border-box",
         width: FIELD_WIDTH,
-        height: FIELD_HEIGHT,
-        padding: FIELD_BOX_PADDING,
+        height: themeStyleVars.size.input.height,
+        padding: FIELD_PADDING - FIELD_BORDER,
         textAlign: "start",
-        transition: `filter ${themeVars.animation.duration}, opacity ${themeVars.animation.duration}, border-color ${themeVars.animation.duration}`,
+        transition: `filter ${themeVars.animation.fast}, opacity ${themeVars.animation.fast}, border-color ${themeVars.animation.fast}`,
 
         selectors: {
             [`&.${isOpen}`]: {
@@ -52,7 +59,7 @@ export const selectValue = style({
     overflow: "hidden",
     textOverflow: "ellipsis",
     whiteSpace: "nowrap",
-    transition: `opacity ${themeVars.animation.duration}`,
+    transition: `opacity ${themeVars.animation.fast}`,
 
     selectors: {
         [`${selectContent}.${isFiltering} &`]: {
@@ -63,17 +70,15 @@ export const selectValue = style({
 
 export const selectClearSpace = style({
     flexShrink: 0,
-    width: SELECT_CLEAR_SIZE,
+    width: FIELD_DECORATION_SIZE,
 });
 
 export const selectChevron = style({
     flexShrink: 0,
     width: 0,
     height: 0,
-    borderLeft: `${FIELD_CHEVRON_WIDTH * 0.5}px solid transparent`,
-    borderRight: `${FIELD_CHEVRON_WIDTH * 0.5}px solid transparent`,
-    borderTop: "6px solid currentColor",
-    transition: `transform ${themeVars.animation.duration}`,
+    ...chevronBorders,
+    transition: `transform ${themeVars.animation.move}`,
 
     selectors: {
         [`${selectContent}.${isOpen} &`]: {

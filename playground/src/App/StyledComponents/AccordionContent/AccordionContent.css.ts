@@ -1,17 +1,17 @@
 import type { CollapsibleSide } from "@thewaver/ss-components";
 import { style } from "@vanilla-extract/css";
 
-import { skinEntries, skinStates } from "../../Skins/Skin.css";
 import { themeVars } from "../../Theme.css";
+import { themeStyleEntries, themeStyleStates } from "../../ThemeStyles/ThemeStyle.css";
 
-export const isExpanded = style([skinStates.isExpanded]);
-export const isHovered = style([skinStates.isHovered]);
-export const isDisabled = style([skinStates.isDisabled]);
+export const isExpanded = style([themeStyleStates.isExpanded]);
+export const isHovered = style([themeStyleStates.isHovered]);
+export const isDisabled = style([themeStyleStates.isDisabled]);
 
-const isJoinedBlockStart = style([skinStates.isJoinedBlockStart]);
-const isJoinedBlockEnd = style([skinStates.isJoinedBlockEnd]);
-const isJoinedInlineStart = style([skinStates.isJoinedInlineStart]);
-const isJoinedInlineEnd = style([skinStates.isJoinedInlineEnd]);
+const isJoinedBlockStart = style([themeStyleStates.isJoinedBlockStart]);
+const isJoinedBlockEnd = style([themeStyleStates.isJoinedBlockEnd]);
+const isJoinedInlineStart = style([themeStyleStates.isJoinedInlineStart]);
+const isJoinedInlineEnd = style([themeStyleStates.isJoinedInlineEnd]);
 
 export const headerJoins: Record<CollapsibleSide, string> = {
     top: isJoinedBlockStart,
@@ -27,10 +27,10 @@ export const panelJoins: Record<CollapsibleSide, string> = {
     left: isJoinedInlineEnd,
 };
 
-export const accordionWrapper = style([skinEntries.accordionWrapper]);
+export const accordionWrapper = style([themeStyleEntries.accordionWrapper]);
 
 export const accordionHeader = style([
-    skinEntries.accordionHeader,
+    themeStyleEntries.accordionHeader,
     {
         display: "flex",
         alignItems: "center",
@@ -38,10 +38,10 @@ export const accordionHeader = style([
         gap: themeVars.spacing.full,
         width: "100%",
         padding: themeVars.spacing.full,
-        transition: `filter ${themeVars.animation.duration}`,
+        transition: `filter ${themeVars.animation.fast}`,
 
         selectors: {
-            [`.${skinEntries.pageContainer} &`]: {
+            [`.${themeStyleEntries.pageContainer} &`]: {
                 borderRadius: "inherit",
             },
         },
@@ -50,7 +50,7 @@ export const accordionHeader = style([
 
 export const accordionMarker = style({
     fontSize: themeVars.fontSize.small,
-    transition: `transform ${themeVars.animation.duration}`,
+    transition: `transform ${themeVars.animation.move}`,
 
     selectors: {
         [`${accordionHeader}.${isExpanded} &`]: {
@@ -78,7 +78,7 @@ export const accordionMarker = style({
 });
 
 export const accordionPanel = style([
-    skinEntries.accordionPanel,
+    themeStyleEntries.accordionPanel,
     {
         display: "flex",
         flexDirection: "column",
@@ -87,7 +87,7 @@ export const accordionPanel = style([
         fontSize: themeVars.fontSize.small,
 
         selectors: {
-            [`.${skinEntries.pageContainer} &`]: {
+            [`.${themeStyleEntries.pageContainer} &`]: {
                 borderRadius: "inherit",
             },
         },

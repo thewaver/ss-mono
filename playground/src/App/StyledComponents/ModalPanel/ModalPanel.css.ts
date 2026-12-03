@@ -1,10 +1,10 @@
 import { style } from "@vanilla-extract/css";
 
-import { skinEntries } from "../../Skins/Skin.css";
 import { themeVars } from "../../Theme.css";
+import { themeStyleEntries } from "../../ThemeStyles/ThemeStyle.css";
 
 const modalPanel = style([
-    skinEntries.drawer,
+    themeStyleEntries.drawer,
     {
         position: "relative",
         display: "flex",

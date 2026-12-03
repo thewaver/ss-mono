@@ -1,7 +1,7 @@
 import { globalStyle, style } from "@vanilla-extract/css";
 
-import { skinEntries } from "../../../Skins/Skin.css";
 import { FOCUS_RING_WIDTH, themeVars } from "../../../Theme.css";
+import { themeStyleEntries } from "../../../ThemeStyles/ThemeStyle.css";
 
 const panel = (from: string, to: string) => `linear-gradient(135deg, ${from}, ${to})`;
 
@@ -10,7 +10,7 @@ export const root = style({
     overflow: "hidden",
     selectors: {
         "&:has(> :focus-visible)": {
-            outline: `${FOCUS_RING_WIDTH}px solid ${themeVars.color.outline.main}`,
+            outline: `${FOCUS_RING_WIDTH}px solid ${themeVars.color.outline}`,
         },
     },
 });
@@ -20,7 +20,7 @@ globalStyle(`${root} > :focus-visible`, {
 });
 
 export const content = style([
-    skinEntries.panel,
+    themeStyleEntries.panel,
     {
         display: "flex",
         flexDirection: "column",

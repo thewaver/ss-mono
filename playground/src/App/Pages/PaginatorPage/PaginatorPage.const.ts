@@ -16,7 +16,7 @@ export const STARTING_PAGE = 1;
 
 export const FIRST_PAGE = 1;
 
-export const COUNT_FIELD_WIDTH = 90;
+export const COUNT_FIELD_WIDTH = 100;
 
 export const EXAMPLES_ROOT = "/src/App/Pages/PaginatorPage/Examples";
 

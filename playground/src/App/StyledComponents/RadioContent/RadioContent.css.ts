@@ -1,19 +1,19 @@
 import { style } from "@vanilla-extract/css";
 
-import { skinEntries, skinStates } from "../../Skins/Skin.css";
 import { themeVars } from "../../Theme.css";
+import { themeStyleEntries, themeStyleStates, themeStyleVars } from "../../ThemeStyles/ThemeStyle.css";
 
-export const isChecked = style([skinStates.isChecked]);
+export const isChecked = style([themeStyleStates.isChecked]);
 export const isHovered = style({});
 export const isDisabled = style({});
-export const hasError = style([skinStates.hasError]);
+export const hasError = style([themeStyleStates.hasError]);
 
 export const radioContent = style({
     display: "flex",
     alignItems: "center",
     gap: themeVars.spacing.full,
     borderRadius: themeVars.borderRadius.half,
-    transition: `filter ${themeVars.animation.duration}, opacity ${themeVars.animation.duration}`,
+    transition: `filter ${themeVars.animation.fast}, opacity ${themeVars.animation.fast}`,
 
     selectors: {
         [`&.${isHovered}`]: {
@@ -27,25 +27,25 @@ export const radioContent = style({
 });
 
 export const radioMarker = style([
-    skinEntries.radioBox,
+    themeStyleEntries.radioBox,
     {
         display: "flex",
         justifyContent: "center",
         alignItems: "center",
         flexShrink: 0,
-        width: 20,
-        height: 20,
-        transition: `border-color ${themeVars.animation.duration}`,
+        width: themeStyleVars.size.radio.box.width,
+        height: themeStyleVars.size.radio.box.height,
+        transition: `border-color ${themeVars.animation.fast}`,
     },
 ]);
 
 export const radioDot = style([
-    skinEntries.radioDot,
+    themeStyleEntries.radioDot,
     {
-        width: 8,
-        height: 8,
+        width: themeStyleVars.size.radio.dot.width,
+        height: themeStyleVars.size.radio.dot.height,
         transform: "scale(0)",
-        transition: `transform ${themeVars.animation.duration}`,
+        transition: `transform ${themeVars.animation.move}`,
 
         selectors: {
             [`${radioContent}.${isChecked} &`]: {

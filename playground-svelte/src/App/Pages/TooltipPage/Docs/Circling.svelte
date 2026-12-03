@@ -3,8 +3,8 @@
     import { CIRCLING_MAX_DEGREES, CIRCLING_MIN_DEGREES, CIRCLING_STEP_DEGREES, STARTING_CIRCLING_DEGREES, WHERE_ARROW_SITS_ROUND_LABEL } from "@thewaver/ss-playground/App/Pages/TooltipPage/TooltipPage.const";
     import * as styles from "@thewaver/ss-playground/App/Pages/TooltipPage/TooltipPage.css";
     import { computeCirclingAim } from "@thewaver/ss-playground/App/Pages/TooltipPage/TooltipPage.utils";
-    import { RANGE_THUMB_SIZE } from "@thewaver/ss-playground/App/StyledComponents/RangeContent/RangeContent.css";
 
+    import { getThemeStyleSizes } from "../../../PageComponents/ThemeStyle/ThemeStyle.context";
     import PageRangeContent from "../../../StyledComponents/RangeContent/RangeContent.svelte";
     import ArrowBedTooltip from "../ArrowBedTooltip.svelte";
     import type { ArrowBedDocsExampleProps } from "../TooltipPageSvelte.types";
@@ -12,6 +12,8 @@
     type Props = ArrowBedDocsExampleProps;
 
     let props: Props = $props();
+
+    const themeStyleSizes = $derived.by(getThemeStyleSizes());
 
     let degrees = $state(STARTING_CIRCLING_DEGREES);
 </script>
@@ -34,7 +36,7 @@
             max={CIRCLING_MAX_DEGREES}
             step={CIRCLING_STEP_DEGREES}
             sizing={"fill"}
-            thumbSize={RANGE_THUMB_SIZE}
+            thumbSize={themeStyleSizes.range.thumb.width}
             ariaLabel={WHERE_ARROW_SITS_ROUND_LABEL}
         >
             {#snippet renderContent(renderProps)}

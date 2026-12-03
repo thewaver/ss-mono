@@ -1,7 +1,7 @@
 import { style, styleVariants } from "@vanilla-extract/css";
 
-import { skinEntries } from "../../Skins/Skin.css";
 import { themeVars } from "../../Theme.css";
+import { themeStyleEntries } from "../../ThemeStyles/ThemeStyle.css";
 
 export const propsGroups = style({
     display: "flex",
@@ -34,7 +34,7 @@ export const propsPanelScopeVariants = styleVariants({
 });
 
 export const propsPanelDivider = style([
-    skinEntries.divider,
+    themeStyleEntries.divider,
     {
         width: "100%",
         borderTopWidth: 1,

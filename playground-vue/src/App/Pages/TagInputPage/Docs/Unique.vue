@@ -6,13 +6,15 @@ import { computeTagAriaLabel } from "@thewaver/ss-playground/App/PageComponents/
 import { STARTING_TAGS } from "@thewaver/ss-playground/App/Pages/TagInputPage/TagInputPage.const";
 import {
     FIELD_GAP,
-    FIELD_HEIGHT,
     FIELD_PADDING,
 } from "@thewaver/ss-playground/App/StyledComponents/TextFieldContent/TextFieldContent.css";
 
+import { useThemeStyleSizes } from "../../../PageComponents/ThemeStyle/ThemeStyle.context";
 import PageTagContent from "../../../StyledComponents/TagInputContent/PageTagContent.vue";
 import PageTagInputContent from "../../../StyledComponents/TagInputContent/PageTagInputContent.vue";
 import PageTagInputPlaceholder from "../../../StyledComponents/TagInputContent/PageTagInputPlaceholder.vue";
+
+const themeStyleSizes = useThemeStyleSizes();
 
 const value = shallowRef(STARTING_TAGS);
 
@@ -29,7 +31,7 @@ const computeTag = (text: string) => {
         ariaLabel="Unique topics"
         :gap="FIELD_GAP"
         :padding="FIELD_PADDING"
-        :min-height="FIELD_HEIGHT"
+        :min-height="themeStyleSizes.input.height"
         :compute-tag="computeTag"
         :compute-tag-aria-label="computeTagAriaLabel"
     >

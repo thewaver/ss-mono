@@ -1,7 +1,7 @@
 import { createVar, keyframes, style, styleVariants } from "@vanilla-extract/css";
 
-import { skinEntries } from "../../Skins/Skin.css";
 import { themeVars } from "../../Theme.css";
+import { themeStyleEntries } from "../../ThemeStyles/ThemeStyle.css";
 
 const countdown = keyframes({
     "0%": { width: "100%" },
@@ -9,7 +9,7 @@ const countdown = keyframes({
 });
 
 export const toastCard = style([
-    skinEntries.surface,
+    themeStyleEntries.surface,
     {
         position: "relative",
         overflow: "hidden",

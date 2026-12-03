@@ -6,7 +6,7 @@ export const EXAMPLE_NAMES = {
 
 export const NO_MOTION_DURATION_MS = 0;
 
-export const FIELD_WIDTH = 110;
+export const FIELD_WIDTH = 120;
 
 export const EXAMPLES_ROOT = "/src/App/Pages/CuboidPage/Examples";
 

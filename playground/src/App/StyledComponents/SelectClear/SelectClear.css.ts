@@ -1,23 +1,22 @@
 import { style } from "@vanilla-extract/css";
 
-import { skinEntries, skinStates } from "../../Skins/Skin.css";
 import { themeVars } from "../../Theme.css";
+import { themeStyleEntries, themeStyleStates } from "../../ThemeStyles/ThemeStyle.css";
+import { FIELD_DECORATION_SIZE } from "../TextFieldContent/TextFieldContent.css";
 
-export const SELECT_CLEAR_SIZE = 24;
-
-export const isHovered = style([skinStates.isHovered]);
-export const isActive = style([skinStates.isActive]);
-export const isDisabled = style([skinStates.isDisabled]);
+export const isHovered = style([themeStyleStates.isHovered]);
+export const isActive = style([themeStyleStates.isActive]);
+export const isDisabled = style([themeStyleStates.isDisabled]);
 
 export const selectClear = style([
-    skinEntries.decoration,
+    themeStyleEntries.decoration,
     {
         display: "flex",
         justifyContent: "center",
         alignItems: "center",
-        width: SELECT_CLEAR_SIZE,
-        height: SELECT_CLEAR_SIZE,
+        width: FIELD_DECORATION_SIZE,
+        height: FIELD_DECORATION_SIZE,
         fontSize: themeVars.fontSize.medium,
-        transition: `background-color ${themeVars.animation.duration}, color ${themeVars.animation.duration}, opacity ${themeVars.animation.duration}`,
+        transition: `background-color ${themeVars.animation.fast}, color ${themeVars.animation.fast}, opacity ${themeVars.animation.fast}`,
     },
 ]);

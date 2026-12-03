@@ -1,7 +1,7 @@
 import { style, styleVariants } from "@vanilla-extract/css";
 
-import { skinEntries } from "../../Skins/Skin.css";
 import { themeVars } from "../../Theme.css";
+import { themeStyleEntries } from "../../ThemeStyles/ThemeStyle.css";
 
 export const itemGrid = style({
     display: "grid",
@@ -9,7 +9,7 @@ export const itemGrid = style({
 });
 
 export const fpsCounter = style([
-    skinEntries.panel,
+    themeStyleEntries.panel,
     {
         position: "absolute",
         top: 0,

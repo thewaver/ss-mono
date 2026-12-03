@@ -14,9 +14,9 @@
     import PageColorPreview from "../../../StyledComponents/ColorAreaContent/PageColorPreview.svelte";
     import PageColorSwatch from "../../../StyledComponents/ColorAreaContent/PageColorSwatch.svelte";
     import PageHueSlider from "../../../StyledComponents/ColorAreaContent/PageHueSlider.svelte";
+    import { HUE_THUMB_SIZE } from "@thewaver/ss-playground/App/StyledComponents/ColorAreaContent/ColorAreaContent.const";
 
     const AREA_SIZE = 160;
-    const HUE_THUMB_SIZE = 18;
     const HUE_MAX = 360;
 
     const popupId = $props.id();

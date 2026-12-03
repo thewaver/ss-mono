@@ -5,8 +5,8 @@ import { createRouter, createWebHistory } from "vue-router";
 import { MENU_DESCRIPTIONS } from "@thewaver/ss-playground/App/MenuDescriptions.const";
 import { NavSettingsUtils } from "@thewaver/ss-playground/App/PageComponents/NavSettings/NavSettings.utils";
 import { toPageViewRoute } from "@thewaver/ss-playground/App/PageComponents/ViewTabs/ViewTabs.const";
-import { PLAYGROUND_SKINS } from "@thewaver/ss-playground/App/Skins/Skin.const";
 import { PLAYGROUND_PALETTES } from "@thewaver/ss-playground/App/Theme.css";
+import { PLAYGROUND_THEME_STYLES } from "@thewaver/ss-playground/App/ThemeStyles/ThemeStyle.const";
 
 import { AppUtils } from "./App/App.utils";
 import App from "./App/App.vue";
@@ -60,6 +60,6 @@ const router = createRouter({
 });
 
 document.documentElement.classList.add(PLAYGROUND_PALETTES[NavSettingsUtils.loadTheme()]);
-document.documentElement.classList.add(PLAYGROUND_SKINS[NavSettingsUtils.loadSkin()]);
+document.documentElement.classList.add(PLAYGROUND_THEME_STYLES[NavSettingsUtils.loadThemeStyle()]);
 
 createApp(App).use(router).mount("#root");

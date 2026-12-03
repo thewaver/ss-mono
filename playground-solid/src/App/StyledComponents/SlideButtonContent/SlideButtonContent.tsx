@@ -3,16 +3,16 @@ import type { ParentProps } from "solid-js";
 import { access } from "@thewaver/ss-components-solid";
 import { DEFAULT_SLIDE_BUTTON_CONTENT_LENGTH } from "@thewaver/ss-playground/App/StyledComponents/SlideButtonContent/SlideButtonContent.const";
 import * as styles from "@thewaver/ss-playground/App/StyledComponents/SlideButtonContent/SlideButtonContent.css";
-import { themeVars } from "@thewaver/ss-playground/App/Theme.css";
+import { themeStyleVars } from "@thewaver/ss-playground/App/ThemeStyles/ThemeStyle.css";
 import { assignInlineVars } from "@vanilla-extract/dynamic";
 
 import { useLayerClass } from "../Layer/Layer.context";
 import type { SlideButtonContentProps } from "./SlideButtonContentSolid.types";
 
-const travel = (ratio: number) => `calc(${ratio} * (100% - ${styles.SLIDE_BUTTON_THUMB_SIZE}px))`;
+const travel = (ratio: number) => `calc(${ratio} * (100% - ${styles.SLIDE_BUTTON_THUMB_LENGTH}))`;
 
 const covered = (ratio: number) =>
-    `calc(${ratio} * (100% - ${styles.SLIDE_BUTTON_THUMB_SIZE}px) + ${styles.SLIDE_BUTTON_THUMB_SIZE}px)`;
+    `calc(${ratio} * (100% - ${styles.SLIDE_BUTTON_THUMB_LENGTH}) + ${styles.SLIDE_BUTTON_THUMB_LENGTH})`;
 
 export const PageSlideButtonContent = (props: ParentProps<SlideButtonContentProps>) => {
     const getLayerClass = useLayerClass();
@@ -41,8 +41,8 @@ export const PageSlideButtonContent = (props: ParentProps<SlideButtonContentProp
             style={{
                 ...(getIsVertical() ? { height: `${getLength()}px` } : { width: `${getLength()}px` }),
                 ...assignInlineVars({
-                    [themeVars.styles.startValue]: "0",
-                    [themeVars.styles.endValue]: `${getRatio()}`,
+                    [themeStyleVars.startValue]: "0",
+                    [themeStyleVars.endValue]: `${getRatio()}`,
                 }),
             }}
             classList={{

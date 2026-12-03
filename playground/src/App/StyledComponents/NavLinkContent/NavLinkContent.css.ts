@@ -1,12 +1,12 @@
 import { globalStyle, style } from "@vanilla-extract/css";
 
-import { skinEntries, skinStates } from "../../Skins/Skin.css";
 import { themeVars } from "../../Theme.css";
+import { themeStyleEntries, themeStyleStates } from "../../ThemeStyles/ThemeStyle.css";
 
-export const isHovered = style([skinStates.isHovered]);
-export const isSelected = style([skinStates.isSelected]);
-export const hasHoverFloater = style([skinStates.hasHoverFloater]);
-export const hasSelectionFloater = style([skinStates.hasSelectionFloater]);
+export const isHovered = style([themeStyleStates.isHovered]);
+export const isSelected = style([themeStyleStates.isSelected]);
+export const hasHoverFloater = style([themeStyleStates.hasHoverFloater]);
+export const hasSelectionFloater = style([themeStyleStates.hasSelectionFloater]);
 
 export const navLinkGroup = style({
     position: "relative",
@@ -27,7 +27,7 @@ const navLinkBase = style({
     fontWeight: "bold",
     textTransform: "uppercase",
     whiteSpace: "nowrap",
-    transition: `background-color ${themeVars.animation.duration}`,
+    transition: `background-color ${themeVars.animation.fast}`,
 });
 
-export const navLinkContent = style([skinEntries.itemBase, navLinkBase]);
+export const navLinkContent = style([themeStyleEntries.itemBase, navLinkBase]);

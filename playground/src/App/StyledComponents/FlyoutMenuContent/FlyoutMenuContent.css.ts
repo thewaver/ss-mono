@@ -19,7 +19,7 @@ export const flyoutMenuLink = style({
     },
 });
 
-export const MIN_TARGET_SIZE = 24;
+const MIN_TARGET_SIZE = "max(24px, 1.5em)";
 
 export const flyoutMenuToggle = style({
     display: "flex",
@@ -43,7 +43,7 @@ export const flyoutMenuOverflowToggle = style([
 export const flyoutMenuChevron = style({
     color: themeVars.color.primary.main,
     fontSize: themeVars.fontSize.xSmall,
-    transition: `transform ${themeVars.animation.duration}`,
+    transition: `transform ${themeVars.animation.move}`,
 
     selectors: {
         [`.${isOpen} &`]: {

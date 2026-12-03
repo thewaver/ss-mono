@@ -17,7 +17,7 @@ const props = defineProps<PageTileBoardTileProps>();
 const layerClass = useLayerClass();
 
 const strokeColor = computed(() =>
-    props.renderProps.isFocusVisible ? themeVars.color.outline.main : themeVars.color.primary.main,
+    props.renderProps.isFocusVisible ? themeVars.color.outline : themeVars.color.primary.main,
 );
 </script>
 

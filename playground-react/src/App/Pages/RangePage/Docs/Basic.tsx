@@ -2,14 +2,16 @@ import { useState } from "react";
 
 import { Range } from "@thewaver/ss-components-react";
 import * as exampleStyles from "@thewaver/ss-playground/App/PageComponents/Examples/Examples.css";
-import { RANGE_THUMB_SIZE } from "@thewaver/ss-playground/App/StyledComponents/RangeContent/RangeContent.css";
 
+import { useThemeStyleSizes } from "../../../PageComponents/ThemeStyle/ThemeStyle.context";
 import { PageRangeContent } from "../../../StyledComponents/RangeContent/RangeContent";
 import type { RangeBasicDocsExampleProps } from "../RangePageReact.types";
 
 type Props = RangeBasicDocsExampleProps;
 
 export const BasicDocsExample = (props: Props) => {
+    const themeStyleSizes = useThemeStyleSizes();
+
     const valueState = useState(40);
 
     return (
@@ -21,7 +23,7 @@ export const BasicDocsExample = (props: Props) => {
                 orientation={props.orientation}
                 hasError={props.hasError}
                 isDisabled={props.isDisabled}
-                thumbSize={RANGE_THUMB_SIZE}
+                thumbSize={themeStyleSizes.range.thumb.width}
                 renderContent={(renderProps) => <PageRangeContent renderProps={renderProps} />}
             />
 

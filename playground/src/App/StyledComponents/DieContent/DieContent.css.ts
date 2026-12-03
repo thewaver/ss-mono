@@ -1,10 +1,10 @@
 import { style } from "@vanilla-extract/css";
 
-import { skinEntries } from "../../Skins/Skin.css";
 import { themeVars } from "../../Theme.css";
+import { themeStyleEntries } from "../../ThemeStyles/ThemeStyle.css";
 
 export const dieFace = style([
-    skinEntries.itemStatic,
+    themeStyleEntries.itemStatic,
     {
         display: "grid",
         placeItems: "center",

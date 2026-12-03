@@ -1,15 +1,15 @@
 import { globalStyle, style } from "@vanilla-extract/css";
 
-import { skinEntries, skinStates } from "../../Skins/Skin.css";
 import { themeVars } from "../../Theme.css";
+import { themeStyleEntries, themeStyleStates } from "../../ThemeStyles/ThemeStyle.css";
 
 export const isBranch = style({});
 export const isExpanded = style({});
-export const isHovered = style([skinStates.isHovered]);
-export const isSelected = style([skinStates.isSelected]);
-export const isDisabled = style([skinStates.isDisabled]);
-export const hasHoverFloater = style([skinStates.hasHoverFloater]);
-export const hasSelectionFloater = style([skinStates.hasSelectionFloater]);
+export const isHovered = style([themeStyleStates.isHovered]);
+export const isSelected = style([themeStyleStates.isSelected]);
+export const isDisabled = style([themeStyleStates.isDisabled]);
+export const hasHoverFloater = style([themeStyleStates.hasHoverFloater]);
+export const hasSelectionFloater = style([themeStyleStates.hasSelectionFloater]);
 export const isCategory = style({});
 export const isRightToLeft = style({});
 
@@ -19,7 +19,7 @@ const treeNodeBase = style({
     gap: themeVars.spacing.full,
     padding: themeVars.spacing.half,
     whiteSpace: "nowrap",
-    transition: `background-color ${themeVars.animation.duration}, opacity ${themeVars.animation.duration}`,
+    transition: `background-color ${themeVars.animation.fast}, opacity ${themeVars.animation.fast}`,
 
     selectors: {
         [`&.${isCategory}`]: {
@@ -30,13 +30,13 @@ const treeNodeBase = style({
     },
 });
 
-export const treeNodeContent = style([skinEntries.itemBase, treeNodeBase]);
+export const treeNodeContent = style([themeStyleEntries.itemBase, treeNodeBase]);
 
 export const treeNodeMarker = style({
     width: "1ch",
     fontSize: themeVars.fontSize.xSmall,
     opacity: 0.5,
-    transition: `transform ${themeVars.animation.duration}`,
+    transition: `transform ${themeVars.animation.move}`,
 
     selectors: {
         [`${treeNodeBase}.${isBranch} &`]: {
@@ -74,7 +74,7 @@ export const isRootRank = style({});
 export const isOuterRank = style({});
 
 export const treeRadialNode = style([
-    skinEntries.itemStatic,
+    themeStyleEntries.itemStatic,
     {
         display: "grid",
         placeItems: "center",
@@ -83,7 +83,7 @@ export const treeRadialNode = style([
         borderRadius: "50%",
         fontSize: themeVars.fontSize.xSmall,
         whiteSpace: "nowrap",
-        transition: `background-color ${themeVars.animation.duration}, color ${themeVars.animation.duration}`,
+        transition: `background-color ${themeVars.animation.fast}, color ${themeVars.animation.fast}`,
 
         selectors: {
             [`&.${isOuterRank}`]: {

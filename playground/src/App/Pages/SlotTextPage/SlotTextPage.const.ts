@@ -33,7 +33,7 @@ export const REEL_RANGE = 10 ** REEL_DIGITS;
 
 export const STARTING_REEL_VALUE = 7;
 
-export const FIELD_WIDTH = 130;
+export const FIELD_WIDTH = 140;
 
 export const STEPS = [
     { id: "stepDown", flapId: "flapStepDown", label: `take ${SMALL_STEP}`, delta: -SMALL_STEP },

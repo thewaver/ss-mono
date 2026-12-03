@@ -1,6 +1,6 @@
 import { style } from "@vanilla-extract/css";
 
-import { skinEntries } from "../../Skins/Skin.css";
+import { themeStyleEntries } from "../../ThemeStyles/ThemeStyle.css";
 
 export const isVisible = style({});
 
@@ -17,6 +17,6 @@ const glideFloaterBase = style({
     },
 });
 
-export const selectionGlideFloater = style([skinEntries.itemSelectionFloater, glideFloaterBase]);
+export const selectionGlideFloater = style([themeStyleEntries.itemSelectionFloater, glideFloaterBase]);
 
-export const highlightGlideFloater = style([skinEntries.itemHoverFloater, glideFloaterBase]);
+export const highlightGlideFloater = style([themeStyleEntries.itemHoverFloater, glideFloaterBase]);

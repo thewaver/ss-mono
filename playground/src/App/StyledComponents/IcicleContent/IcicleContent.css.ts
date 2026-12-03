@@ -1,7 +1,7 @@
 import { style, styleVariants } from "@vanilla-extract/css";
 
-import { skinEntries } from "../../Skins/Skin.css";
 import { RAINBOW, RAINBOW_HUES, themeVars } from "../../Theme.css";
+import { themeStyleEntries } from "../../ThemeStyles/ThemeStyle.css";
 
 export const PAGE_ICICLE_FAMILIES = RAINBOW_HUES;
 
@@ -31,10 +31,10 @@ export const icicleCell = style({
     cursor: "pointer",
 });
 
-export const icicleCellRoot = style([skinEntries.itemStatic]);
+export const icicleCellRoot = style([themeStyleEntries.itemStatic]);
 
 export const icicleLabel = style({
-    transition: `opacity ${themeVars.animation.duration}`,
+    transition: `opacity ${themeVars.animation.fast}`,
 });
 
 export const icicleWeight = style({

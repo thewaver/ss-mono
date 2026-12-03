@@ -79,7 +79,7 @@ export const PageTooltipSurface = (props: ParentProps<TooltipSurfaceProps>) => {
 
     return (
         <div class={[styles.tooltipFrame, getLayerClass()].join(" ")}>
-            <div ref={probeElement} class={styles.tooltipSkinProbe} aria-hidden="true" />
+            <div ref={probeElement} class={styles.tooltipThemeStyleProbe} aria-hidden="true" />
 
             {getBackdropFilter() && getBackdropBox() && (
                 <div

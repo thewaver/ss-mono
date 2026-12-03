@@ -1,24 +1,22 @@
 import { style, styleVariants } from "@vanilla-extract/css";
 
-import { skinEntries, skinStates } from "../../Skins/Skin.css";
 import { themeVars } from "../../Theme.css";
+import { themeStyleEntries, themeStyleStates, themeStyleVars } from "../../ThemeStyles/ThemeStyle.css";
 
-export const RANGE_THUMB_SIZE = 20;
 export const RANGE_LENGTH = 240;
 
-const PRESS_SIZE = `${RANGE_THUMB_SIZE}px`;
-const CENTERING_SHIFT = `calc(${PRESS_SIZE} * 0.5 - 50%)`;
-const CENTERING_SHIFT_REVERSED = `calc(50% - ${PRESS_SIZE} * 0.5)`;
+export const RANGE_THUMB_LENGTH = themeStyleVars.size.range.thumb.width;
+const THUMB_BREADTH = themeStyleVars.size.range.thumb.height;
 
 export const isFocused = style({});
 export const isDisabled = style({});
-export const hasError = style([skinStates.hasError]);
-export const isStart = style([skinStates.isStart]);
-export const isEnd = style([skinStates.isEnd]);
+export const hasError = style([themeStyleStates.hasError]);
+export const isStart = style([themeStyleStates.isStart]);
+export const isEnd = style([themeStyleStates.isEnd]);
 
 export const rangeContent = style({
     display: "grid",
-    transition: `filter ${themeVars.animation.duration}, opacity ${themeVars.animation.duration}`,
+    transition: `filter ${themeVars.animation.fast}, opacity ${themeVars.animation.fast}`,
 
     selectors: {
         [`&.${isDisabled}`]: {
@@ -32,13 +30,13 @@ export const rangeContentVariants = styleVariants({
     horizontal: {
         alignItems: "center",
         justifyItems: "start",
-        minHeight: PRESS_SIZE,
+        minHeight: RANGE_THUMB_LENGTH,
     },
     vertical: {
         alignItems: "end",
         justifyItems: "center",
         width: "fit-content",
-        minWidth: PRESS_SIZE,
+        minWidth: RANGE_THUMB_LENGTH,
     },
 });
 
@@ -47,32 +45,43 @@ const rangePart = {
     gridArea: "1 / 1",
 } as const;
 
-export const rangeTrack = style([skinEntries.rangeTrack, rangePart]);
+export const rangeTrack = style([themeStyleEntries.rangeTrack, rangePart]);
 
 export const rangeTrackVariants = styleVariants({
     horizontal: {
         justifySelf: "stretch",
+        height: themeStyleVars.size.range.track.thickness,
     },
     vertical: [
-        skinStates.isVertical,
+        themeStyleStates.isVertical,
         {
             alignSelf: "stretch",
+            width: themeStyleVars.size.range.track.thickness,
         },
     ],
 });
 
-export const rangeFill = style([skinEntries.rangeFill, rangePart, { boxSizing: "content-box" }]);
+export const rangeFill = style([themeStyleEntries.rangeFill, rangePart, { boxSizing: "content-box" }]);
 
 export const rangeFillVariants = styleVariants({
-    horizontal: {},
-    vertical: [skinStates.isVertical],
+    horizontal: {
+        height: themeStyleVars.size.range.fill.thickness,
+    },
+    vertical: [
+        themeStyleStates.isVertical,
+        {
+            width: themeStyleVars.size.range.fill.thickness,
+        },
+    ],
 });
 
 export const rangeThumb = style([
-    skinEntries.rangeThumb,
+    themeStyleEntries.rangeThumb,
     rangePart,
     {
-        transition: `border-color ${themeVars.animation.duration}, scale ${themeVars.animation.duration}`,
+        width: RANGE_THUMB_LENGTH,
+        height: THUMB_BREADTH,
+        transition: `border-color ${themeVars.animation.fast}, scale ${themeVars.animation.move}`,
 
         selectors: {
             [`&.${isFocused}`]: {
@@ -83,19 +92,12 @@ export const rangeThumb = style([
 ]);
 
 export const rangeThumbVariants = styleVariants({
-    horizontal: {
-        translate: CENTERING_SHIFT,
-
-        selectors: {
-            "&:dir(rtl)": {
-                translate: CENTERING_SHIFT_REVERSED,
-            },
-        },
-    },
+    horizontal: {},
     vertical: [
-        skinStates.isVertical,
+        themeStyleStates.isVertical,
         {
-            translate: `0 ${CENTERING_SHIFT_REVERSED}`,
+            width: THUMB_BREADTH,
+            height: RANGE_THUMB_LENGTH,
         },
     ],
 });

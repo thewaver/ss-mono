@@ -1,7 +1,7 @@
 import { style } from "@vanilla-extract/css";
 
-import { skinEntries } from "../../../Skins/Skin.css";
 import { themeVars } from "../../../Theme.css";
+import { themeStyleEntries } from "../../../ThemeStyles/ThemeStyle.css";
 
 const panel = (from: string, to: string) => `linear-gradient(135deg, ${from}, ${to})`;
 
@@ -13,7 +13,7 @@ export const stage = style({
 });
 
 export const panelCard = style([
-    skinEntries.panel,
+    themeStyleEntries.panel,
     {
         display: "grid",
         placeItems: "center",

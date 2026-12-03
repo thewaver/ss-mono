@@ -50,7 +50,8 @@ held (`e.buttons === 0`) so a drag in progress cannot be stolen.
 thumb with no size in Chromium, which kills dragging, so `Range.css.ts` styles
 `::-webkit-slider-thumb` and `::-moz-range-thumb` — transparent, sized from `getThumbSize`. That number
 and the painter's visible thumb must agree and nothing enforces it: exactly `TextInput`'s
-padding-versus-inset cost, paid the same way with one shared `RANGE_THUMB_SIZE` constant.
+padding-versus-inset cost. The Playground pays it from one value, the theme style's `size.range.thumb.width` (_"The sizes
+a component needs as a number"_, in `ThemeStyles.md`).
 
 It is also why the painter is handed `ratios` rather than percentages. A thumb's center travels between
 `thumbSize / 2` and `length - thumbSize / 2`, never the full track, so `left: ratio%` would overhang both

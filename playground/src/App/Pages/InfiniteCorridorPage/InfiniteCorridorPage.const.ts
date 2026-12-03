@@ -5,9 +5,9 @@ export const EXAMPLE_NAMES = {
 
 export const EXAMPLES_ROOT = "/src/App/Pages/InfiniteCorridorPage/Examples";
 
-export const FIELD_WIDTH = 110;
+export const FIELD_WIDTH = 120;
 
-export const LAYOUT_FIELD_WIDTH = 150;
+export const LAYOUT_FIELD_WIDTH = 160;
 
 export const HUE_STEP_DEGREES = 37;
 

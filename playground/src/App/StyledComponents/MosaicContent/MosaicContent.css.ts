@@ -43,7 +43,7 @@ export const mosaicLink = style({
     display: "block",
     overflow: "hidden",
     borderRadius: themeVars.borderRadius.half,
-    transition: "transform 150ms ease",
+    transition: `transform ${themeVars.animation.move} ease`,
     selectors: {
         "&:hover, &:focus-visible": {
             transform: "scale(1.08)",

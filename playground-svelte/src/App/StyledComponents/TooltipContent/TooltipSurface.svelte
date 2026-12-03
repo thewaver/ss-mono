@@ -34,7 +34,7 @@
         });
     });
 
-    const skin = $derived.by(() => {
+    const themeStyle = $derived.by(() => {
         const size = probeSize;
 
         getThemeClass();
@@ -46,7 +46,7 @@
         return { converted: SVGStyleDefsSvelteUtils.computeDefsFromStyle(style, size, id), textColor: style.color };
     });
 
-    const converted = $derived(skin?.converted);
+    const converted = $derived(themeStyle?.converted);
 
     const strokeDefs = $derived(converted?.strokeDefs ?? []);
 
@@ -54,13 +54,13 @@
 </script>
 
 {#snippet renderBody()}
-    <div class={styles.tooltipText} style:color={skin?.textColor}>
+    <div class={styles.tooltipText} style:color={themeStyle?.textColor}>
         {@render props.children?.()}
     </div>
 {/snippet}
 
 <div class={[styles.tooltipFrame, getLayerClassName()]}>
-    <div bind:this={probe} class={styles.tooltipSkinProbe} aria-hidden="true"></div>
+    <div bind:this={probe} class={styles.tooltipThemeStyleProbe} aria-hidden="true"></div>
 
     {#if converted?.backdropFilter && backdropBox}
         <div

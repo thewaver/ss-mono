@@ -2,7 +2,7 @@ import { PlacementLayoutUtils } from "@thewaver/ss-components";
 
 import type { WheelSpinStyleFn, WheelSpinStyleKey } from "./WheelSpinStyle.types";
 
-export const FIELD_WIDTH = 130;
+export const FIELD_WIDTH = 140;
 
 export const INDEFINITE_REST_DURATION_MS = -1;
 

@@ -1,7 +1,7 @@
 import { style } from "@vanilla-extract/css";
 
-import { skinEntries } from "../../Skins/Skin.css";
 import { themeVars } from "../../Theme.css";
+import { themeStyleEntries } from "../../ThemeStyles/ThemeStyle.css";
 
 export const DEFAULT_MIN_COLUMN_WIDTH = 320;
 
@@ -12,7 +12,7 @@ export const variantsRoot = style({
 });
 
 export const variantContainer = style([
-    skinEntries.surface,
+    themeStyleEntries.surface,
     {
         display: "flex",
         flexDirection: "column",

@@ -67,6 +67,6 @@ layout. The structure is the root (sizing, a one-cell grid so whatever sits in i
 or with no `renderSection` a `display: contents` element the user asked for so nothing is dropped → the library's
 content element (the flex row or column for `side`) → heading and panel. A box that does not inherit
 `border-radius` breaks the corner chain below it, as `renderGroupBox` does; the Playground's
-`PageAccordionWrapper` always takes its Skin's radius: an unlayered "inherit inside a `pageContainer`" rule beat
-every Skin's layered radius on the Appearance page's rows, and the only accordion that needs the box's corners, the
+`PageAccordionWrapper` always takes its theme style's radius: an unlayered "inherit inside a `pageContainer`" rule beat
+every theme style's layered radius on the Appearance page's rows, and the only accordion that needs the box's corners, the
 docs' "Show code" disclosure, has no wrapper — its header and panel painters still inherit inside a `pageContainer`.

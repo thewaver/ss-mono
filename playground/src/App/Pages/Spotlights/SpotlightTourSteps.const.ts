@@ -5,4 +5,4 @@ export const TOUR_STEPS = [
     { title: "This one is a turnip", text: "It does the same, but with less enthusiasm and a worse aftertaste." },
 ];
 
-export const FIELD_WIDTH = 110;
+export const FIELD_WIDTH = 120;

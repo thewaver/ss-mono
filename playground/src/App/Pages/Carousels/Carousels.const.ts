@@ -2,12 +2,12 @@ import type { CarouselOrientation, CarouselPlacements } from "@thewaver/ss-compo
 
 import type { SlideFrame } from "./Carousels.types";
 
-export const FIELD_WIDTH = 110;
-export const ORIENTATION_FIELD_WIDTH = 150;
+export const FIELD_WIDTH = 120;
+export const ORIENTATION_FIELD_WIDTH = 160;
 
 export const TITLES = ["Aurora", "Basalt", "Cinder", "Drift", "Ember", "Fathom", "Glimmer", "Hollow"];
 
-export const PLACEMENT_FIELD_WIDTH = 150;
+export const PLACEMENT_FIELD_WIDTH = 160;
 
 export const NARROW_FRAME_RATIO = 0.55;
 

@@ -1,10 +1,11 @@
+import { CIRCLE_PACKING_DEFAULTS } from "@thewaver/ss-components";
 import { style } from "@vanilla-extract/css";
 
-import { skinEntries } from "../../Skins/Skin.css";
 import { themeVars } from "../../Theme.css";
+import { themeStyleEntries } from "../../ThemeStyles/ThemeStyle.css";
 
 export const circlePackingFrame = style([
-    skinEntries.panel,
+    themeStyleEntries.panel,
     {
         width: "100%",
         height: "100%",
@@ -53,5 +54,5 @@ export const circlePackingLabel = style({
     fontSize: themeVars.fontSize.xSmall,
     pointerEvents: "none",
     userSelect: "none",
-    transition: `fill-opacity 750ms, stroke-opacity 750ms`,
+    transition: `fill-opacity ${CIRCLE_PACKING_DEFAULTS.zoomDurationMs}ms, stroke-opacity ${CIRCLE_PACKING_DEFAULTS.zoomDurationMs}ms`,
 });

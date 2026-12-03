@@ -1,8 +1,8 @@
 import { style, styleVariants } from "@vanilla-extract/css";
 
 import { layoutVars } from "../../Layout.css";
-import { skinEntries } from "../../Skins/Skin.css";
 import { themeVars } from "../../Theme.css";
+import { themeStyleEntries } from "../../ThemeStyles/ThemeStyle.css";
 
 const examplesRoot = style({
     alignItems: "stretch",
@@ -30,7 +30,7 @@ export const examplesRootVariants = styleVariants({
 });
 
 export const exampleContainer = style([
-    skinEntries.surface,
+    themeStyleEntries.surface,
     {
         display: "flex",
         flexDirection: "column",

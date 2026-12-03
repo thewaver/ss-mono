@@ -1,7 +1,8 @@
 import { Color } from "@thewaver/ss-utils";
-import { createTheme, createThemeContract, createVar, fallbackVar, globalStyle } from "@vanilla-extract/css";
+import { createTheme, createThemeContract, globalStyle } from "@vanilla-extract/css";
 
-import { ALL_PALETTES, type ColorFamily, DEFAULT_PALETTE, SHARED_THEME_VALUES } from "./Theme.const";
+import { ALL_PALETTES, DEFAULT_PALETTE, SHARED_THEME_VALUES } from "./Theme.const";
+import type { ColorFamily, ThemeValues } from "./Theme.types";
 import { toCssFamily } from "./Theme.utils";
 
 const SECONDARY_ROTATIONS = [90, 180, 270];
@@ -50,7 +51,7 @@ const toRainbowFamily = (hue: number): ColorFamily => {
     };
 };
 
-const toThemeValues = <T extends { color: { primary: ColorFamily } }>(palette: T) => ({
+const toThemeValues = (palette: (typeof ALL_PALETTES)[keyof typeof ALL_PALETTES]): ThemeValues => ({
     ...SHARED_THEME_VALUES,
     ...palette,
     color: {
@@ -63,23 +64,13 @@ const toThemeValues = <T extends { color: { primary: ColorFamily } }>(palette: T
 const valueVars = createThemeContract(toThemeValues(DEFAULT_PALETTE));
 
 export const BODY_FONT_FAMILY = "Arial, Helvetica, sans-serif";
+export const BODY_FONT_SIZE = 16;
 
 export const RAINBOW_HUES = [22.5, 67.5, 112.5, 157.5, 202.5, 247.5, 292.5, 337.5] as const;
 
 export const RAINBOW = Object.fromEntries(RAINBOW_HUES.map((hue) => [hue, toCssFamily(toRainbowFamily(hue))]));
 
-export const themeStyleVars = {
-    barAngle: createVar(),
-};
-
-export const themeVars = {
-    ...valueVars,
-    styles: {
-        barAngle: fallbackVar(themeStyleVars.barAngle, "90deg"),
-        startValue: createVar(),
-        endValue: createVar(),
-    },
-};
+export const themeVars = valueVars;
 
 export const PLAYGROUND_PALETTES = Object.fromEntries(
     Object.entries(ALL_PALETTES).map(([name, palette]) => [name, createTheme(valueVars, toThemeValues(palette), name)]),
@@ -150,7 +141,7 @@ globalStyle("body", {
     padding: 0,
     backgroundColor: "#202020",
     fontFamily: BODY_FONT_FAMILY,
-    fontSize: 16,
+    fontSize: BODY_FONT_SIZE,
     lineHeight: 1.5,
     colorScheme: themeVars.color.scheme,
 });

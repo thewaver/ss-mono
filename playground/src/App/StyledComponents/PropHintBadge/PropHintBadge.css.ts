@@ -5,7 +5,7 @@ import { themeVars } from "../../Theme.css";
 export const isHovered = style({});
 export const isActive = style({});
 
-const BADGE_SIZE = 18;
+const BADGE_SIZE = 16;
 
 export const propHintBadge = style({
     display: "flex",
@@ -18,7 +18,7 @@ export const propHintBadge = style({
     fontSize: themeVars.fontSize.xSmall,
     fontWeight: "bold",
     cursor: "help",
-    transition: `filter ${themeVars.animation.duration}`,
+    transition: `filter ${themeVars.animation.fast}`,
 
     selectors: {
         [`&.${isHovered}`]: {

@@ -1,7 +1,7 @@
 import type { PageMosaicTileDefs } from "./MosaicTile.types";
 
 export const PICKED_GROWTH = 1.5;
-export const FIELD_WIDTH = 130;
+export const FIELD_WIDTH = 140;
 export const MOSAIC_EXTENT = 380;
 
 export const TILES: PageMosaicTileDefs[] = [

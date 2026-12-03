@@ -1,7 +1,7 @@
 import { style, styleVariants } from "@vanilla-extract/css";
 
-import { skinEntries } from "../../Skins/Skin.css";
 import { themeVars } from "../../Theme.css";
+import { themeStyleEntries, themeStyleVars } from "../../ThemeStyles/ThemeStyle.css";
 
 export const isCurrent = style({});
 export const isHovered = style({});
@@ -15,7 +15,7 @@ export const rowStep = style({
     borderRadius: themeVars.borderRadius.half,
     fontSize: themeVars.fontSize.small,
     whiteSpace: "nowrap",
-    transition: `filter ${themeVars.animation.duration}, opacity ${themeVars.animation.duration}`,
+    transition: `filter ${themeVars.animation.fast}, opacity ${themeVars.animation.fast}`,
 
     selectors: {
         [`&.${isCurrent}`]: {
@@ -32,18 +32,19 @@ export const rowStep = style({
 
 export const columnStep = style([rowStep, { width: "100%" }]);
 
-const MARKER_SIZE = 28;
+const MARKER_WIDTH = themeStyleVars.size.step.marker.width;
+const MARKER_HEIGHT = themeStyleVars.size.step.marker.height;
 
 const markerBase = {
     display: "flex",
     justifyContent: "center",
     alignItems: "center",
     flexShrink: 0,
-    width: MARKER_SIZE,
-    height: MARKER_SIZE,
+    width: MARKER_WIDTH,
+    height: MARKER_HEIGHT,
     borderRadius: "50%",
     fontSize: themeVars.fontSize.xSmall,
-    transition: `background-color ${themeVars.animation.duration}, box-shadow ${themeVars.animation.duration}`,
+    transition: `background-color ${themeVars.animation.fast}, box-shadow ${themeVars.animation.fast}`,
 } as const;
 
 export const marker = styleVariants({
@@ -81,7 +82,7 @@ export const marker = styleVariants({
         },
     ],
     ahead: [
-        skinEntries.itemStatic,
+        themeStyleEntries.itemStatic,
         {
             ...markerBase,
         },
@@ -89,7 +90,7 @@ export const marker = styleVariants({
 });
 
 export const rowConnector = style([
-    skinEntries.divider,
+    themeStyleEntries.divider,
     {
         width: 32,
         height: 2,
@@ -99,7 +100,7 @@ export const rowConnector = style([
 ]);
 
 export const columnConnector = style([
-    skinEntries.divider,
+    themeStyleEntries.divider,
     {
         width: 2,
         height: 20,
@@ -115,14 +116,14 @@ export const stepBody = style({
     display: "flex",
     flexDirection: "column",
     gap: themeVars.spacing.half,
-    marginInlineStart: `calc(${themeVars.spacing.half} + ${MARKER_SIZE}px + ${themeVars.spacing.full})`,
+    marginInlineStart: `calc(${themeVars.spacing.half} + ${MARKER_WIDTH} + ${themeVars.spacing.full})`,
     marginBlockEnd: themeVars.spacing.half,
     fontSize: themeVars.fontSize.small,
     opacity: 0.75,
 });
 
 export const arcCell = style([
-    skinEntries.itemStatic,
+    themeStyleEntries.itemStatic,
     {
         display: "grid",
         placeItems: "center start",

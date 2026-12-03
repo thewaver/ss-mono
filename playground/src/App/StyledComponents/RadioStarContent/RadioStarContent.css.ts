@@ -15,7 +15,7 @@ export const starContent = style({
     height: 40,
     color: `color-mix(in srgb, currentColor 25%, transparent)`,
     fontSize: themeVars.fontSize.large,
-    transition: `color ${themeVars.animation.duration}, filter ${themeVars.animation.duration}, opacity ${themeVars.animation.duration}`,
+    transition: `color ${themeVars.animation.fast}, filter ${themeVars.animation.fast}, opacity ${themeVars.animation.fast}`,
 
     selectors: {
         [`&.${isFilled}`]: {

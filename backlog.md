@@ -49,7 +49,6 @@ reading.
 15. TypeScript 7 — _waiting on 7.1_
 16. Joining scripts in the letter-by-letter text components — _decided, not yet built_
 17. `Table`'s end-pinned column in Safari inside a scaled `Viewport` — _postponed until the platform catches up_
-18. The painted set's Theme type: what it lacks or gets wrong — _open, waiting on the user's answers_
 
 ---
 
@@ -142,29 +141,29 @@ string" is not a departure from how the industry splits these two layers — it 
 same example.
 
 **The painted set ships its Theme type, as Material UI does** — the user's decision. Its painters read the Theme
-freely, sizes, effects, durations and colors alike, with the Skin's styles inside the Theme, and a consumer of the
+freely, sizes, effects, durations and colors alike, with the theme style's styles inside the Theme, and a consumer of the
 painted set fills in that type rather than bringing a shape of their own. **The headless set is untouched by this**:
 it carries no Theme, and its consumer may bring any Theme shape and any painters. The two are competing deliveries
 with competing philosophies, headless and painted. Which parts of the Playground's Theme become the shipped type is
 still to be decided, here.
 
-**Skins — begun.** The Playground's painters now take their paint from a Skin picked in the left nav, as a Theme
-is: the Theme gives the colors, the Skin decides shapes and where those colors go. Shaded is the default, and the ones kept are in `PLAYGROUND_SKINS`.
-How it works is in `decisions.md` under _"Skins"_. What follows keeps its own paint, so a Skin does not reach it
+**Theme styles — begun.** The Playground's painters now take their paint from a theme style picked in the left nav, as a Theme
+is: the Theme gives the colors, the theme style decides shapes and where those colors go. Shaded is the default, and the ones kept are in `PLAYGROUND_THEME_STYLES`.
+How it works is in `decisions.md` under _"Theme styles"_. What follows keeps its own paint, so a theme style does not reach it
 yet.
 
 **Deferred, by the user, until this item picks them up:**
 
-- **The links** — they paint too differently from one another for one Skin entry: some brighten and underline
+- **The links** — they paint too differently from one another for one theme style entry: some brighten and underline
   on hover, some tint, one dims until current.
     - Library components: breadcrumbs, the flyout menu, the table of contents.
     - Playground-only: the left nav's ABOUT, GETTING STARTED and GALLERY, and the framework menu's trigger.
 - **The selection markers, and the tab labels with them** (all library components): the tab underline and
   vertical bar, the honeycomb tabs' hex markers and the table of contents'
-  current-entry bar. Tabs have to stay very flexible: another Skin might draw them as a segmented control with a
-  groove behind, or as a rectangle that moves around the selected tab. A Skin entry for the marker and another
+  current-entry bar. Tabs have to stay very flexible: another theme style might draw them as a segmented control with a
+  groove behind, or as a rectangle that moves around the selected tab. A theme style entry for the marker and another
   for its groove would cover only the row and column layouts; the hex tabs would stay fully custom. The table of
-  contents' thin bar could be a full-length one in another Skin.
+  contents' thin bar could be a full-length one in another theme style.
 
 **Left with their own paint, by the user's call:**
 
@@ -573,44 +572,6 @@ miscalculation by hand, and would itself break once WebKit is fixed. **The trigg
 
 ---
 
-## 18. The painted set's Theme type: what it lacks or gets wrong — _open, waiting on the user's answers_
-
-**What it is.** The painted set ships its Theme type (item 2), so a consumer fills in the Playground's Theme as it
-stands. Read as that type, it has the faults below. Each was proposed with a lean, and the user is answering them
-with a fresh mind. The letters are the ones they were raised under; a pill radius was raised as G and dropped,
-since a pill is always fully round and `SkinUtils.PILL_RADIUS` is only a shortcut for it, not a setting.
-
-**Gets wrong:**
-
-- **A. Colors in two formats.** `primary` is written as hue, saturation and lightness numbers, so `secondary` can be
-  computed from it; every other color is a CSS string. Lean: CSS strings throughout, the number form kept only
-  inside our own helper.
-- **B. `secondary` is not in a palette.** It is computed from `primary` when the CSS is built (`toThemeValues` in
-  `Theme.css.ts`), so a consumer reading the type would not know it exists. Lean: declare it in the type, and ship
-  the calculation as an optional helper.
-- **C. `styles` holds values painters write while running** — `barAngle`, `startValue`, `endValue`. A consumer never
-  supplies them. Lean: keep them out of the shipped type, as the painted set's own plumbing.
-
-**Lacks:**
-
-- **D. Font families.** The page font is a constant beside the Theme (`BODY_FONT_FAMILY`), and `"monospace"` is
-  written out in the painters about 28 times. Lean: a `fontFamily` group with `body` and `mono`.
-- **E. The focus ring's width.** Its color is the Theme's `outline.main`; its width is `FOCUS_RING_WIDTH`, a constant
-  beside the Theme with 16 uses. Lean: move it in beside the color.
-- **F. Control sizes.** A field's height, the toggle's height and the button and control sizes are constants in the
-  painters' own files (`FIELD_HEIGHT` alone has 14 uses), so a consumer cannot make the set denser or roomier. Lean:
-  one control-height token; the rest of each painter's geometry stays its own.
-- **Durations.** The Theme has one `animation.duration`, while the painters need several (about 145 reads across 44
-  painters, carried over from the earlier item on painters reading the Theme).
-- **H. Easing.** No easing token: mostly `linear`, nine `ease-out`. Lean: settled together with the durations.
-
-**A limit the type sets:**
-
-- **I. Every palette is dark, and the status colors are shared.** Info, success, alert and error are one set tuned
-  for dark backgrounds. The type would allow a light palette, but nothing has been checked against one.
-
----
-
 ## Accepted limits
 
 Faults that have been looked at and consciously left alone. Not outstanding work, not numbered, and not part
@@ -809,8 +770,8 @@ decision to take, or into `conventions.md` / `decisions.md` if building it settl
 ### Other inputs with `InlineEdit`'s look
 
 The user's idea, not yet committed to: let other inputs rest as plain text and show their field only on hover or
-keyboard focus, the way `InlineEdit` does — the Skins already paint that through `input` with the state `isInline`
-(`decisions.md`, under _"Skins"_). Which inputs, and whether it is a prop of the control or a choice of the painter,
+keyboard focus, the way `InlineEdit` does — the theme styles already paint that through `input` with the state `isInline`
+(`decisions.md`, under _"Theme styles"_). Which inputs, and whether it is a prop of the control or a choice of the painter,
 are open.
 
 ### A text field whose painter draws the text, as a checkbox's painter draws the box
@@ -819,7 +780,7 @@ are open.
 painter can fade itself with opacity or a filter and the ring is untouched. A checkbox is the same in another shape:
 the library's `<input>` lies over the painter and draws nothing but the ring, so the painter owns everything visible.
 A text field is the odd one out. Its `<input>` draws the ring **and** the typed text, and the painter sits beside it.
-Nothing the painter sets reaches the text, so today a Skin reaches past the painter into the library's markup
+Nothing the painter sets reaches the text, so today a theme style reaches past the painter into the library's markup
 (`fieldText`, `fieldTextDisabled`) to color and dim it. Anything that fades the text fades the ring with it, which
 a consumer should not have to know.
 
@@ -834,7 +795,7 @@ against the invisible text with a copy beneath it. As a check, each case was als
 which differs in hundreds to thousands of pixels.
 
 - **Exact, pixel for pixel, side to side**, in every single-line case: Latin text with kerning and ligatures, Hebrew,
-  Arabic, an emoji with a skin tone, a combining accent, monospace, right to left, scrolled either way, and text typed
+  Arabic, an emoji with a theme style tone, a combining accent, monospace, right to left, scrolled either way, and text typed
   live past the edge. It takes two things: the copy follows the input's scroll position, and it is cut off at the
   inner edge of the padding, as the input cuts off its own text.
 - **Exact for a text area**, wrapped and scrolled, with no adjustment at all.

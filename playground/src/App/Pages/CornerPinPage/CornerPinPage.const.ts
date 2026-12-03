@@ -7,7 +7,7 @@ export const EXAMPLE_NAMES = {
 
 export const EXAMPLES_ROOT = "/src/App/Pages/CornerPinPage/Examples";
 
-export const FIELD_WIDTH = 110;
+export const FIELD_WIDTH = 120;
 
 export const GRIP_LABELS: Record<QuadCorner, CornerPinAxisLabels> = {
     top_left: { x: "Top left corner, across", y: "Top left corner, down" },

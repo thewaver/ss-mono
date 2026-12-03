@@ -10,7 +10,7 @@ export const EXAMPLE_NAMES = {
 
 export const EXAMPLES_ROOT = "/src/App/Pages/TileBoardPage/Examples";
 
-export const FIELD_WIDTH = 130;
+export const FIELD_WIDTH = 140;
 
 export const STARTING_PIECE: Index2d = { row: 2, col: 2 };
 

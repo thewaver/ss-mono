@@ -1,13 +1,14 @@
 import { style } from "@vanilla-extract/css";
 
-import { skinEntries, skinStates } from "../../Skins/Skin.css";
 import { themeVars } from "../../Theme.css";
+import { themeStyleEntries, themeStyleStates, themeStyleVars } from "../../ThemeStyles/ThemeStyle.css";
+import { TICK_FONT_SIZE } from "../CheckboxContent/CheckboxContent.css";
 
-export const isChecked = style([skinStates.isChecked]);
-export const isMixed = style([skinStates.isMixed]);
+export const isChecked = style([themeStyleStates.isChecked]);
+export const isMixed = style([themeStyleStates.isMixed]);
 
 export const selectGroupContent = style([
-    skinEntries.itemGroupLabel,
+    themeStyleEntries.itemGroupLabel,
     {
         display: "flex",
         alignItems: "center",
@@ -26,23 +27,24 @@ export const selectGroupMark = style({
 });
 
 export const selectGroupMarkBox = style([
-    skinEntries.checkboxBox,
+    themeStyleEntries.checkboxBox,
     {
         display: "flex",
         justifyContent: "center",
         alignItems: "center",
-        width: 16,
-        height: 16,
-        fontSize: themeVars.fontSize.small,
-        transition: `border-color ${themeVars.animation.duration}`,
+        containerType: "size",
+        width: themeStyleVars.size.selectGroup.markBox.width,
+        height: themeStyleVars.size.selectGroup.markBox.height,
+        transition: `border-color ${themeVars.animation.fast}`,
     },
 ]);
 
 export const selectGroupMarkTick = style([
-    skinEntries.checkboxMark,
+    themeStyleEntries.checkboxMark,
     {
+        fontSize: TICK_FONT_SIZE,
         transform: "scale(0)",
-        transition: `transform ${themeVars.animation.duration}`,
+        transition: `transform ${themeVars.animation.move}`,
 
         selectors: {
             [`${selectGroupMark}.${isChecked} &, ${selectGroupMark}.${isMixed} &`]: {
@@ -53,7 +55,7 @@ export const selectGroupMarkTick = style([
 ]);
 
 export const selectGroupBox = style([
-    skinEntries.itemGroup,
+    themeStyleEntries.itemGroup,
     {
         margin: themeVars.spacing.half,
         paddingBottom: themeVars.spacing.half,

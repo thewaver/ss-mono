@@ -1,7 +1,7 @@
 import { style } from "@vanilla-extract/css";
 
-import { skinEntries } from "../../Skins/Skin.css";
 import { themeVars } from "../../Theme.css";
+import { themeStyleEntries } from "../../ThemeStyles/ThemeStyle.css";
 
 const SURFACE_PADDING = 5;
 const SURFACE_BORDER = 2;
@@ -12,7 +12,7 @@ export const isVisible = style({});
 export const isFlipped = style({});
 
 export const popoverSurfaceEmpty = style([
-    skinEntries.placeholder,
+    themeStyleEntries.placeholder,
     {
         padding: themeVars.spacing.full,
         fontSize: themeVars.fontSize.medium,
@@ -21,11 +21,11 @@ export const popoverSurfaceEmpty = style([
 ]);
 
 export const popoverSurface = style([
-    skinEntries.dropdown,
+    themeStyleEntries.dropdown,
     {
         boxSizing: "border-box",
         width: "100%",
-        maxHeight: 220,
+        maxHeight: 240,
         overflowY: "auto",
         padding: SURFACE_PADDING,
         scrollPadding: SURFACE_PADDING,

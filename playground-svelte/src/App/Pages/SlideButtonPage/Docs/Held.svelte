@@ -1,12 +1,14 @@
 <script lang="ts">
     import { Button, SlideButton } from "@thewaver/ss-components-svelte";
     import { CONTROL_GLYPHS } from "@thewaver/ss-playground/App/StyledComponents/ControlButtonContent/ControlButtonContent.const";
-    import { SLIDE_BUTTON_THUMB_SIZE } from "@thewaver/ss-playground/App/StyledComponents/SlideButtonContent/SlideButtonContent.css";
 
+    import { getThemeStyleSizes } from "../../../PageComponents/ThemeStyle/ThemeStyle.context";
     import PageControlRow from "../../../PageComponents/ControlRow/PageControlRow.svelte";
     import PageControlButtonContent from "../../../StyledComponents/ControlButtonContent/ControlButtonContent.svelte";
     import PageSlideButtonContent from "../../../StyledComponents/SlideButtonContent/SlideButtonContent.svelte";
     import { HOLD_ENTER_SPACE_ARM_DESCRIPTION } from "@thewaver/ss-playground/App/Pages/SlideButtonPage/SlideButtonPage.const";
+
+    const themeStyleSizes = $derived.by(getThemeStyleSizes());
 
     let isArmed = $state(false);
 </script>
@@ -15,7 +17,7 @@
     <SlideButton
         ariaDescription={HOLD_ENTER_SPACE_ARM_DESCRIPTION}
         isPressed={isArmed}
-        thumbSize={SLIDE_BUTTON_THUMB_SIZE}
+        thumbSize={themeStyleSizes.slideButton.thumb.width}
         onActivate={() => {
             isArmed = true;
         }}

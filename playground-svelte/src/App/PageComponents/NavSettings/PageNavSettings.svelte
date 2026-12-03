@@ -6,19 +6,19 @@
     import PageExampleKnobsButton from "../ExampleKnobs/PageExampleKnobsButton.svelte";
     import PageSelectField from "../Field/PageSelectField.svelte";
     import PageProp from "../Prop/Prop.svelte";
-    import { getAppliedSkin, revealSkin } from "../Skin/SkinSvelte.const.svelte";
+    import { getAppliedThemeStyle, revealThemeStyle } from "../ThemeStyle/ThemeStyleSvelte.const.svelte";
     import { getAppliedTheme, revealTheme } from "../Theme/ThemeSvelte.const.svelte";
     import {
-        SKIN_FIELD_ID,
-        SKIN_OPTIONS,
+        THEME_STYLE_FIELD_ID,
+        THEME_STYLE_OPTIONS,
         THEME_FIELD_ID,
         THEME_OPTIONS,
         VIEWPORT_ANCHOR_OPTIONS,
     } from "@thewaver/ss-playground/App/PageComponents/NavSettings/NavSettings.const";
-    import { DEFAULT_SKIN } from "@thewaver/ss-playground/App/Skins/Skin.const";
+    import { DEFAULT_THEME_STYLE } from "@thewaver/ss-playground/App/ThemeStyles/ThemeStyle.const";
     import type {
         PageNavSettingsProps,
-        PlaygroundSkin,
+        PlaygroundThemeStyle,
         PlaygroundTheme,
         ViewportAnchor,
     } from "./NavSettingsSvelte.types";
@@ -30,8 +30,8 @@
     const computeThemeLabel = (theme: PlaygroundTheme) =>
         THEME_OPTIONS.find((option) => option.value === theme)?.label ?? theme;
 
-    const computeSkinLabel = (skin: PlaygroundSkin) =>
-        SKIN_OPTIONS.find((option) => option.value === skin)?.label ?? skin;
+    const computeThemeStyleLabel = (themeStyle: PlaygroundThemeStyle) =>
+        THEME_STYLE_OPTIONS.find((option) => option.value === themeStyle)?.label ?? themeStyle;
 
     let {
         showsDescriptionOnly = $bindable(),
@@ -47,9 +47,9 @@
         });
     };
 
-    const pickSkin = (nextSkin: PlaygroundSkin) => {
-        void revealSkin(nextSkin, {
-            origin: document.getElementById(SKIN_FIELD_ID) ?? SHAPE_REVEAL_DEFAULTS.origin,
+    const pickThemeStyle = (nextThemeStyle: PlaygroundThemeStyle) => {
+        void revealThemeStyle(nextThemeStyle, {
+            origin: document.getElementById(THEME_STYLE_FIELD_ID) ?? SHAPE_REVEAL_DEFAULTS.origin,
             durationMs: getPrefersReducedMotion() ? NO_MOTION_DURATION_MS : SHAPE_REVEAL_DEFAULTS.durationMs,
         });
     };
@@ -108,19 +108,19 @@
     </PageProp>
 
     <PageProp
-        itemKey={"skin"}
+        itemKey={"themeStyle"}
         controls={EXAMPLES_ONLY_PROP}
-        label={"Skin"}
-        hint={"How the playground is drawn: the shapes, borders, shadows and fonts its controls are painted with, and where the theme's colors go. The new skin is uncovered by a circle growing from this field."}
-        defaultValue={computeSkinLabel(DEFAULT_SKIN)}
+        label={"Theme style"}
+        hint={"How the playground is drawn: the shapes, borders, shadows and fonts its controls are painted with, and where the theme's colors go. The new theme style is uncovered by a circle growing from this field."}
+        defaultValue={computeThemeStyleLabel(DEFAULT_THEME_STYLE)}
     >
         <PageSelectField
-            id={SKIN_FIELD_ID}
-            value={getAppliedSkin()}
-            values={SKIN_OPTIONS.map((option) => option.value)}
-            computeLabel={computeSkinLabel}
-            ariaLabel={"Skin"}
-            onChange={pickSkin}
+            id={THEME_STYLE_FIELD_ID}
+            value={getAppliedThemeStyle()}
+            values={THEME_STYLE_OPTIONS.map((option) => option.value)}
+            computeLabel={computeThemeStyleLabel}
+            ariaLabel={"Theme style"}
+            onChange={pickThemeStyle}
         />
     </PageProp>
 {/snippet}

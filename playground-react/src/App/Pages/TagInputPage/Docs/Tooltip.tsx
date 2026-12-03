@@ -8,10 +8,10 @@ import {
 } from "@thewaver/ss-playground/App/Pages/TagInputPage/TagInputPage.const";
 import {
     FIELD_GAP,
-    FIELD_HEIGHT,
     FIELD_PADDING,
 } from "@thewaver/ss-playground/App/StyledComponents/TextFieldContent/TextFieldContent.css";
 
+import { useThemeStyleSizes } from "../../../PageComponents/ThemeStyle/ThemeStyle.context";
 import {
     PageTagContent,
     PageTagInputContent,
@@ -23,6 +23,8 @@ import type { TagInputTooltipDocsExampleProps } from "../TagInputPageReact.types
 type Props = TagInputTooltipDocsExampleProps;
 
 export const TooltipDocsExample = (props: Props) => {
+    const themeStyleSizes = useThemeStyleSizes();
+
     const valueState = useState(STARTING_TAGS);
 
     return (
@@ -31,7 +33,7 @@ export const TooltipDocsExample = (props: Props) => {
             ariaLabel={DISABLED_BUT_REACHABLE_TOPICS_LABEL}
             gap={FIELD_GAP}
             padding={FIELD_PADDING}
-            minHeight={FIELD_HEIGHT}
+            minHeight={themeStyleSizes.input.height}
             isDisabled={props.isDisabled}
             isReachableWhenDisabled={props.isReachableWhenDisabled}
             computeTagAriaLabel={computeTagAriaLabel}

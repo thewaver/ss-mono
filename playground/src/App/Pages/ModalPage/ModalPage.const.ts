@@ -9,7 +9,7 @@ export const EXAMPLES_ROOT = "/src/App/Pages/ModalPage/Examples";
 
 export const DOCS_ROOT = "/src/App/Pages/ModalPage/Docs";
 
-export const FIELD_WIDTH = 110;
+export const FIELD_WIDTH = 120;
 
 export const NOTHING_DECIDED = "nothing decided yet";
 

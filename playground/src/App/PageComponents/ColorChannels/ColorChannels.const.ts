@@ -6,9 +6,9 @@ export const RGB_CHANNELS = ["r", "g", "b"] as const;
 
 export const HSL_CHANNELS = ["s", "l"] as const;
 
-export const CHANNEL_FIELD_WIDTH = 76;
+export const CHANNEL_FIELD_WIDTH = 80;
 
-export const HEX_FIELD_WIDTH = 150;
+export const HEX_FIELD_WIDTH = 160;
 
 export const CHANNEL_MAX = 255;
 

@@ -83,7 +83,7 @@ several — **and its heading is added here in the same edit.**
 - `usedBy` is the same map read backwards, and the layer of the consumer decides which list it lands in
 - The Playground's `Abstracts` category
 - Which Abstracts a page's component uses, derived rather than curated
-- The Appearance page: one row per Theme and per Skin, picked like a radio
+- The Appearance page: one row per Theme and per theme style, picked like a radio
 - The gallery page: every page's first example, live, on one page
 
 **[`playground-look.md`](decisions/playground-look.md)**
@@ -91,6 +91,7 @@ several — **and its heading is added here in the same edit.**
 - The Playground's modals all darken the page the same way
 - Playground: `progressTip`, the decoration riding the end of a progress bar's fill
 - The Playground theme is an example, and carries no rationale on purpose
+- The Theme type: what it holds, and what it leaves to the styles
 - The Playground's field look is one surface, and every field-shaped control wears it
 - An example's own controls wear the small control look, not the Button look
 - Text painted on a surface that moves is not selectable
@@ -811,9 +812,9 @@ several — **and its heading is added here in the same edit.**
 
 - `SignalMirror`, and the form wiring finished
 
-**[`Skins.md`](decisions/Skins.md)**
+**[`ThemeStyles.md`](decisions/ThemeStyles.md)**
 
-- Skins
+- Theme styles
 
 **[`SliceAnimation.md`](decisions/SliceAnimation.md)**
 

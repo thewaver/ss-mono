@@ -1,22 +1,21 @@
 import { style } from "@vanilla-extract/css";
 
-import { skinEntries, skinStates } from "../../Skins/Skin.css";
 import { themeVars } from "../../Theme.css";
+import { themeStyleEntries, themeStyleStates, themeStyleVars } from "../../ThemeStyles/ThemeStyle.css";
 import {
     FIELD_BORDER,
     FIELD_FONT_SIZE,
     FIELD_GAP,
-    FIELD_HEIGHT,
     FIELD_PADDING,
     FIELD_WIDTH,
 } from "../TextFieldContent/TextFieldContent.css";
 
-export const isHinted = style([skinStates.isHovered]);
+export const isHinted = style([themeStyleStates.isHovered]);
 export const isDisabled = style({});
 
 export const inlineEditContent = style([
-    skinEntries.input,
-    skinStates.isInline,
+    themeStyleEntries.input,
+    themeStyleStates.isInline,
     {
         boxSizing: "border-box",
         display: "flex",
@@ -24,12 +23,12 @@ export const inlineEditContent = style([
         justifyContent: "space-between",
         gap: FIELD_GAP,
         width: FIELD_WIDTH,
-        height: FIELD_HEIGHT,
+        height: themeStyleVars.size.input.height,
         paddingInline: FIELD_PADDING - FIELD_BORDER,
         fontSize: FIELD_FONT_SIZE,
         textAlign: "start",
         cursor: "text",
-        transition: `border-color ${themeVars.animation.duration}, opacity ${themeVars.animation.duration}`,
+        transition: `border-color ${themeVars.animation.fast}, opacity ${themeVars.animation.fast}`,
 
         selectors: {
             [`&.${isDisabled}`]: {
@@ -49,7 +48,7 @@ export const inlineEditText = style({
 export const inlineEditGlyph = style({
     flexShrink: 0,
     opacity: 0,
-    transition: `opacity ${themeVars.animation.duration}`,
+    transition: `opacity ${themeVars.animation.fast}`,
 
     selectors: {
         [`.${isHinted} &`]: {

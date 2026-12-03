@@ -10,7 +10,7 @@ export const tableOfContentsContent = style({
     paddingInlineStart: themeVars.spacing.full,
     borderInlineStart: `2px solid transparent`,
     opacity: 0.6,
-    transition: `opacity ${themeVars.animation.duration}, border-color ${themeVars.animation.duration}`,
+    transition: `opacity ${themeVars.animation.fast}, border-color ${themeVars.animation.fast}`,
 
     selectors: {
         [`&.${isCurrent}`]: {

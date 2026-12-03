@@ -1,23 +1,22 @@
 import { style } from "@vanilla-extract/css";
 
-import { skinEntries, skinStates } from "../../Skins/Skin.css";
 import { themeVars } from "../../Theme.css";
+import { themeStyleEntries, themeStyleStates } from "../../ThemeStyles/ThemeStyle.css";
 
-export const isCurrent = style([skinStates.isCurrent]);
+export const isCurrent = style([themeStyleStates.isCurrent]);
 export const isHovered = style({});
 export const isDisabled = style({});
 
 export const breadcrumbContent = style([
-    skinEntries.breadcrumb,
+    themeStyleEntries.breadcrumb,
     {
         display: "flex",
         alignItems: "center",
-        height: 32,
-        paddingInline: themeVars.spacing.half,
+        padding: themeVars.spacing.half,
         borderRadius: themeVars.borderRadius.half,
         fontSize: themeVars.fontSize.small,
         whiteSpace: "nowrap",
-        transition: `color ${themeVars.animation.duration}, filter ${themeVars.animation.duration}, opacity ${themeVars.animation.duration}`,
+        transition: `color ${themeVars.animation.fast}, filter ${themeVars.animation.fast}, opacity ${themeVars.animation.fast}`,
 
         selectors: {
             [`&.${isCurrent}`]: {
@@ -36,7 +35,7 @@ export const breadcrumbContent = style([
 ]);
 
 export const breadcrumbSeparator = style([
-    skinEntries.breadcrumbSeparator,
+    themeStyleEntries.breadcrumbSeparator,
     {
         paddingInline: themeVars.spacing.half,
         fontSize: themeVars.fontSize.small,

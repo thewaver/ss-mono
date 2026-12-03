@@ -2,8 +2,8 @@ import { useState } from "react";
 
 import { Range } from "@thewaver/ss-components-react";
 import { DISABLED_BUT_REACHABLE_RANGE_LABEL } from "@thewaver/ss-playground/App/Pages/RangePage/RangePage.const";
-import { RANGE_THUMB_SIZE } from "@thewaver/ss-playground/App/StyledComponents/RangeContent/RangeContent.css";
 
+import { useThemeStyleSizes } from "../../../PageComponents/ThemeStyle/ThemeStyle.context";
 import { PageRangeContent } from "../../../StyledComponents/RangeContent/RangeContent";
 import { PageTooltipContent } from "../../../StyledComponents/TooltipContent/TooltipContent";
 import type { RangeTooltipDocsExampleProps } from "../RangePageReact.types";
@@ -11,6 +11,8 @@ import type { RangeTooltipDocsExampleProps } from "../RangePageReact.types";
 type Props = RangeTooltipDocsExampleProps;
 
 export const TooltipDocsExample = (props: Props) => {
+    const themeStyleSizes = useThemeStyleSizes();
+
     const valueState = useState(75);
 
     return (
@@ -20,7 +22,7 @@ export const TooltipDocsExample = (props: Props) => {
             ariaLabel={DISABLED_BUT_REACHABLE_RANGE_LABEL}
             isDisabled={props.isDisabled}
             isReachableWhenDisabled={props.isReachableWhenDisabled}
-            thumbSize={RANGE_THUMB_SIZE}
+            thumbSize={themeStyleSizes.range.thumb.width}
             renderContent={(renderProps) => <PageRangeContent renderProps={renderProps} />}
             tooltipDefs={{
                 placement: { x: "center", y: "top_out" },

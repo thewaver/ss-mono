@@ -1,9 +1,11 @@
 import { createVar, style } from "@vanilla-extract/css";
 
-import { skinEntries, skinStates } from "../../Skins/Skin.css";
-import { themeVars } from "../../Theme.css";
+import { HUE_THUMB_SIZE } from "./ColorAreaContent.const";
+
+import { FOCUS_RING_WIDTH, themeVars } from "../../Theme.css";
+import { themeStyleEntries, themeStyleStates, themeStyleVars } from "../../ThemeStyles/ThemeStyle.css";
 import { SWATCH_RING_COLOR } from "../ColorInputContent/ColorInputContent.css";
-import { FIELD_HEIGHT, FIELD_PADDING } from "../TextFieldContent/TextFieldContent.css";
+import { FIELD_PADDING } from "../TextFieldContent/TextFieldContent.css";
 
 const CHECKER_BASE_COLOR = "#cccccc";
 
@@ -17,9 +19,9 @@ export const swatchVar = createVar();
 const THUMB_SIZE = 16;
 
 export const isDragging = style({});
-export const isHovered = style([skinStates.isHovered]);
+export const isHovered = style([themeStyleStates.isHovered]);
 export const isFocused = style({});
-export const isDisabled = style([skinStates.isDisabled]);
+export const isDisabled = style([themeStyleStates.isDisabled]);
 
 export const colorAreaSquare = style({
     position: "relative",
@@ -58,13 +60,12 @@ export const colorAreaThumb = style({
             transform: "scale(1.2)",
         },
         [`${colorAreaSquare}.${isFocused} &`]: {
-            outline: `2px solid ${themeVars.color.outline.main}`,
+            outline: `${FOCUS_RING_WIDTH}px solid ${themeVars.color.outline}`,
             outlineOffset: 2,
         },
     },
 });
 
-const HUE_THUMB_SIZE = 18;
 const HUE_TRACK_HEIGHT = 12;
 
 export const hueSlider = style({
@@ -99,7 +100,7 @@ export const hueThumb = style({
 
     selectors: {
         [`&.${isFocused}`]: {
-            outline: `2px solid ${themeVars.color.outline.main}`,
+            outline: `${FOCUS_RING_WIDTH}px solid ${themeVars.color.outline}`,
             outlineOffset: 2,
         },
     },
@@ -115,7 +116,7 @@ export const colorSwatch = style({
 });
 
 export const colorPickerPopup = style([
-    skinEntries.dropdown,
+    themeStyleEntries.dropdown,
     {
         display: "flex",
         flexDirection: "column",
@@ -172,16 +173,16 @@ export const colorPickerRow = style({
 });
 
 export const colorFieldTrigger = style([
-    skinEntries.input,
+    themeStyleEntries.input,
     {
         display: "flex",
         alignItems: "center",
         gap: themeVars.spacing.full,
         width: 180,
-        height: FIELD_HEIGHT,
+        height: themeStyleVars.size.input.height,
         paddingInline: FIELD_PADDING,
         fontVariantNumeric: "tabular-nums",
-        transition: `filter ${themeVars.animation.duration}, border-color ${themeVars.animation.duration}`,
+        transition: `filter ${themeVars.animation.fast}, border-color ${themeVars.animation.fast}`,
     },
 ]);
 

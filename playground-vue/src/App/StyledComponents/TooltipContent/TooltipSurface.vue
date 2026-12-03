@@ -35,7 +35,7 @@ watchPostEffect((onCleanup) => {
     );
 });
 
-const skin = computed(() => {
+const themeStyle = computed(() => {
     const probe = probeRef.value;
     const size = probeSize.value;
 
@@ -48,12 +48,14 @@ const skin = computed(() => {
     return { converted: SVGStyleDefsVueUtils.computeDefsFromStyle(style, size, id), textColor: style.color };
 });
 
-const fillGeom = computed(() => fitFillGeomToArrow(skin.value?.converted.fillGeom ?? [], props.hasArrow ?? false));
+const fillGeom = computed(() =>
+    fitFillGeomToArrow(themeStyle.value?.converted.fillGeom ?? [], props.hasArrow ?? false),
+);
 
-const computePoints = (size: Size2d) => props.computeGeometry(size, toTooltipBodyStyle(skin.value?.converted));
+const computePoints = (size: Size2d) => props.computeGeometry(size, toTooltipBodyStyle(themeStyle.value?.converted));
 
 const backdropStyle = computed(() => {
-    const backdropFilter = skin.value?.converted.backdropFilter;
+    const backdropFilter = themeStyle.value?.converted.backdropFilter;
     const box = computeTooltipBackdropBox(contourPath.value);
 
     if (!backdropFilter || !box) return undefined;
@@ -72,10 +74,10 @@ const onContourChange = (contour: ShapeContour) => {
     contourPath.value = contour.path;
 };
 
-const computeFillDefs = () => skin.value?.converted.fillDefs ?? [];
+const computeFillDefs = () => themeStyle.value?.converted.fillDefs ?? [];
 
 const computeStrokeDefs = computed(() => {
-    const strokeDefs = skin.value?.converted.strokeDefs ?? [];
+    const strokeDefs = themeStyle.value?.converted.strokeDefs ?? [];
 
     return strokeDefs.length > 0 ? () => strokeDefs : undefined;
 });
@@ -83,7 +85,7 @@ const computeStrokeDefs = computed(() => {
 
 <template>
     <div :class="[styles.tooltipFrame, layerClass]">
-        <div ref="probeRef" :class="styles.tooltipSkinProbe" aria-hidden="true" />
+        <div ref="probeRef" :class="styles.tooltipThemeStyleProbe" aria-hidden="true" />
 
         <div
             v-if="backdropStyle"
@@ -101,7 +103,7 @@ const computeStrokeDefs = computed(() => {
                 :compute-stroke-defs="computeStrokeDefs"
             >
                 <template #renderChildren>
-                    <div :class="styles.tooltipText" :style="{ color: skin?.textColor }"><slot /></div>
+                    <div :class="styles.tooltipText" :style="{ color: themeStyle?.textColor }"><slot /></div>
                 </template>
             </Shape>
         </div>

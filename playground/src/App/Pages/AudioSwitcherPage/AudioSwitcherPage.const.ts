@@ -9,7 +9,7 @@ export const TRACKS = [
 export const TRACK_NAMES = TRACKS.map((track) => track.name);
 
 export const PERCENT = 100;
-export const FIELD_WIDTH = 150;
+export const FIELD_WIDTH = 160;
 
 export const EXAMPLE_NAMES = {
     default: "Crossfading between two loops",

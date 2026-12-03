@@ -1,27 +1,25 @@
 import { style } from "@vanilla-extract/css";
 
-import { skinEntries, skinStates } from "../../Skins/Skin.css";
 import { themeVars } from "../../Theme.css";
+import { themeStyleEntries, themeStyleStates, themeStyleVars } from "../../ThemeStyles/ThemeStyle.css";
 
-const TOGGLE_WIDTH = 56;
-const TOGGLE_HEIGHT = 32;
-const TOGGLE_BORDER = 2;
-const HANDLE_GAP = 4;
-const HANDLE_SIZE = TOGGLE_HEIGHT - 2 * (TOGGLE_BORDER + HANDLE_GAP);
-const HALF_SIZE = HANDLE_SIZE * 0.5;
-const HALF_TRAVEL = (TOGGLE_WIDTH - TOGGLE_HEIGHT) * 0.5;
+const WIDTH = themeStyleVars.size.toggle.thumb.width;
+const HEIGHT = themeStyleVars.size.toggle.thumb.height;
+const HALF_WIDTH = `${WIDTH} * 0.5`;
+const HALF_HEIGHT = `${HEIGHT} * 0.5`;
+const END_GAP = `max(0px, 50cqh - ${HALF_HEIGHT})`;
 
-export const isChecked = style([skinStates.isChecked]);
-export const isMixed = style([skinStates.isMixed]);
+export const isChecked = style([themeStyleStates.isChecked]);
+export const isMixed = style([themeStyleStates.isMixed]);
 export const isHovered = style({});
 export const isDisabled = style({});
-export const hasError = style([skinStates.hasError]);
+export const hasError = style([themeStyleStates.hasError]);
 
 export const toggleContent = style({
     display: "flex",
     alignItems: "center",
     gap: themeVars.spacing.full,
-    transition: `filter ${themeVars.animation.duration}, opacity ${themeVars.animation.duration}`,
+    transition: `filter ${themeVars.animation.fast}, opacity ${themeVars.animation.fast}`,
 
     selectors: {
         [`&.${isHovered}`]: {
@@ -35,32 +33,33 @@ export const toggleContent = style({
 });
 
 export const toggleTrack = style([
-    skinEntries.toggleTrack,
+    themeStyleEntries.toggleTrack,
     {
         position: "relative",
         flexShrink: 0,
-        width: TOGGLE_WIDTH,
-        height: TOGGLE_HEIGHT,
-        transition: `border-color ${themeVars.animation.duration}`,
+        width: themeStyleVars.size.toggle.track.width,
+        height: themeStyleVars.size.toggle.track.height,
+        containerType: "size",
+        transition: `border-color ${themeVars.animation.fast}`,
     },
 ]);
 
 export const toggleThumb = style([
-    skinEntries.toggleThumb,
+    themeStyleEntries.toggleThumb,
     {
         position: "absolute",
-        top: `calc(50% - ${HALF_SIZE}px)`,
-        insetInlineStart: `calc(50% - ${HALF_SIZE + HALF_TRAVEL}px)`,
-        width: HANDLE_SIZE,
-        height: HANDLE_SIZE,
-        transition: `inset-inline-start ${themeVars.animation.duration}, background-color ${themeVars.animation.duration}`,
+        top: `calc(50% - ${HALF_HEIGHT})`,
+        insetInlineStart: END_GAP,
+        width: WIDTH,
+        height: HEIGHT,
+        transition: `inset-inline-start ${themeVars.animation.move}, background-color ${themeVars.animation.fast}`,
 
         selectors: {
             [`${toggleContent}.${isMixed} &`]: {
-                insetInlineStart: `calc(50% - ${HALF_SIZE}px)`,
+                insetInlineStart: `calc(50% - ${HALF_WIDTH})`,
             },
             [`${toggleContent}.${isChecked} &`]: {
-                insetInlineStart: `calc(50% - ${HALF_SIZE - HALF_TRAVEL}px)`,
+                insetInlineStart: `calc(100% - ${WIDTH} - ${END_GAP})`,
             },
         },
     },

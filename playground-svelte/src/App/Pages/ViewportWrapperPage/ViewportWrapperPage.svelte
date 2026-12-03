@@ -6,8 +6,8 @@
     import { Button, Range, Select, ToastUtils, Toasts, ViewportWrapper } from "@thewaver/ss-components-svelte";
     import { ViewportWrapperKnobs } from "@thewaver/ss-playground/App/Knobs/ViewportWrappers.const";
     import * as styles from "@thewaver/ss-playground/App/Pages/ViewportWrapperPage/ViewportWrapperPage.css";
-    import { RANGE_THUMB_SIZE } from "@thewaver/ss-playground/App/StyledComponents/RangeContent/RangeContent.css";
 
+    import { getThemeStyleSizes } from "../../PageComponents/ThemeStyle/ThemeStyle.context";
     import PageVariants from "../../PageComponents/Variants/Variants.svelte";
     import type { VariantDefs } from "../../PageComponents/Variants/Variants.types";
     import PageButtonContent from "../../StyledComponents/ButtonContent/ButtonContent.svelte";
@@ -49,6 +49,8 @@
         offset: { x: 0, y: 10 },
         renderContent: roamingTooltip,
     };
+
+    const themeStyleSizes = $derived.by(getThemeStyleSizes());
 
     let roamerX = $state(ViewportWrapperKnobs.STARTING_ROAMER_X);
     let roamerY = $state(ViewportWrapperKnobs.STARTING_ROAMER_Y);
@@ -110,7 +112,7 @@
                 bind:value={roamerX}
                 id={"roamerX"}
                 ariaLabel={"Horizontal position"}
-                thumbSize={RANGE_THUMB_SIZE}
+                thumbSize={themeStyleSizes.range.thumb.width}
             >
                 {#snippet renderContent(renderProps)}
                     <PageRangeContent {renderProps} />
@@ -122,7 +124,7 @@
                 bind:value={roamerY}
                 id={"roamerY"}
                 ariaLabel={"Vertical position"}
-                thumbSize={RANGE_THUMB_SIZE}
+                thumbSize={themeStyleSizes.range.thumb.width}
             >
                 {#snippet renderContent(renderProps)}
                     <PageRangeContent {renderProps} />
@@ -137,7 +139,7 @@
                 min={ViewportWrapperKnobs.SCALE_MIN}
                 max={ViewportWrapperKnobs.SCALE_MAX}
                 step={ViewportWrapperKnobs.SCALE_STEP}
-                thumbSize={RANGE_THUMB_SIZE}
+                thumbSize={themeStyleSizes.range.thumb.width}
             >
                 {#snippet renderContent(renderProps)}
                     <PageRangeContent {renderProps} />

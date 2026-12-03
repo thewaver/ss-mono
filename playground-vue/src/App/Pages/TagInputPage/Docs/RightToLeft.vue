@@ -9,13 +9,15 @@ import {
 } from "@thewaver/ss-playground/App/Pages/TagInputPage/TagInputPage.const";
 import {
     FIELD_GAP,
-    FIELD_HEIGHT,
     FIELD_PADDING,
 } from "@thewaver/ss-playground/App/StyledComponents/TextFieldContent/TextFieldContent.css";
 
+import { useThemeStyleSizes } from "../../../PageComponents/ThemeStyle/ThemeStyle.context";
 import PageTagContent from "../../../StyledComponents/TagInputContent/PageTagContent.vue";
 import PageTagInputContent from "../../../StyledComponents/TagInputContent/PageTagInputContent.vue";
 import PageTagInputPlaceholder from "../../../StyledComponents/TagInputContent/PageTagInputPlaceholder.vue";
+
+const themeStyleSizes = useThemeStyleSizes();
 
 const value = shallowRef(STARTING_TAGS);
 </script>
@@ -27,7 +29,7 @@ const value = shallowRef(STARTING_TAGS);
             :ariaLabel="TOPICS_RIGHT_LEFT_BOX_LABEL"
             :gap="FIELD_GAP"
             :padding="FIELD_PADDING"
-            :min-height="FIELD_HEIGHT"
+            :min-height="themeStyleSizes.input.height"
             :compute-tag-aria-label="computeTagAriaLabel"
         >
             <template #renderContent="flags">

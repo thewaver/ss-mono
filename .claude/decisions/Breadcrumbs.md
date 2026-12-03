@@ -40,3 +40,7 @@ now derives the trail from the pressed crumb's index, and the panel's `Reset` is
 
 **Not built:** collapsing a long trail behind an overflow menu. It needs a decision about where the hidden
 crumbs go, and nothing has asked.
+
+- **A trail link is sized by its padding, not a fixed height** — the user's pick over a 24px floor. With the small
+  font and `spacing.half` on every side it is about 29px tall, above WCAG 2.5.8's 24px; a theme that shrinks the small
+  font far enough would take it under.

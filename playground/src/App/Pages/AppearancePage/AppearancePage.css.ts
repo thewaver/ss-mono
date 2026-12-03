@@ -1,13 +1,13 @@
 import { globalStyle, style, styleVariants } from "@vanilla-extract/css";
 
-import { SKIN_COLUMN_MIN_WIDTH, THEME_SWATCH_FAMILIES } from "./AppearancePage.const";
+import { THEME_STYLE_COLUMN_MIN_WIDTH, THEME_SWATCH_FAMILIES } from "./AppearancePage.const";
 import type { ThemeSwatchFamily, ThemeSwatchShade } from "./AppearancePage.types";
 
 import { layoutVars } from "../../Layout.css";
 import { exampleContainer } from "../../PageComponents/Examples/Examples.css";
-import { skinBoundary, skinEntries } from "../../Skins/Skin.css";
 import { colorInputSwatch } from "../../StyledComponents/ColorInputContent/ColorInputContent.css";
 import { themeVars } from "../../Theme.css";
+import { themeStyleBoundary, themeStyleEntries } from "../../ThemeStyles/ThemeStyle.css";
 
 export const appearancePage = style({
     display: "flex",
@@ -74,12 +74,12 @@ export const themeSwatches = Object.fromEntries(
     ]),
 ) as Record<ThemeSwatchFamily, Record<ThemeSwatchShade, string>>;
 
-export const skinRow = style([skinEntries.pageContainer, { overflow: "hidden" }]);
+export const themeStyleRow = style([themeStyleEntries.pageContainer, { overflow: "hidden" }]);
 
-export const skinSampleBoundary = style([skinBoundary, { isolation: "isolate" }]);
+export const themeStyleSampleBoundary = style([themeStyleBoundary, { isolation: "isolate" }]);
 
-export const skinSamples = style([
-    skinEntries.pageBackground,
+export const themeStyleSamples = style([
+    themeStyleEntries.body,
     {
         display: "flex",
         flexDirection: "column",
@@ -88,22 +88,22 @@ export const skinSamples = style([
     },
 ]);
 
-export const skinColumns = style({
+export const themeStyleColumns = style({
     display: "grid",
-    gridTemplateColumns: `repeat(auto-fill, minmax(${SKIN_COLUMN_MIN_WIDTH}px, 1fr))`,
+    gridTemplateColumns: `repeat(auto-fill, minmax(${THEME_STYLE_COLUMN_MIN_WIDTH}px, 1fr))`,
     gap: themeVars.spacing.double,
 });
 
-export const skinColumn = style([exampleContainer, { alignItems: "start", gap: themeVars.spacing.full }]);
+export const themeStyleColumn = style([exampleContainer, { alignItems: "start", gap: themeVars.spacing.full }]);
 
-export const skinWideColumn = style({ gridColumn: "span 2" });
+export const themeStyleWideColumn = style({ gridColumn: "span 2" });
 
-export const skinColumnName = style({
+export const themeStyleColumnName = style({
     fontSize: themeVars.fontSize.small,
     opacity: 0.75,
 });
 
-export const skinStateGrid = style({
+export const themeStyleStateGrid = style({
     display: "grid",
     gridTemplateColumns: "repeat(2, auto)",
     width: "100%",
@@ -111,33 +111,33 @@ export const skinStateGrid = style({
     gap: themeVars.spacing.full,
 });
 
-export const skinFittedStateGrid = style({ justifyContent: "start" });
+export const themeStyleFittedStateGrid = style({ justifyContent: "start" });
 
-export const skinBarStack = style({
+export const themeStyleBarStack = style({
     display: "flex",
     flexDirection: "column",
     gap: themeVars.spacing.full,
     width: "100%",
 });
 
-export const skinBarCell = style({
+export const themeStyleBarCell = style({
     display: "flex",
     flexDirection: "column",
     gap: themeVars.spacing.half,
     width: "100%",
 });
 
-export const skinBarCaption = style({
+export const themeStyleBarCaption = style({
     fontSize: themeVars.fontSize.xSmall,
     opacity: 0.75,
 });
 
-export const skinHoveredOption = style({
+export const themeStyleHoveredOption = style({
     position: "relative",
     isolation: "isolate",
 });
 
-export const skinHoveredFloater = style({
+export const themeStyleHoveredFloater = style({
     position: "absolute",
     inset: 0,
     zIndex: -1,
@@ -145,16 +145,16 @@ export const skinHoveredFloater = style({
     pointerEvents: "none",
 });
 
-export const skinPanel = style([
-    skinEntries.panel,
+export const themeStylePanel = style([
+    themeStyleEntries.panel,
     {
         padding: themeVars.spacing.full,
         fontSize: themeVars.fontSize.small,
     },
 ]);
 
-export const skinDropZoneSample = style([
-    skinEntries.dropZone,
+export const themeStyleDropZoneSample = style([
+    themeStyleEntries.dropZone,
     {
         display: "flex",
         flexDirection: "column",
@@ -166,12 +166,12 @@ export const skinDropZoneSample = style([
     },
 ]);
 
-export const skinTooltipSample = style({
+export const themeStyleTooltipSample = style({
     alignSelf: "center",
     paddingBlockEnd: themeVars.spacing.double,
 });
 
-export const skinWideSample = style({
+export const themeStyleWideSample = style({
     display: "flex",
     flexDirection: "column",
     gap: themeVars.spacing.full,

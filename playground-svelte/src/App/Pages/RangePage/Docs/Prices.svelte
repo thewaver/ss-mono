@@ -1,9 +1,9 @@
 <script lang="ts">
     import { Range } from "@thewaver/ss-components-svelte";
     import * as exampleStyles from "@thewaver/ss-playground/App/PageComponents/Examples/Examples.css";
-    import { RANGE_THUMB_SIZE } from "@thewaver/ss-playground/App/StyledComponents/RangeContent/RangeContent.css";
     import type { Span } from "@thewaver/ss-utils";
 
+    import { getThemeStyleSizes } from "../../../PageComponents/ThemeStyle/ThemeStyle.context";
     import PageRangeContent from "../../../StyledComponents/RangeContent/RangeContent.svelte";
 
     const MIN = 0;
@@ -11,6 +11,8 @@
     const STEP = 10;
 
     const PRICE_FORMAT = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
+
+    const themeStyleSizes = $derived.by(getThemeStyleSizes());
 
     let range = $state<Span>({ start: 100, end: 350 });
     let settled = $state<number[]>();
@@ -24,7 +26,7 @@
     min={MIN}
     max={MAX}
     step={STEP}
-    thumbSize={RANGE_THUMB_SIZE}
+    thumbSize={themeStyleSizes.range.thumb.width}
     computeValueText={(value) => PRICE_FORMAT.format(value)}
     onChangeEnd={(values) => {
         settled = values;

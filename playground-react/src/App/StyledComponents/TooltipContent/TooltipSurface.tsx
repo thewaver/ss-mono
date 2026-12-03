@@ -32,7 +32,7 @@ export const PageTooltipSurface = (props: PropsWithChildren<TooltipSurfaceProps>
         return ElementObserverUtils.observeBorderBoxSize(probe, setProbeSize);
     }, []);
 
-    const skin = useMemo(() => {
+    const themeStyle = useMemo(() => {
         const probe = probeRef.current;
 
         if (!probe || probeSize.width <= 0 || probeSize.height <= 0) return undefined;
@@ -45,12 +45,12 @@ export const PageTooltipSurface = (props: PropsWithChildren<TooltipSurfaceProps>
         };
     }, [probeSize, id, themeClass]);
 
-    const converted = skin?.converted;
+    const converted = themeStyle?.converted;
     const backdropBox = useMemo(() => computeTooltipBackdropBox(contourPath), [contourPath]);
 
     return (
         <div className={[styles.tooltipFrame, layerClass].join(" ")}>
-            <div ref={probeRef} className={styles.tooltipSkinProbe} aria-hidden="true" />
+            <div ref={probeRef} className={styles.tooltipThemeStyleProbe} aria-hidden="true" />
 
             {converted?.backdropFilter && backdropBox && (
                 <div
@@ -75,7 +75,7 @@ export const PageTooltipSurface = (props: PropsWithChildren<TooltipSurfaceProps>
                     computeFillDefs={() => converted?.fillDefs ?? []}
                     computeStrokeDefs={converted?.strokeDefs.length ? () => converted.strokeDefs : undefined}
                     renderChildren={() => (
-                        <div className={styles.tooltipText} style={{ color: skin?.textColor }}>
+                        <div className={styles.tooltipText} style={{ color: themeStyle?.textColor }}>
                             {props.children}
                         </div>
                     )}

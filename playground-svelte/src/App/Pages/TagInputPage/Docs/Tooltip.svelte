@@ -5,10 +5,10 @@
     import { STARTING_TAGS, DISABLED_BUT_REACHABLE_TOPICS_LABEL } from "@thewaver/ss-playground/App/Pages/TagInputPage/TagInputPage.const";
     import {
         FIELD_GAP,
-        FIELD_HEIGHT,
         FIELD_PADDING,
     } from "@thewaver/ss-playground/App/StyledComponents/TextFieldContent/TextFieldContent.css";
 
+    import { getThemeStyleSizes } from "../../../PageComponents/ThemeStyle/ThemeStyle.context";
     import PageTagContent from "../../../StyledComponents/TagInputContent/PageTagContent.svelte";
     import PageTagInputContent from "../../../StyledComponents/TagInputContent/PageTagInputContent.svelte";
     import PageTagInputPlaceholder from "../../../StyledComponents/TagInputContent/PageTagInputPlaceholder.svelte";
@@ -19,6 +19,8 @@
 
     let props: Props = $props();
 
+    const themeStyleSizes = $derived.by(getThemeStyleSizes());
+
     let value = $state.raw(STARTING_TAGS);
 </script>
 
@@ -27,7 +29,7 @@
     ariaLabel={DISABLED_BUT_REACHABLE_TOPICS_LABEL}
     gap={FIELD_GAP}
     padding={FIELD_PADDING}
-    minHeight={FIELD_HEIGHT}
+    minHeight={themeStyleSizes.input.height}
     isDisabled={props.isDisabled}
     isReachableWhenDisabled={props.isReachableWhenDisabled}
     computeTagAriaLabel={computeTagAriaLabel}

@@ -1,16 +1,16 @@
 import { style } from "@vanilla-extract/css";
 
-import { skinEntries, skinStates } from "../../Skins/Skin.css";
 import { themeVars } from "../../Theme.css";
+import { themeStyleEntries, themeStyleStates } from "../../ThemeStyles/ThemeStyle.css";
 
-export const isChecked = style([skinStates.isSelected]);
-export const isHovered = style([skinStates.isHovered]);
-export const isDisabled = style([skinStates.isDisabled]);
+export const isChecked = style([themeStyleStates.isSelected]);
+export const isHovered = style([themeStyleStates.isHovered]);
+export const isDisabled = style([themeStyleStates.isDisabled]);
 export const hasError = style({});
 export const isVisible = style({});
 
 export const segmentGroup = style([
-    skinEntries.tabsTrack,
+    themeStyleEntries.tabsTrack,
     {
         width: "fit-content",
         padding: themeVars.spacing.half,
@@ -18,15 +18,15 @@ export const segmentGroup = style([
 ]);
 
 export const segmentContent = style([
-    skinEntries.tabsItemBase,
-    skinStates.hasSelectionFloater,
+    themeStyleEntries.tabsItemBase,
+    themeStyleStates.hasSelectionFloater,
     {
         display: "flex",
         justifyContent: "center",
         alignItems: "center",
         height: 40,
         paddingInline: themeVars.spacing.double,
-        transition: `color ${themeVars.animation.duration}, filter ${themeVars.animation.duration}, opacity ${themeVars.animation.duration}`,
+        transition: `color ${themeVars.animation.fast}, filter ${themeVars.animation.fast}, opacity ${themeVars.animation.fast}`,
 
         selectors: {
             [`&.${hasError}`]: {
@@ -37,7 +37,7 @@ export const segmentContent = style([
 ]);
 
 export const segmentFloater = style([
-    skinEntries.tabsItemSelectionFloater,
+    themeStyleEntries.tabsItemSelectionFloater,
     {
         opacity: 0,
         transitionProperty: "opacity",

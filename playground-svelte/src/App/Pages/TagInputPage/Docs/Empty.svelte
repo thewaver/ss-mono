@@ -3,13 +3,15 @@
     import { computeTagAriaLabel } from "@thewaver/ss-playground/App/PageComponents/Announcements/Announcements.const";
     import {
         FIELD_GAP,
-        FIELD_HEIGHT,
         FIELD_PADDING,
     } from "@thewaver/ss-playground/App/StyledComponents/TextFieldContent/TextFieldContent.css";
 
+    import { getThemeStyleSizes } from "../../../PageComponents/ThemeStyle/ThemeStyle.context";
     import PageTagContent from "../../../StyledComponents/TagInputContent/PageTagContent.svelte";
     import PageTagInputContent from "../../../StyledComponents/TagInputContent/PageTagInputContent.svelte";
     import PageTagInputPlaceholder from "../../../StyledComponents/TagInputContent/PageTagInputPlaceholder.svelte";
+
+    const themeStyleSizes = $derived.by(getThemeStyleSizes());
 
     let value = $state.raw<string[]>([]);
 </script>
@@ -19,7 +21,7 @@
     ariaLabel={"New topics"}
     gap={FIELD_GAP}
     padding={FIELD_PADDING}
-    minHeight={FIELD_HEIGHT}
+    minHeight={themeStyleSizes.input.height}
     computeTagAriaLabel={computeTagAriaLabel}
 >
     {#snippet renderContent(flags)}

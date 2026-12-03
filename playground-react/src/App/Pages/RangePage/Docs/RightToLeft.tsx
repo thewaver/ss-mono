@@ -2,12 +2,14 @@ import { useState } from "react";
 
 import { Range } from "@thewaver/ss-components-react";
 import * as exampleStyles from "@thewaver/ss-playground/App/PageComponents/Examples/Examples.css";
-import { RANGE_THUMB_SIZE } from "@thewaver/ss-playground/App/StyledComponents/RangeContent/RangeContent.css";
 import type { Span } from "@thewaver/ss-utils";
 
+import { useThemeStyleSizes } from "../../../PageComponents/ThemeStyle/ThemeStyle.context";
 import { PageRangeContent } from "../../../StyledComponents/RangeContent/RangeContent";
 
 export const RightToLeftDocsExample = () => {
+    const themeStyleSizes = useThemeStyleSizes();
+
     const rangeState = useState<Span>({ start: 20, end: 80 });
 
     return (
@@ -18,7 +20,7 @@ export const RightToLeftDocsExample = () => {
                     id={"rightToLeft"}
                     ariaLabel={"Price range"}
                     thumbLabels={["Lowest price", "Highest price"]}
-                    thumbSize={RANGE_THUMB_SIZE}
+                    thumbSize={themeStyleSizes.range.thumb.width}
                     renderContent={(renderProps) => <PageRangeContent renderProps={renderProps} />}
                 />
             </div>

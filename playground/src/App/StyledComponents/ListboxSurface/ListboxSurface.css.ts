@@ -1,14 +1,14 @@
 import { style } from "@vanilla-extract/css";
 
-import { skinEntries } from "../../Skins/Skin.css";
 import { themeVars } from "../../Theme.css";
+import { themeStyleEntries } from "../../ThemeStyles/ThemeStyle.css";
 
 export const listboxSurface = style([
-    skinEntries.dropdown,
+    themeStyleEntries.dropdown,
     {
         boxSizing: "border-box",
         width: 240,
-        maxHeight: 220,
+        maxHeight: 240,
         overflowY: "auto",
         padding: themeVars.spacing.half,
     },

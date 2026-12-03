@@ -1,16 +1,16 @@
 import { style } from "@vanilla-extract/css";
 
-import { skinEntries, skinStates } from "../../Skins/Skin.css";
 import { themeVars } from "../../Theme.css";
+import { themeStyleEntries, themeStyleStates, themeStyleVars } from "../../ThemeStyles/ThemeStyle.css";
 
-const OPTION_WIDTH = 52;
-const OPTION_HEIGHT = 34;
-const COLUMN_HEIGHT = OPTION_HEIGHT * 5;
+const OPTION_WIDTH = themeStyleVars.size.clock.option.width;
+const OPTION_HEIGHT = themeStyleVars.size.clock.option.height;
+const COLUMN_HEIGHT = `calc(${OPTION_HEIGHT} * 5)`;
 
-export const isSelected = style([skinStates.isSelected]);
+export const isSelected = style([themeStyleStates.isSelected]);
 export const isNow = style({});
-export const isHovered = style([skinStates.isHovered]);
-export const isDisabled = style([skinStates.isDisabled]);
+export const isHovered = style([themeStyleStates.isHovered]);
+export const isDisabled = style([themeStyleStates.isDisabled]);
 
 const clockOptionBase = style({
     display: "flex",
@@ -20,7 +20,7 @@ const clockOptionBase = style({
     height: OPTION_HEIGHT,
     fontSize: themeVars.fontSize.small,
     fontVariantNumeric: "tabular-nums",
-    transition: `background-color ${themeVars.animation.duration}, color ${themeVars.animation.duration}, filter ${themeVars.animation.duration}, opacity ${themeVars.animation.duration}`,
+    transition: `background-color ${themeVars.animation.fast}, color ${themeVars.animation.fast}, filter ${themeVars.animation.fast}, opacity ${themeVars.animation.fast}`,
 
     selectors: {
         [`&.${isNow}`]: {
@@ -30,7 +30,7 @@ const clockOptionBase = style({
     },
 });
 
-export const clockOption = style([skinEntries.itemBase, clockOptionBase]);
+export const clockOption = style([themeStyleEntries.itemBase, clockOptionBase]);
 
 export const clockUnit = style({
     display: "flex",
@@ -52,7 +52,7 @@ export const clockColumn = style({
 });
 
 export const clockFrame = style([
-    skinEntries.dropdown,
+    themeStyleEntries.dropdown,
     {
         display: "flex",
         flexDirection: "column",

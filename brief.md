@@ -59,7 +59,6 @@ They cluster, and no single item owns them.
 | 14  | **Solid 2**                                      | Waiting on TypeScript 7.1, done with it. A consumer on Solid 2 cannot install the Solid package cleanly               |
 | 15  | **TypeScript 7**                                 | Waiting on 7.1, since 7.0 broke some tools                                                                            |
 | 16  | **Joining scripts in the letter-by-letter text** | Decided, not yet built. Arabic and other joining scripts animate unjoined in ScrambleText, Typewriter and PaintedText |
-| 18  | **The painted set's Theme type**                 | Open, waiting on the user. Mixed color formats, a hidden `secondary`, no fonts, ring width, control size or durations |
 
 ## Waiting on browser support
 
