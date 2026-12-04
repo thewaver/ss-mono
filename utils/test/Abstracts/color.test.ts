@@ -419,6 +419,88 @@ describe("Color.Hexa.interpolate", () => {
     });
 });
 
+describe("Color.RGB.toLab", () => {
+    it("puts white at the top and black at the bottom, both without color", () => {
+        const white = Color.RGB.toLab(Color.Hex.toRgb(WHITE));
+        const black = Color.RGB.toLab(Color.Hex.toRgb(BLACK));
+
+        expect(white.l).toBeCloseTo(100, 3);
+        expect(white.a).toBeCloseTo(0, 3);
+        expect(white.b).toBeCloseTo(0, 3);
+        expect(black).toEqual({ l: 0, a: 0, b: 0 });
+    });
+
+    it("leaves a gray without color", () => {
+        const grey = Color.RGB.toLab(Color.Hex.toRgb(GREY));
+
+        expect(grey.a).toBeCloseTo(0, 3);
+        expect(grey.b).toBeCloseTo(0, 3);
+    });
+
+    it("points red, green and blue along the axes CSS documents", () => {
+        const red = Color.RGB.toLab(Color.Hex.toRgb(RED));
+        const green = Color.RGB.toLab(Color.Hex.toRgb(GREEN));
+        const blue = Color.RGB.toLab(Color.Hex.toRgb(BLUE));
+
+        expect(red.a).toBeGreaterThan(0);
+        expect(green.a).toBeLessThan(0);
+        expect(blue.b).toBeLessThan(0);
+    });
+
+    // Within a tenth rather than exactly: getPerceivedLightness weighs the channels with WCAG's four-decimal
+    // luminance coefficients, while toLab uses the seven-decimal sRGB matrix, and green differs by about 0.008.
+    it("agrees with Color.getPerceivedLightness on lightness", () => {
+        for (const hex of [RED, GREEN, BLUE, GREY, CYAN, NAVY]) {
+            expect(Color.RGB.toLab(Color.Hex.toRgb(hex)).l).toBeCloseTo(Color.getPerceivedLightness(hex) ?? NaN, 1);
+        }
+    });
+});
+
+describe("Color.Lab.toRgb", () => {
+    it("returns every sampled color to the channels it came from", () => {
+        for (const hue of HUES) {
+            for (const saturation of SATURATIONS) {
+                for (const lightness of [0, 10, 35, 50, 80, 100]) {
+                    const rgb = round(Color.HSL.toRgb({ h: hue, s: saturation, l: lightness }));
+
+                    expect(round(Color.Lab.toRgb(Color.RGB.toLab(rgb)))).toEqual(rgb);
+                }
+            }
+        }
+    });
+
+    it("clamps a color the screen cannot show into the channel range", () => {
+        const rgb = Color.Lab.toRgb({ l: 50, a: 200, b: -200 });
+
+        for (const channel of [rgb.r, rgb.g, rgb.b]) {
+            expect(channel).toBeGreaterThanOrEqual(0);
+            expect(channel).toBeLessThanOrEqual(255);
+        }
+    });
+});
+
+describe("Color.Lab.interpolate", () => {
+    const white = Color.RGB.toLab(Color.Hex.toRgb(WHITE));
+    const black = Color.RGB.toLab(Color.Hex.toRgb(BLACK));
+
+    it("sits halfway in lightness at half", () => {
+        expect(Color.Lab.interpolate(black, white, 0.5).l).toBeCloseTo(white.l * 0.5);
+    });
+
+    it("clamps a ratio outside the range instead of extrapolating", () => {
+        expect(Color.Lab.interpolate(black, white, -1)).toEqual(Color.Lab.interpolate(black, white, 0));
+        expect(Color.Lab.interpolate(black, white, 2)).toEqual(Color.Lab.interpolate(black, white, 1));
+    });
+});
+
+describe("Color.Lab.toCss", () => {
+    it("writes lab() with two decimals and clamps the lightness", () => {
+        expect(Color.Lab.toCss({ l: 21.254, a: -1.2649, b: -25.4851 })).toBe("lab(21.25 -1.26 -25.49)");
+        expect(Color.Lab.toCss({ l: 120, a: 0, b: 0 })).toBe("lab(100 0 0)");
+        expect(Color.Lab.toCss({ l: -5, a: 0, b: 0 })).toBe("lab(0 0 0)");
+    });
+});
+
 describe("Color.getContrastRatio", () => {
     it("spans one to twenty-one", () => {
         expect(Color.getContrastRatio(BLACK, WHITE)).toBeCloseTo(21, 10);

@@ -185,6 +185,7 @@ several — **and its heading is added here in the same edit.**
 - `Color`: `colord` reads and recognises, and does nothing else
 - `Color.getContrastingColor`: the hue and saturation are kept and the lightness is solved for
 - `Color.getLuminance` and `Color.getPerceivedLightness`: two numbers a palette is tuned by
+- `Color.Lab`: the blend a run of tints and shades is built from
 - `CSSUtils.toAnimationStyle`: what a frame costs, and the three rules that came of measuring it
 - `JSXTextParserUtils`: an inherited style is weighed against where the text lands, not against its own parent
 - `JSXTextParserUtils`: the space a wrapped line ends on hangs, as a piece of its own that takes no room

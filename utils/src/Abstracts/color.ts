@@ -34,6 +34,21 @@ const PERCEIVED_LIGHTNESS_LINEAR_LIMIT = 216 / 24389;
 const PERCEIVED_LIGHTNESS_LINEAR_SLOPE = 24389 / 27;
 const PERCEIVED_LIGHTNESS_SCALE = 116;
 const PERCEIVED_LIGHTNESS_OFFSET = 16;
+const LUMINANCE_LINEAR_LIMIT = LUMINANCE_LINEAR_MAX / LUMINANCE_LINEAR_DIVISOR;
+const LAB_A_SCALE = 500;
+const LAB_B_SCALE = 200;
+const LAB_DECIMALS = 2;
+const WHITE_D65: [number, number, number] = [0.95047, 1, 1.08883];
+const RGB_TO_XYZ: [number, number, number][] = [
+    [0.4124564, 0.3575761, 0.1804375],
+    [0.2126729, 0.7151522, 0.072175],
+    [0.0193339, 0.119192, 0.9503041],
+];
+const XYZ_TO_RGB: [number, number, number][] = [
+    [3.2404542, -1.5371385, -0.4985314],
+    [-0.969266, 1.8760108, 0.041556],
+    [0.0556434, -0.2040259, 1.0572252],
+];
 const LIGHTNESS_BISECTIONS = 24;
 const LIGHTNESS_ROUNDING = 100;
 const HALF = 0.5;
@@ -71,6 +86,34 @@ const toLinearChannel = (value: number) => {
         ? channel / LUMINANCE_LINEAR_DIVISOR
         : ((channel + LUMINANCE_GAMMA_OFFSET) / LUMINANCE_GAMMA_DIVISOR) ** LUMINANCE_GAMMA_EXPONENT;
 };
+
+const toEncodedChannel = (linear: number) => {
+    const channel = clamp(linear, 0, 1);
+    const encoded =
+        channel <= LUMINANCE_LINEAR_LIMIT
+            ? channel * LUMINANCE_LINEAR_DIVISOR
+            : LUMINANCE_GAMMA_DIVISOR * channel ** (1 / LUMINANCE_GAMMA_EXPONENT) - LUMINANCE_GAMMA_OFFSET;
+
+    return encoded * CHANNEL_MAX;
+};
+
+const multiply = (matrix: [number, number, number][], vector: [number, number, number]) =>
+    matrix.map((row) => row[0] * vector[0] + row[1] * vector[1] + row[2] * vector[2]) as [number, number, number];
+
+const compand = (ratio: number) =>
+    ratio > PERCEIVED_LIGHTNESS_LINEAR_LIMIT
+        ? Math.cbrt(ratio)
+        : (PERCEIVED_LIGHTNESS_LINEAR_SLOPE * ratio + PERCEIVED_LIGHTNESS_OFFSET) / PERCEIVED_LIGHTNESS_SCALE;
+
+const expand = (value: number) => {
+    const cubed = value ** 3;
+
+    return cubed > PERCEIVED_LIGHTNESS_LINEAR_LIMIT
+        ? cubed
+        : (PERCEIVED_LIGHTNESS_SCALE * value - PERCEIVED_LIGHTNESS_OFFSET) / PERCEIVED_LIGHTNESS_LINEAR_SLOPE;
+};
+
+const toLabNumber = (value: number) => Number(value.toFixed(LAB_DECIMALS));
 
 const toLuminance = (rgb: Color.RGB) =>
     LUMINANCE_RED * toLinearChannel(rgb.r) +
@@ -115,7 +158,9 @@ const toContrastRgb = (value: string | Color.RGB) => {
  * done in the space it is called on and the result is a value of that space, so the path taken
  * between two colors is the caller's choice: `RGB.interpolate` walks a straight line through
  * the channels, while `HSL.interpolate` and `HSV.interpolate` travel around the hue circle by
- * the shorter arc and so keep saturated colors saturated on the way.
+ * the shorter arc and so keep saturated colors saturated on the way. `Lab.interpolate` walks a
+ * straight line through CIE Lab, where equal steps look like equal changes, which is the blend to
+ * build a run of tints and shades from.
  */
 export namespace Color {
     /** Red, green and blue, each `0`–`255`. Values may be fractional; they are rounded on output. */
@@ -152,6 +197,20 @@ export namespace Color {
     /** An {@link HSL} with an opacity of `0` (fully transparent) to `1` (fully opaque). */
     export type HSLA = HSL & {
         a: number;
+    };
+
+    /**
+     * CIE Lab under a D65 white, as CSS's `lab()` writes it.
+     *
+     * `l` is lightness from `0` for black to `100` for white, the number {@link Color.getPerceivedLightness}
+     * measures, to within a hundredth. `a` runs from green (negative) to red (positive) and `b` from blue (negative) to yellow (positive);
+     * neither has a fixed range, and colors a screen can show stay within about `-128`–`128`. The `a` here is a
+     * color axis, not an opacity: Lab has no transparent form.
+     */
+    export type Lab = {
+        l: number;
+        a: number;
+        b: number;
     };
 
     /**
@@ -507,6 +566,24 @@ export namespace Color {
                 v: max * PERCENT_MAX,
             };
         };
+
+        /**
+         * Converts to CIE Lab.
+         *
+         * @param rgb The color to convert. Channels are clamped to `0`–`255`.
+         * @returns The same color as {@link Color.Lab}, unrounded. White comes back as `l` `100` and black as `0`,
+         * each with `a` and `b` at `0`.
+         */
+        export const toLab = (rgb: Color.RGB): Color.Lab => {
+            const xyz = multiply(RGB_TO_XYZ, [toLinearChannel(rgb.r), toLinearChannel(rgb.g), toLinearChannel(rgb.b)]);
+            const [fx, fy, fz] = xyz.map((value, index) => compand(value / WHITE_D65[index]));
+
+            return {
+                l: PERCEIVED_LIGHTNESS_SCALE * fy - PERCEIVED_LIGHTNESS_OFFSET,
+                a: LAB_A_SCALE * (fx - fy),
+                b: LAB_B_SCALE * (fy - fz),
+            };
+        };
     }
 
     /** Operations on {@link Color.RGBA} values. */
@@ -833,6 +910,54 @@ export namespace Color {
          * @returns The same color as {@link Color.HSVA}.
          */
         export const toHsva = (hsla: Color.HSLA): Color.HSVA => RGBA.toHsva(toRgba(hsla));
+    }
+
+    /** Operations on {@link Color.Lab} values. */
+    export namespace Lab {
+        /**
+         * Blends towards another color in a straight line through Lab.
+         *
+         * @param from The color at a ratio of `0`.
+         * @param to The color at a ratio of `1`.
+         * @param ratio How far to travel, clamped to `0`–`1`.
+         * @returns The blended color. Equal steps of the ratio look like equal changes, so blending a color
+         * towards white or black in even steps gives tints and shades that look evenly spaced, which a blend
+         * through {@link Color.RGB} does not.
+         */
+        export const interpolate = (from: Color.Lab, to: Color.Lab, ratio: number): Color.Lab => ({
+            l: mix(from.l, to.l, ratio),
+            a: mix(from.a, to.a, ratio),
+            b: mix(from.b, to.b, ratio),
+        });
+
+        /**
+         * Formats the color as a CSS `lab()` string.
+         *
+         * @param lab The color to format.
+         * @returns A string such as `lab(21.04 1.05 -24.1)`, each number rounded to two decimals and the
+         * lightness clamped to `0`–`100`.
+         */
+        export const toCss = (lab: Color.Lab) =>
+            `lab(${toLabNumber(clamp(lab.l, 0, PERCENT_MAX))} ${toLabNumber(lab.a)} ${toLabNumber(lab.b)})`;
+
+        /**
+         * Converts to red, green and blue.
+         *
+         * @param lab The color to convert.
+         * @returns The same color as {@link Color.RGB}, with fractional channels. Lab reaches colors a screen
+         * cannot show; for those, each channel is clamped to `0`–`255` separately, so the result is near the
+         * asked-for color but may differ in hue.
+         */
+        export const toRgb = (lab: Color.Lab): Color.RGB => {
+            const fy = (lab.l + PERCEIVED_LIGHTNESS_OFFSET) / PERCEIVED_LIGHTNESS_SCALE;
+            const ratios = [expand(fy + lab.a / LAB_A_SCALE), expand(fy), expand(fy - lab.b / LAB_B_SCALE)];
+            const [r, g, b] = multiply(
+                XYZ_TO_RGB,
+                ratios.map((ratio, index) => ratio * WHITE_D65[index]) as [number, number, number],
+            ).map(toEncodedChannel);
+
+            return { r, g, b };
+        };
     }
 
     /** Operations on {@link Color.Hex} values. */

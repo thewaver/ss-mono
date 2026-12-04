@@ -400,6 +400,27 @@ of the way along luminance and about half along lightness.
 differ only for channel values of about 10 or 11 out of 255, by far less than any rounding a palette sees, and
 keeping one formula means lightness, luminance and contrast all come from the same numbers.
 
+### `Color.Lab`: the blend a run of tints and shades is built from
+
+Asked for by the user, moved from a game's theme code, where it builds the nine shades around a base color by
+blending towards white and black in Lab. A blend through RGB or HSL gives steps that look uneven; Lab is spaced so
+equal steps look equal, which is the whole reason to have it.
+
+**It reuses the file's own sRGB decoding**, WCAG's `0.03928` threshold included, for the reason the entry above
+gives. The way back divides that threshold by `12.92` rather than using sRGB's `0.0031308`, so a color taken to Lab
+and back lands on its own channels.
+
+**`l` and `getPerceivedLightness` differ by up to about a hundredth.** The luminance uses WCAG's four-decimal channel
+weights and `toLab` the seven-decimal sRGB-to-XYZ matrix (Lindbloom's, D65), whose middle row is the same weights
+written out further. Making them agree exactly would mean editing a standard matrix and losing its exact inverse, for
+a gap far below anything visible.
+
+**Out-of-gamut colors clamp channel by channel** in `Lab.toRgb`, as the theme code did. It can shift the hue of a
+color the screen cannot show; mapping into gamut properly (as CSS does, by reducing chroma) was not asked for.
+
+**The fields are `l`, `a`, `b`, CSS's own names**, although `a` means opacity everywhere else in the file. Lab has no
+transparent form, so the two never meet in one type.
+
 ### `CSSUtils.toAnimationStyle`: what a frame costs, and the three rules that came of measuring it
 
 The stress tests of `CellAnimation`, `ScanlineAnimation`, `ParticleSpawner`, `ParticleField` and `ParticleDissolve` were profiled in headless Chromium, which draws in software: a production build, each test running with no pause between passes, the median of three runs, and every candidate fix tried as a probe on a copy of the library before any was built. **The user's rule for these: any improvement is taken unless it makes the code unreadable or unmaintainable.** The user took three rules from it, and chose to put the first two in the builder rather than in `assignAnimationProps`: which CSS property carries a value is the builder's question, and answering it in the writer would have left two answers. **Unverified in a GPU window**, which is where a rendering change has to be seen.
