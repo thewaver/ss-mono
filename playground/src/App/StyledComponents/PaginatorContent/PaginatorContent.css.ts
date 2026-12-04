@@ -2,6 +2,7 @@ import { style } from "@vanilla-extract/css";
 
 import { themeVars } from "../../Theme.css";
 import { themeStyleEntries, themeStyleStates } from "../../ThemeStyles/ThemeStyle.css";
+import { PAINTER_TRANSITION } from "../../Transition.css";
 
 export const isCurrent = style([themeStyleStates.isPressed]);
 export const isHovered = style([themeStyleStates.isHovered]);
@@ -15,7 +16,7 @@ const cellBase = style({
     minWidth: 32,
     height: 32,
     paddingInline: themeVars.spacing.half,
-    transition: `color ${themeVars.animation.fast}, filter ${themeVars.animation.fast}, opacity ${themeVars.animation.fast}, background-color ${themeVars.animation.fast}`,
+    transition: PAINTER_TRANSITION,
 });
 
 const cellText = style({
@@ -95,7 +96,7 @@ export const paginatorWedgeShape = style({
 export const paginatorWedgeFill = style({
     opacity: 0,
     pointerEvents: "none",
-    transition: `opacity ${themeVars.animation.fast}`,
+    transition: PAINTER_TRANSITION,
 
     selectors: {
         [`.${isCurrent} &`]: {
@@ -124,7 +125,7 @@ export const paginatorWedgeLabel = style({
     fontSize: themeVars.fontSize.small,
     textAlign: "center",
     pointerEvents: "none",
-    transition: `color ${themeVars.animation.fast}`,
+    transition: PAINTER_TRANSITION,
 
     selectors: {
         [`.${isCurrent} &`]: {

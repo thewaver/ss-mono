@@ -2,6 +2,7 @@ import { style } from "@vanilla-extract/css";
 
 import { themeVars } from "../../Theme.css";
 import { themeStyleEntries, themeStyleStates, themeStyleVars } from "../../ThemeStyles/ThemeStyle.css";
+import { PAINTER_TRANSITION } from "../../Transition.css";
 import { TICK_FONT_SIZE } from "../CheckboxContent/CheckboxContent.css";
 
 export const isChecked = style([themeStyleStates.isChecked]);
@@ -35,7 +36,7 @@ export const selectGroupMarkBox = style([
         containerType: "size",
         width: themeStyleVars.size.selectGroup.markBox.width,
         height: themeStyleVars.size.selectGroup.markBox.height,
-        transition: `border-color ${themeVars.animation.fast}`,
+        transition: PAINTER_TRANSITION,
     },
 ]);
 
@@ -44,7 +45,7 @@ export const selectGroupMarkTick = style([
     {
         fontSize: TICK_FONT_SIZE,
         transform: "scale(0)",
-        transition: `transform ${themeVars.animation.move}`,
+        transition: PAINTER_TRANSITION,
 
         selectors: {
             [`${selectGroupMark}.${isChecked} &, ${selectGroupMark}.${isMixed} &`]: {

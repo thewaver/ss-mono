@@ -1,7 +1,7 @@
 import { style, styleVariants } from "@vanilla-extract/css";
 
-import { themeVars } from "../../Theme.css";
 import { themeStyleEntries, themeStyleStates, themeStyleVars } from "../../ThemeStyles/ThemeStyle.css";
+import { PAINTER_TRANSITION } from "../../Transition.css";
 
 export const isHovered = style([themeStyleStates.isHovered]);
 export const isActive = style([themeStyleStates.isActive]);
@@ -50,6 +50,6 @@ export const scrollerButton = style([
         alignItems: "center",
         width: themeStyleVars.size.buttonSimple.height,
         height: themeStyleVars.size.buttonSimple.height,
-        transition: `filter ${themeVars.animation.fast}, opacity ${themeVars.animation.fast}`,
+        transition: PAINTER_TRANSITION,
     },
 ]);

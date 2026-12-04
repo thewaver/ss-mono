@@ -2,6 +2,7 @@ import { style } from "@vanilla-extract/css";
 
 import { themeVars } from "../../Theme.css";
 import { themeStyleEntries, themeStyleStates, themeStyleVars } from "../../ThemeStyles/ThemeStyle.css";
+import { PAINTER_TRANSITION } from "../../Transition.css";
 
 const FRAME_MAX_WIDTH = 384;
 const PICTURE_ASPECT = 1;
@@ -13,7 +14,7 @@ const gutterBase = {
     display: "flex",
     justifyContent: "center",
     alignItems: "center",
-    transition: `background-color ${themeVars.animation.fast}, opacity ${themeVars.animation.fast}`,
+    transition: PAINTER_TRANSITION,
 
     selectors: {
         [`&.${isDisabled}`]: {

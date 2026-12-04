@@ -351,3 +351,15 @@ and the section says so. CurrencyInput's shared panel of locale, decimals, group
 prop does: Basic with the state knobs; written the local way, with Locale, Decimals and Grouping on the large
 amount, so the grouping shows; with a symbol; a limit, with a Max knob; negative amounts, with Signed starting on.
 The old "empty" and "many groups" examples each showed one fact, now said in the intro and the locale section.
+
+### Painters transition through one shared list in `Transition.css.ts`
+
+The user asked for size, shape and color to transition on every painter, from one common style the painters extend.
+`playground/src/App/Transition.css.ts` holds it: colors on the Theme's `fast` duration, shape and geometry on `move`.
+`PAINTER_TRANSITION` is the whole list, `painterTransition` the same as a class to compose, and `PAINT_TRANSITION`
+leaves out size, position and transform. **An element whose size or position the pointer drives through an inline
+style takes `PAINT_TRANSITION`** — a range thumb, a sortable tile, a slide button's fill while tracking — or it would
+trail the pointer by the `move` duration. A property the list lacks is appended to the string
+(`` `${PAINT_TRANSITION}, scale …` ``), never set beside the composed class, since two classes setting `transition` at
+one specificity are decided by stylesheet order. Transitions whose duration comes from a prop (open and close, tab
+markers, tooltips) and the SVG-only ones (`fill-opacity`, `stroke-dashoffset`) keep their own.

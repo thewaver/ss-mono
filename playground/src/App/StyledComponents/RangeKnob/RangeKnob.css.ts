@@ -2,6 +2,7 @@ import { style } from "@vanilla-extract/css";
 
 import { themeVars } from "../../Theme.css";
 import { themeStyleEntries } from "../../ThemeStyles/ThemeStyle.css";
+import { PAINTER_TRANSITION } from "../../Transition.css";
 
 const KNOB_SIZE = 96;
 
@@ -18,7 +19,7 @@ export const rangeKnob = style([
         width: KNOB_SIZE,
         height: KNOB_SIZE,
         borderRadius: "50%",
-        transition: `box-shadow ${themeVars.animation.fast}`,
+        transition: PAINTER_TRANSITION,
 
         selectors: {
             [`&.${isFocused}`]: {

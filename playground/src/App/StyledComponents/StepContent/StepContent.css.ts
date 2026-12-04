@@ -2,6 +2,7 @@ import { style, styleVariants } from "@vanilla-extract/css";
 
 import { themeVars } from "../../Theme.css";
 import { themeStyleEntries, themeStyleVars } from "../../ThemeStyles/ThemeStyle.css";
+import { PAINTER_TRANSITION } from "../../Transition.css";
 
 export const isCurrent = style({});
 export const isHovered = style({});
@@ -15,7 +16,7 @@ export const rowStep = style({
     borderRadius: themeVars.borderRadius.half,
     fontSize: themeVars.fontSize.small,
     whiteSpace: "nowrap",
-    transition: `filter ${themeVars.animation.fast}, opacity ${themeVars.animation.fast}`,
+    transition: PAINTER_TRANSITION,
 
     selectors: {
         [`&.${isCurrent}`]: {
@@ -44,7 +45,7 @@ const markerBase = {
     height: MARKER_HEIGHT,
     borderRadius: "50%",
     fontSize: themeVars.fontSize.xSmall,
-    transition: `background-color ${themeVars.animation.fast}, box-shadow ${themeVars.animation.fast}`,
+    transition: PAINTER_TRANSITION,
 } as const;
 
 export const marker = styleVariants({

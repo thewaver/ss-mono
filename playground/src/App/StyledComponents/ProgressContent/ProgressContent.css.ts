@@ -2,6 +2,7 @@ import { keyframes, style } from "@vanilla-extract/css";
 
 import { themeVars } from "../../Theme.css";
 import { themeStyleEntries, themeStyleStates, themeStyleVars } from "../../ThemeStyles/ThemeStyle.css";
+import { PAINTER_TRANSITION } from "../../Transition.css";
 
 const PROGRESS_LENGTH = 160;
 
@@ -28,7 +29,7 @@ export const progressTrack = style([
     themeStyleEntries.progressTrack,
     {
         position: "relative",
-        transition: `border-color ${themeVars.animation.fast}`,
+        transition: PAINTER_TRANSITION,
 
         selectors: {
             [`&.${isIndeterminate}`]: {
@@ -53,7 +54,7 @@ export const progressFill = style([
         top: 0,
         bottom: 0,
         insetInlineStart: 0,
-        transition: `width ${themeVars.animation.move}`,
+        transition: PAINTER_TRANSITION,
 
         selectors: {
             [`${progressTrack}.${isIndeterminate} &`]: {
@@ -68,7 +69,6 @@ export const progressFill = style([
                 top: "auto",
                 left: 0,
                 right: 0,
-                transition: `height ${themeVars.animation.move}`,
             },
             [`${progressTrack}.${isIndeterminate} &.${isVertical}`]: {
                 width: "auto",
@@ -92,7 +92,7 @@ export const progressTipAnchor = style({
     justifyContent: "center",
     width: 0,
     pointerEvents: "none",
-    transition: `inset-inline-start ${themeVars.animation.move}`,
+    transition: PAINTER_TRANSITION,
 
     selectors: {
         [`&.${isVertical}`]: {
@@ -101,7 +101,6 @@ export const progressTipAnchor = style({
             right: 0,
             width: "auto",
             height: 0,
-            transition: `bottom ${themeVars.animation.move}`,
         },
     },
 });

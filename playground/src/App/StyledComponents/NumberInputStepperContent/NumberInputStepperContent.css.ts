@@ -2,6 +2,7 @@ import { style } from "@vanilla-extract/css";
 
 import { themeVars } from "../../Theme.css";
 import { themeStyleEntries, themeStyleStates, themeStyleVars } from "../../ThemeStyles/ThemeStyle.css";
+import { PAINTER_TRANSITION } from "../../Transition.css";
 
 export const isHovered = style([themeStyleStates.isHovered]);
 export const isDisabled = style([themeStyleStates.isDisabled]);
@@ -25,7 +26,7 @@ export const numberInputStepperButton = style([
         width: STEPPER_WIDTH,
         height: `calc((${themeStyleVars.size.input.height} - ${STEPPER_MARGIN + STEPPER_GAP}px) * 0.5)`,
         fontSize: themeVars.fontSize.xSmall,
-        transition: `background-color ${themeVars.animation.fast}, color ${themeVars.animation.fast}, opacity ${themeVars.animation.fast}`,
+        transition: PAINTER_TRANSITION,
     },
 ]);
 

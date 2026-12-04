@@ -1,6 +1,7 @@
 import { style } from "@vanilla-extract/css";
 
 import { themeVars } from "../../Theme.css";
+import { PAINTER_TRANSITION } from "../../Transition.css";
 
 export const isHovered = style({});
 export const isOpen = style({});
@@ -16,7 +17,7 @@ export const frameworkMenuTrigger = style({
     fontWeight: "bold",
     whiteSpace: "nowrap",
     cursor: "pointer",
-    transition: `filter ${themeVars.animation.fast}`,
+    transition: PAINTER_TRANSITION,
 
     selectors: {
         [`&.${isHovered}, &.${isOpen}`]: {

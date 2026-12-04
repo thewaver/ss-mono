@@ -98,6 +98,7 @@ several — **and its heading is added here in the same edit.**
 - Color in the Playground: two rules, both the user's
 - The focus ring stays above a painter's hover and press filter
 - The in-field adornment painter: a label outside a button, a button's look inside one
+- Painters transition through one shared list in `Transition.css.ts`
 
 **[`playground-source-view.md`](decisions/playground-source-view.md)**
 

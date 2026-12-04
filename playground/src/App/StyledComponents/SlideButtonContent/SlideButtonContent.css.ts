@@ -2,6 +2,7 @@ import { style } from "@vanilla-extract/css";
 
 import { themeVars } from "../../Theme.css";
 import { themeStyleEntries, themeStyleStates, themeStyleVars } from "../../ThemeStyles/ThemeStyle.css";
+import { PAINTER_TRANSITION, PAINT_TRANSITION } from "../../Transition.css";
 
 export const SLIDE_BUTTON_LENGTH = 280;
 
@@ -22,7 +23,7 @@ export const hasError = style([themeStyleStates.hasError]);
 export const slideButtonContent = style({
     position: "relative",
     height: `max(${THUMB_BREADTH}, ${TRACK_THICKNESS}, ${FILL_THICKNESS})`,
-    transition: `filter ${themeVars.animation.fast}, opacity ${themeVars.animation.fast}`,
+    transition: PAINTER_TRANSITION,
 
     selectors: {
         [`&.${isVertical}`]: {
@@ -68,7 +69,7 @@ export const slideButtonFill = style([
         left: 0,
         top: centeredOn(FILL_THICKNESS),
         height: FILL_THICKNESS,
-        transition: `width ${themeVars.animation.move}`,
+        transition: PAINTER_TRANSITION,
 
         selectors: {
             [`.${isVertical} &`]: {
@@ -76,14 +77,13 @@ export const slideButtonFill = style([
                 bottom: 0,
                 left: centeredOn(FILL_THICKNESS),
                 width: FILL_THICKNESS,
-                transition: `height ${themeVars.animation.move}`,
             },
             [`.${isRightToLeft} &`]: {
                 left: "auto",
                 right: 0,
             },
             [`&.${isTracking}`]: {
-                transition: "none",
+                transition: PAINT_TRANSITION,
             },
         },
     },
@@ -114,7 +114,7 @@ export const slideButtonThumb = style([
         width: SLIDE_BUTTON_THUMB_LENGTH,
         height: THUMB_BREADTH,
         cursor: "grab",
-        transition: `left ${themeVars.animation.move}, transform ${themeVars.animation.move}`,
+        transition: PAINTER_TRANSITION,
 
         selectors: {
             [`.${isVertical} &`]: {
@@ -123,15 +123,13 @@ export const slideButtonThumb = style([
                 left: centeredOn(THUMB_BREADTH),
                 width: THUMB_BREADTH,
                 height: SLIDE_BUTTON_THUMB_LENGTH,
-                transition: `bottom ${themeVars.animation.move}, transform ${themeVars.animation.move}`,
             },
             [`.${isRightToLeft} &`]: {
                 left: "auto",
                 right: 0,
-                transition: `right ${themeVars.animation.move}, transform ${themeVars.animation.move}`,
             },
             [`&.${isTracking}`]: {
-                transition: `transform ${themeVars.animation.move}`,
+                transition: `${PAINT_TRANSITION}, transform ${themeVars.animation.move}`,
                 cursor: "grabbing",
             },
             [`&.${isFocused}`]: {

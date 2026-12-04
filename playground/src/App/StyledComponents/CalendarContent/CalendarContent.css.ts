@@ -2,6 +2,7 @@ import { style } from "@vanilla-extract/css";
 
 import { themeVars } from "../../Theme.css";
 import { themeStyleEntries, themeStyleStates, themeStyleVars } from "../../ThemeStyles/ThemeStyle.css";
+import { PAINTER_TRANSITION } from "../../Transition.css";
 
 const CELL_WIDTH = themeStyleVars.size.calendar.cell.width;
 const CELL_HEIGHT = themeStyleVars.size.calendar.cell.height;
@@ -24,7 +25,7 @@ const calendarDayBase = style({
     height: CELL_HEIGHT,
     fontSize: themeVars.fontSize.small,
     fontVariantNumeric: "tabular-nums",
-    transition: `background-color ${themeVars.animation.fast}, color ${themeVars.animation.fast}, filter ${themeVars.animation.fast}, opacity ${themeVars.animation.fast}`,
+    transition: PAINTER_TRANSITION,
 
     selectors: {
         [`&.${isWide}`]: {
@@ -73,7 +74,7 @@ export const calendarTitle = style([
         fontSize: themeVars.fontSize.small,
         fontWeight: "bold",
         whiteSpace: "nowrap",
-        transition: `color ${themeVars.animation.fast}, background-color ${themeVars.animation.fast}`,
+        transition: PAINTER_TRANSITION,
     },
 ]);
 

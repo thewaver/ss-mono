@@ -1,6 +1,7 @@
 import { style } from "@vanilla-extract/css";
 
 import { themeVars } from "../../Theme.css";
+import { PAINTER_TRANSITION } from "../../Transition.css";
 
 export const isFilled = style({});
 export const isHovered = style({});
@@ -15,7 +16,7 @@ export const starContent = style({
     height: 40,
     color: `color-mix(in srgb, currentColor 25%, transparent)`,
     fontSize: themeVars.fontSize.large,
-    transition: `color ${themeVars.animation.fast}, filter ${themeVars.animation.fast}, opacity ${themeVars.animation.fast}`,
+    transition: PAINTER_TRANSITION,
 
     selectors: {
         [`&.${isFilled}`]: {

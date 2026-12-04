@@ -2,6 +2,7 @@ import { style } from "@vanilla-extract/css";
 
 import { themeVars } from "../../Theme.css";
 import { themeStyleEntries, themeStyleStates } from "../../ThemeStyles/ThemeStyle.css";
+import { PAINTER_TRANSITION } from "../../Transition.css";
 
 export const isSelected = style([themeStyleStates.isSelected]);
 export const isHovered = style([themeStyleStates.isHovered]);
@@ -12,7 +13,7 @@ export const isVisible = style({});
 
 const tabBase = style({
     whiteSpace: "nowrap",
-    transition: `color ${themeVars.animation.fast}, opacity ${themeVars.animation.fast}`,
+    transition: PAINTER_TRANSITION,
 });
 
 export const rowTab = style([
@@ -108,7 +109,7 @@ export const hexTab = style([
         height: "100%",
         fontSize: themeVars.fontSize.xSmall,
         fontWeight: "bold",
-        transition: `color ${themeVars.animation.fast}, background-color ${themeVars.animation.fast}, opacity ${themeVars.animation.fast}`,
+        transition: PAINTER_TRANSITION,
 
         selectors: {
             [`&.${isHovered}`]: {

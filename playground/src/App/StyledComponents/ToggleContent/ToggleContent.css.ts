@@ -2,6 +2,7 @@ import { style } from "@vanilla-extract/css";
 
 import { themeVars } from "../../Theme.css";
 import { themeStyleEntries, themeStyleStates, themeStyleVars } from "../../ThemeStyles/ThemeStyle.css";
+import { PAINTER_TRANSITION } from "../../Transition.css";
 
 const WIDTH = themeStyleVars.size.toggle.thumb.width;
 const HEIGHT = themeStyleVars.size.toggle.thumb.height;
@@ -19,7 +20,7 @@ export const toggleContent = style({
     display: "flex",
     alignItems: "center",
     gap: themeVars.spacing.full,
-    transition: `filter ${themeVars.animation.fast}, opacity ${themeVars.animation.fast}`,
+    transition: PAINTER_TRANSITION,
 
     selectors: {
         [`&.${isHovered}`]: {
@@ -40,7 +41,7 @@ export const toggleTrack = style([
         width: themeStyleVars.size.toggle.track.width,
         height: themeStyleVars.size.toggle.track.height,
         containerType: "size",
-        transition: `border-color ${themeVars.animation.fast}`,
+        transition: PAINTER_TRANSITION,
     },
 ]);
 
@@ -52,7 +53,7 @@ export const toggleThumb = style([
         insetInlineStart: END_GAP,
         width: WIDTH,
         height: HEIGHT,
-        transition: `inset-inline-start ${themeVars.animation.move}, background-color ${themeVars.animation.fast}`,
+        transition: PAINTER_TRANSITION,
 
         selectors: {
             [`${toggleContent}.${isMixed} &`]: {

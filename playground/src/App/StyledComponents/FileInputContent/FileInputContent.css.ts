@@ -2,6 +2,7 @@ import { style } from "@vanilla-extract/css";
 
 import { themeVars } from "../../Theme.css";
 import { themeStyleEntries, themeStyleStates, themeStyleVars } from "../../ThemeStyles/ThemeStyle.css";
+import { PAINTER_TRANSITION } from "../../Transition.css";
 
 const FIELD_WIDTH = 200;
 
@@ -20,7 +21,7 @@ export const fileInputContent = style([
         width: FIELD_WIDTH,
         height: themeStyleVars.size.input.height,
         padding: themeVars.spacing.full,
-        transition: `filter ${themeVars.animation.fast}, opacity ${themeVars.animation.fast}, border-color ${themeVars.animation.fast}`,
+        transition: PAINTER_TRANSITION,
     },
 ]);
 

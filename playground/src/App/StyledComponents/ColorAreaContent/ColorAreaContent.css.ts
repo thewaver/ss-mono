@@ -4,6 +4,7 @@ import { HUE_THUMB_SIZE } from "./ColorAreaContent.const";
 
 import { FOCUS_RING_WIDTH, themeVars } from "../../Theme.css";
 import { themeStyleEntries, themeStyleStates, themeStyleVars } from "../../ThemeStyles/ThemeStyle.css";
+import { PAINTER_TRANSITION } from "../../Transition.css";
 import { SWATCH_RING_COLOR } from "../ColorInputContent/ColorInputContent.css";
 import { FIELD_PADDING } from "../TextFieldContent/TextFieldContent.css";
 
@@ -182,7 +183,7 @@ export const colorFieldTrigger = style([
         height: themeStyleVars.size.input.height,
         paddingInline: FIELD_PADDING,
         fontVariantNumeric: "tabular-nums",
-        transition: `filter ${themeVars.animation.fast}, border-color ${themeVars.animation.fast}`,
+        transition: PAINTER_TRANSITION,
     },
 ]);
 

@@ -2,6 +2,7 @@ import { style } from "@vanilla-extract/css";
 
 import { themeVars } from "../../Theme.css";
 import { themeStyleEntries, themeStyleStates, themeStyleVars } from "../../ThemeStyles/ThemeStyle.css";
+import { PAINTER_TRANSITION } from "../../Transition.css";
 
 export const FIELD_WIDTH = 240;
 export const FIELD_BORDER = 2;
@@ -28,7 +29,7 @@ export const hasError = style([themeStyleStates.hasError]);
 export const fieldSurface = style([
     themeStyleEntries.input,
     {
-        transition: `filter ${themeVars.animation.fast}, opacity ${themeVars.animation.fast}, border-color ${themeVars.animation.fast}`,
+        transition: PAINTER_TRANSITION,
     },
 ]);
 
@@ -54,7 +55,7 @@ export const textFieldPlaceholder = style([
         height: "100%",
         fontSize: FIELD_FONT_SIZE,
         opacity: 0,
-        transition: `opacity ${themeVars.animation.fast}`,
+        transition: PAINTER_TRANSITION,
 
         selectors: {
             [`&.${isTopAligned}`]: {

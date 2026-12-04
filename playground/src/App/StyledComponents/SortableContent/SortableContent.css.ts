@@ -2,6 +2,7 @@ import { style } from "@vanilla-extract/css";
 
 import { themeVars } from "../../Theme.css";
 import { themeStyleEntries, themeStyleStates } from "../../ThemeStyles/ThemeStyle.css";
+import { PAINTER_TRANSITION, PAINT_TRANSITION } from "../../Transition.css";
 
 export const isCarried = style([themeStyleStates.isCarried]);
 export const isHovered = style([themeStyleStates.isHovered]);
@@ -20,7 +21,7 @@ export const sortableItemContent = style([
         fontSize: themeVars.fontSize.medium,
         whiteSpace: "nowrap",
         cursor: "grab",
-        transition: `opacity ${themeVars.animation.fast}, border-color ${themeVars.animation.fast}, background-color ${themeVars.animation.fast}`,
+        transition: PAINT_TRANSITION,
 
         selectors: {
             [`&.${isCarried}`]: {
@@ -55,7 +56,7 @@ export const sortableSurface = style([
         inset: `calc(-1 * ${themeVars.spacing.full})`,
         zIndex: -1,
         pointerEvents: "none",
-        transition: `border-color ${themeVars.animation.fast}, background-color ${themeVars.animation.fast}`,
+        transition: PAINTER_TRANSITION,
     },
 ]);
 

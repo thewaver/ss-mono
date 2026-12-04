@@ -2,6 +2,7 @@ import { style, styleVariants } from "@vanilla-extract/css";
 
 import { FOCUS_RING_WIDTH, RAINBOW, RAINBOW_HUES, themeVars } from "../../Theme.css";
 import { themeStyleEntries } from "../../ThemeStyles/ThemeStyle.css";
+import { PAINTER_TRANSITION } from "../../Transition.css";
 
 export const AXIS_HEIGHT = 24;
 
@@ -107,7 +108,7 @@ export const timelineBlock = style({
     borderRadius: themeVars.borderRadius.half,
     cursor: "pointer",
     overflow: "hidden",
-    transition: `filter ${themeVars.animation.fast}`,
+    transition: PAINTER_TRANSITION,
 
     selectors: {
         [`&.${isHovered}`]: {

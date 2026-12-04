@@ -3,6 +3,7 @@ import { style } from "@vanilla-extract/css";
 import { ARC_THUMB_SIZE } from "./ScrollerArcContent.const";
 
 import { themeVars } from "../../Theme.css";
+import { PAINTER_TRANSITION } from "../../Transition.css";
 
 export const ARC_LINE = 6;
 
@@ -13,7 +14,7 @@ export const scrollerArc = style({
     display: "flex",
     flexGrow: 1,
     justifyContent: "center",
-    transition: `opacity ${themeVars.animation.fast}`,
+    transition: PAINTER_TRANSITION,
 
     selectors: {
         [`&.${isHidden}`]: {

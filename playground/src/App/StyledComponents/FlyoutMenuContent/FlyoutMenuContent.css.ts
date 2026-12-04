@@ -1,6 +1,7 @@
 import { style } from "@vanilla-extract/css";
 
 import { themeVars } from "../../Theme.css";
+import { PAINTER_TRANSITION } from "../../Transition.css";
 
 export const isCurrent = style({});
 export const isOpen = style({});
@@ -43,7 +44,7 @@ export const flyoutMenuOverflowToggle = style([
 export const flyoutMenuChevron = style({
     color: themeVars.color.primary.main,
     fontSize: themeVars.fontSize.xSmall,
-    transition: `transform ${themeVars.animation.move}`,
+    transition: PAINTER_TRANSITION,
 
     selectors: {
         [`.${isOpen} &`]: {

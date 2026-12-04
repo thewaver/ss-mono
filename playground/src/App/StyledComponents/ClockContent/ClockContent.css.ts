@@ -2,6 +2,7 @@ import { style } from "@vanilla-extract/css";
 
 import { themeVars } from "../../Theme.css";
 import { themeStyleEntries, themeStyleStates, themeStyleVars } from "../../ThemeStyles/ThemeStyle.css";
+import { PAINTER_TRANSITION } from "../../Transition.css";
 
 const OPTION_WIDTH = themeStyleVars.size.clock.option.width;
 const OPTION_HEIGHT = themeStyleVars.size.clock.option.height;
@@ -20,7 +21,7 @@ const clockOptionBase = style({
     height: OPTION_HEIGHT,
     fontSize: themeVars.fontSize.small,
     fontVariantNumeric: "tabular-nums",
-    transition: `background-color ${themeVars.animation.fast}, color ${themeVars.animation.fast}, filter ${themeVars.animation.fast}, opacity ${themeVars.animation.fast}`,
+    transition: PAINTER_TRANSITION,
 
     selectors: {
         [`&.${isNow}`]: {

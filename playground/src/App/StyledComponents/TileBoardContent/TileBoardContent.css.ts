@@ -2,6 +2,7 @@ import { globalStyle, style } from "@vanilla-extract/css";
 
 import { themeVars } from "../../Theme.css";
 import { themeStyleEntries, themeStyleStates } from "../../ThemeStyles/ThemeStyle.css";
+import { PAINTER_TRANSITION } from "../../Transition.css";
 
 const GLOW_NEAR = "6px";
 const GLOW_FAR = "14px";
@@ -63,5 +64,5 @@ export const tileBoardMeeple = style({
     backgroundImage: `radial-gradient(circle at 70% 30%, ${themeVars.color.secondary.light}, ${themeVars.color.secondary.dark})`,
     filter: `drop-shadow(0 0 ${GLOW_NEAR} ${themeVars.color.secondary.main}) drop-shadow(0 0 ${GLOW_FAR} ${themeVars.color.secondary.main})`,
     pointerEvents: "none",
-    transition: `left ${themeVars.animation.move}, top ${themeVars.animation.move}, width ${themeVars.animation.move}`,
+    transition: PAINTER_TRANSITION,
 });

@@ -1,6 +1,7 @@
 import { style, styleVariants } from "@vanilla-extract/css";
 
 import { RAINBOW, RAINBOW_HUES, themeVars } from "../../Theme.css";
+import { PAINTER_TRANSITION } from "../../Transition.css";
 
 export const PAGE_MOSAIC_FAMILIES = RAINBOW_HUES;
 
@@ -43,7 +44,7 @@ export const mosaicLink = style({
     display: "block",
     overflow: "hidden",
     borderRadius: themeVars.borderRadius.half,
-    transition: `transform ${themeVars.animation.move} ease`,
+    transition: PAINTER_TRANSITION,
     selectors: {
         "&:hover, &:focus-visible": {
             transform: "scale(1.08)",

@@ -2,6 +2,7 @@ import { style } from "@vanilla-extract/css";
 
 import { themeVars } from "../../Theme.css";
 import { themeStyleEntries, themeStyleStates } from "../../ThemeStyles/ThemeStyle.css";
+import { PAINTER_TRANSITION } from "../../Transition.css";
 
 export const isChecked = style([themeStyleStates.isSelected]);
 export const isHovered = style([themeStyleStates.isHovered]);
@@ -26,7 +27,7 @@ export const segmentContent = style([
         alignItems: "center",
         height: 40,
         paddingInline: themeVars.spacing.double,
-        transition: `color ${themeVars.animation.fast}, filter ${themeVars.animation.fast}, opacity ${themeVars.animation.fast}`,
+        transition: PAINTER_TRANSITION,
 
         selectors: {
             [`&.${hasError}`]: {

@@ -2,6 +2,7 @@ import { style } from "@vanilla-extract/css";
 
 import { themeVars } from "../../Theme.css";
 import { themeStyleEntries, themeStyleStates, themeStyleVars } from "../../ThemeStyles/ThemeStyle.css";
+import { PAINTER_TRANSITION } from "../../Transition.css";
 
 export const isHovered = style([themeStyleStates.isHovered]);
 export const isActive = style([themeStyleStates.isActive]);
@@ -15,7 +16,7 @@ export const controlButtonBase = style([
         display: "flex",
         justifyContent: "center",
         alignItems: "center",
-        transition: `color ${themeVars.animation.fast}, filter ${themeVars.animation.fast}, opacity ${themeVars.animation.fast}, background-color ${themeVars.animation.fast}`,
+        transition: PAINTER_TRANSITION,
     },
 ]);
 

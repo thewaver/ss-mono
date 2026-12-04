@@ -2,6 +2,7 @@ import { style } from "@vanilla-extract/css";
 
 import { BODY_FONT_SIZE, themeVars } from "../../Theme.css";
 import { themeStyleEntries, themeStyleStates, themeStyleVars } from "../../ThemeStyles/ThemeStyle.css";
+import { PAINTER_TRANSITION } from "../../Transition.css";
 import {
     FIELD_BORDER,
     FIELD_DECORATION_SIZE,
@@ -41,7 +42,7 @@ export const selectContent = style([
         height: themeStyleVars.size.input.height,
         padding: FIELD_PADDING - FIELD_BORDER,
         textAlign: "start",
-        transition: `filter ${themeVars.animation.fast}, opacity ${themeVars.animation.fast}, border-color ${themeVars.animation.fast}`,
+        transition: PAINTER_TRANSITION,
 
         selectors: {
             [`&.${isOpen}`]: {
@@ -59,7 +60,7 @@ export const selectValue = style({
     overflow: "hidden",
     textOverflow: "ellipsis",
     whiteSpace: "nowrap",
-    transition: `opacity ${themeVars.animation.fast}`,
+    transition: PAINTER_TRANSITION,
 
     selectors: {
         [`${selectContent}.${isFiltering} &`]: {
@@ -78,7 +79,7 @@ export const selectChevron = style({
     width: 0,
     height: 0,
     ...chevronBorders,
-    transition: `transform ${themeVars.animation.move}`,
+    transition: PAINTER_TRANSITION,
 
     selectors: {
         [`${selectContent}.${isOpen} &`]: {

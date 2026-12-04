@@ -2,6 +2,7 @@ import { style } from "@vanilla-extract/css";
 
 import { themeVars } from "../../Theme.css";
 import { themeStyleEntries, themeStyleStates } from "../../ThemeStyles/ThemeStyle.css";
+import { PAINTER_TRANSITION } from "../../Transition.css";
 
 export const isHovered = style([themeStyleStates.isHovered]);
 export const isSelected = style([themeStyleStates.isSelected]);
@@ -16,7 +17,7 @@ const selectOptionBase = style({
     gap: themeVars.spacing.full,
     padding: themeVars.spacing.full,
     whiteSpace: "nowrap",
-    transition: `background-color ${themeVars.animation.fast}, opacity ${themeVars.animation.fast}`,
+    transition: PAINTER_TRANSITION,
 });
 
 export const selectOptionContent = style([themeStyleEntries.itemBase, selectOptionBase]);

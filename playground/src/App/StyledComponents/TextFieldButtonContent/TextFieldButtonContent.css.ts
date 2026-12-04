@@ -2,6 +2,7 @@ import { style } from "@vanilla-extract/css";
 
 import { themeVars } from "../../Theme.css";
 import { themeStyleEntries, themeStyleStates } from "../../ThemeStyles/ThemeStyle.css";
+import { PAINTER_TRANSITION } from "../../Transition.css";
 import { FIELD_DECORATION_SIZE } from "../TextFieldContent/TextFieldContent.css";
 
 export const isHovered = style([themeStyleStates.isHovered]);
@@ -17,6 +18,6 @@ export const textFieldButtonContent = style([
         paddingInline: themeVars.spacing.full,
         fontSize: themeVars.fontSize.xSmall,
         textTransform: "uppercase",
-        transition: `background-color ${themeVars.animation.fast}, color ${themeVars.animation.fast}, opacity ${themeVars.animation.fast}`,
+        transition: PAINTER_TRANSITION,
     },
 ]);

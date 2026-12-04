@@ -1,7 +1,7 @@
 import { style, styleVariants } from "@vanilla-extract/css";
 
-import { themeVars } from "../../Theme.css";
 import { themeStyleEntries, themeStyleStates, themeStyleVars } from "../../ThemeStyles/ThemeStyle.css";
+import { PAINTER_TRANSITION } from "../../Transition.css";
 
 const SCROLLER_BAR_THICKNESS = themeStyleVars.size.scroller.bar.thickness;
 const SCROLLER_BAR_LINE = themeStyleVars.size.scroller.line.thickness;
@@ -13,7 +13,7 @@ export const scrollerBar = style({
     display: "flex",
     flexGrow: 1,
     justifyContent: "center",
-    transition: `opacity ${themeVars.animation.fast}`,
+    transition: PAINTER_TRANSITION,
 
     selectors: {
         [`&.${isHidden}`]: {

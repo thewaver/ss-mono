@@ -3,6 +3,7 @@ import { style } from "@vanilla-extract/css";
 
 import { themeVars } from "../../Theme.css";
 import { themeStyleEntries, themeStyleStates } from "../../ThemeStyles/ThemeStyle.css";
+import { PAINTER_TRANSITION } from "../../Transition.css";
 
 export const isExpanded = style([themeStyleStates.isExpanded]);
 export const isHovered = style([themeStyleStates.isHovered]);
@@ -38,7 +39,7 @@ export const accordionHeader = style([
         gap: themeVars.spacing.full,
         width: "100%",
         padding: themeVars.spacing.full,
-        transition: `filter ${themeVars.animation.fast}`,
+        transition: PAINTER_TRANSITION,
 
         selectors: {
             [`.${themeStyleEntries.pageContainer} &`]: {
@@ -50,7 +51,7 @@ export const accordionHeader = style([
 
 export const accordionMarker = style({
     fontSize: themeVars.fontSize.small,
-    transition: `transform ${themeVars.animation.move}`,
+    transition: PAINTER_TRANSITION,
 
     selectors: {
         [`${accordionHeader}.${isExpanded} &`]: {

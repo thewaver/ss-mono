@@ -2,6 +2,7 @@ import { style } from "@vanilla-extract/css";
 
 import { themeVars } from "../../Theme.css";
 import { themeStyleEntries } from "../../ThemeStyles/ThemeStyle.css";
+import { painterTransition } from "../../Transition.css";
 
 export const hasError = style({});
 
@@ -17,18 +18,21 @@ export const formFieldCaption = style({
     opacity: 0.75,
 });
 
-export const formFieldMessage = style({
-    maxWidth: 240,
-    fontSize: themeVars.fontSize.xSmall,
-    opacity: 0.5,
+export const formFieldMessage = style([
+    painterTransition,
+    {
+        maxWidth: 240,
+        fontSize: themeVars.fontSize.xSmall,
+        opacity: 0.5,
 
-    selectors: {
-        [`&.${hasError}`]: {
-            color: themeVars.color.error.main,
-            opacity: 1,
+        selectors: {
+            [`&.${hasError}`]: {
+                color: themeVars.color.error.main,
+                opacity: 1,
+            },
         },
     },
-});
+]);
 
 export const formFieldButtons = style({
     display: "flex",

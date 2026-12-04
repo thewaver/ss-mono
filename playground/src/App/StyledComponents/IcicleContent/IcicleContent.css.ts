@@ -2,6 +2,7 @@ import { style, styleVariants } from "@vanilla-extract/css";
 
 import { RAINBOW, RAINBOW_HUES, themeVars } from "../../Theme.css";
 import { themeStyleEntries } from "../../ThemeStyles/ThemeStyle.css";
+import { PAINTER_TRANSITION } from "../../Transition.css";
 
 export const PAGE_ICICLE_FAMILIES = RAINBOW_HUES;
 
@@ -34,7 +35,7 @@ export const icicleCell = style({
 export const icicleCellRoot = style([themeStyleEntries.itemStatic]);
 
 export const icicleLabel = style({
-    transition: `opacity ${themeVars.animation.fast}`,
+    transition: PAINTER_TRANSITION,
 });
 
 export const icicleWeight = style({

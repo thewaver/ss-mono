@@ -1,6 +1,7 @@
 import { style } from "@vanilla-extract/css";
 
 import { themeVars } from "../../Theme.css";
+import { PAINTER_TRANSITION } from "../../Transition.css";
 
 const SPIN_SIZE = 88;
 const PIP_SIZE = 24;
@@ -133,7 +134,7 @@ const controlBase = style({
     justifyContent: "center",
     alignItems: "center",
     borderRadius: "50%",
-    transition: `color ${themeVars.animation.fast}, filter ${themeVars.animation.fast}, opacity ${themeVars.animation.fast}`,
+    transition: PAINTER_TRANSITION,
 
     selectors: {
         [`&.${isHovered}`]: {

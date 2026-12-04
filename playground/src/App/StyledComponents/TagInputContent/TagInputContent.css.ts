@@ -2,6 +2,7 @@ import { style } from "@vanilla-extract/css";
 
 import { FOCUS_RING_WIDTH, themeVars } from "../../Theme.css";
 import { themeStyleEntries, themeStyleStates, themeStyleVars } from "../../ThemeStyles/ThemeStyle.css";
+import { PAINTER_TRANSITION } from "../../Transition.css";
 import { FIELD_FONT_SIZE, fieldSurface } from "../TextFieldContent/TextFieldContent.css";
 
 export const isHovered = style([themeStyleStates.isHovered]);
@@ -25,7 +26,7 @@ export const tagContent = style([
         gap: themeVars.spacing.half,
         height: themeStyleVars.size.tag.height,
         whiteSpace: "nowrap",
-        transition: `filter ${themeVars.animation.fast}, opacity ${themeVars.animation.fast}`,
+        transition: PAINTER_TRANSITION,
 
         selectors: {
             [`&.${isFocused}`]: {

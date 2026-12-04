@@ -1,6 +1,7 @@
 import { style } from "@vanilla-extract/css";
 
 import { themeVars } from "../../Theme.css";
+import { PAINTER_TRANSITION } from "../../Transition.css";
 
 export const isCurrent = style({});
 export const isHovered = style({});
@@ -10,7 +11,7 @@ export const tableOfContentsContent = style({
     paddingInlineStart: themeVars.spacing.full,
     borderInlineStart: `2px solid transparent`,
     opacity: 0.6,
-    transition: `opacity ${themeVars.animation.fast}, border-color ${themeVars.animation.fast}`,
+    transition: PAINTER_TRANSITION,
 
     selectors: {
         [`&.${isCurrent}`]: {

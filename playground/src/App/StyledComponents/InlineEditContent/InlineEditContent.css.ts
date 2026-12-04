@@ -2,6 +2,7 @@ import { style } from "@vanilla-extract/css";
 
 import { themeVars } from "../../Theme.css";
 import { themeStyleEntries, themeStyleStates, themeStyleVars } from "../../ThemeStyles/ThemeStyle.css";
+import { PAINTER_TRANSITION } from "../../Transition.css";
 import {
     FIELD_BORDER,
     FIELD_FONT_SIZE,
@@ -28,7 +29,7 @@ export const inlineEditContent = style([
         fontSize: FIELD_FONT_SIZE,
         textAlign: "start",
         cursor: "text",
-        transition: `border-color ${themeVars.animation.fast}, opacity ${themeVars.animation.fast}`,
+        transition: PAINTER_TRANSITION,
 
         selectors: {
             [`&.${isDisabled}`]: {
@@ -48,7 +49,7 @@ export const inlineEditText = style({
 export const inlineEditGlyph = style({
     flexShrink: 0,
     opacity: 0,
-    transition: `opacity ${themeVars.animation.fast}`,
+    transition: PAINTER_TRANSITION,
 
     selectors: {
         [`.${isHinted} &`]: {

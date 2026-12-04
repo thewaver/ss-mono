@@ -2,6 +2,7 @@ import { style, styleVariants } from "@vanilla-extract/css";
 
 import { themeVars } from "../../Theme.css";
 import { themeStyleEntries, themeStyleStates, themeStyleVars } from "../../ThemeStyles/ThemeStyle.css";
+import { PAINTER_TRANSITION, PAINT_TRANSITION } from "../../Transition.css";
 
 export const RANGE_LENGTH = 240;
 
@@ -16,7 +17,7 @@ export const isEnd = style([themeStyleStates.isEnd]);
 
 export const rangeContent = style({
     display: "grid",
-    transition: `filter ${themeVars.animation.fast}, opacity ${themeVars.animation.fast}`,
+    transition: PAINTER_TRANSITION,
 
     selectors: {
         [`&.${isDisabled}`]: {
@@ -81,7 +82,7 @@ export const rangeThumb = style([
     {
         width: RANGE_THUMB_LENGTH,
         height: THUMB_BREADTH,
-        transition: `border-color ${themeVars.animation.fast}, scale ${themeVars.animation.move}`,
+        transition: `${PAINT_TRANSITION}, scale ${themeVars.animation.move}`,
 
         selectors: {
             [`&.${isFocused}`]: {

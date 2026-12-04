@@ -2,6 +2,7 @@ import { style } from "@vanilla-extract/css";
 
 import { themeVars } from "../../Theme.css";
 import { themeStyleEntries, themeStyleStates, themeStyleVars } from "../../ThemeStyles/ThemeStyle.css";
+import { PAINTER_TRANSITION } from "../../Transition.css";
 
 export const isChecked = style([themeStyleStates.isChecked]);
 export const isHovered = style({});
@@ -13,7 +14,7 @@ export const radioContent = style({
     alignItems: "center",
     gap: themeVars.spacing.full,
     borderRadius: themeVars.borderRadius.half,
-    transition: `filter ${themeVars.animation.fast}, opacity ${themeVars.animation.fast}`,
+    transition: PAINTER_TRANSITION,
 
     selectors: {
         [`&.${isHovered}`]: {
@@ -35,7 +36,7 @@ export const radioMarker = style([
         flexShrink: 0,
         width: themeStyleVars.size.radio.box.width,
         height: themeStyleVars.size.radio.box.height,
-        transition: `border-color ${themeVars.animation.fast}`,
+        transition: PAINTER_TRANSITION,
     },
 ]);
 
@@ -45,7 +46,7 @@ export const radioDot = style([
         width: themeStyleVars.size.radio.dot.width,
         height: themeStyleVars.size.radio.dot.height,
         transform: "scale(0)",
-        transition: `transform ${themeVars.animation.move}`,
+        transition: PAINTER_TRANSITION,
 
         selectors: {
             [`${radioContent}.${isChecked} &`]: {

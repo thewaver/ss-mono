@@ -2,6 +2,7 @@ import { style, styleVariants } from "@vanilla-extract/css";
 
 import { themeVars } from "../../Theme.css";
 import { themeStyleEntries, themeStyleStates, themeStyleVars } from "../../ThemeStyles/ThemeStyle.css";
+import { PAINTER_TRANSITION } from "../../Transition.css";
 
 const ICON_SLOT_WIDTH = themeStyleVars.size.table.iconSlot.width;
 const ICON_SLOT_HEIGHT = themeStyleVars.size.table.iconSlot.height;
@@ -38,7 +39,7 @@ export const tableHeaderContent = style([
         textOverflow: "ellipsis",
         borderBottomWidth: 2,
         borderBottomStyle: "solid",
-        transition: `background-color ${themeVars.animation.fast}, color ${themeVars.animation.fast}`,
+        transition: PAINTER_TRANSITION,
 
         selectors: {
             [`&.${isSortable}`]: {
@@ -110,7 +111,7 @@ export const tableCellContent = style([
         textOverflow: "ellipsis",
         borderBottomWidth: 1,
         borderBottomStyle: "solid",
-        transition: `background-color ${themeVars.animation.fast}, color ${themeVars.animation.fast}`,
+        transition: PAINTER_TRANSITION,
 
         selectors: {
             [`&.${isExpanded}`]: {
@@ -180,7 +181,7 @@ export const tableResizerHandle = style([
         width: "100%",
         height: "100%",
         borderRight: "2px solid currentColor",
-        transition: `border-color ${themeVars.animation.fast}`,
+        transition: PAINTER_TRANSITION,
 
         selectors: {
             [`&:hover, &.${isResizing}`]: {

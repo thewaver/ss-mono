@@ -2,6 +2,7 @@ import { style } from "@vanilla-extract/css";
 
 import { themeVars } from "../../Theme.css";
 import { themeStyleEntries, themeStyleStates, themeStyleVars } from "../../ThemeStyles/ThemeStyle.css";
+import { PAINTER_TRANSITION } from "../../Transition.css";
 import { chevronBorders } from "../SelectContent/SelectContent.css";
 
 export const isHovered = style([themeStyleStates.isHovered]);
@@ -18,7 +19,7 @@ export const menuTriggerContent = style([
         boxSizing: "border-box",
         height: themeStyleVars.size.button.height,
         whiteSpace: "nowrap",
-        transition: `filter ${themeVars.animation.fast}, opacity ${themeVars.animation.fast}`,
+        transition: PAINTER_TRANSITION,
 
         selectors: {
             [`&.${isOpen}`]: {
@@ -33,7 +34,7 @@ export const menuTriggerChevron = style({
     width: 0,
     height: 0,
     ...chevronBorders,
-    transition: `transform ${themeVars.animation.move}`,
+    transition: PAINTER_TRANSITION,
 
     selectors: {
         [`${menuTriggerContent}.${isOpen} &`]: {

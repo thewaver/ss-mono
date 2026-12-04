@@ -2,6 +2,7 @@ import { style } from "@vanilla-extract/css";
 
 import { FOCUS_RING_WIDTH, themeVars } from "../../Theme.css";
 import { themeStyleEntries, themeStyleStates } from "../../ThemeStyles/ThemeStyle.css";
+import { PAINTER_TRANSITION } from "../../Transition.css";
 
 export const isCarried = style({});
 export const isHovered = style({});
@@ -27,7 +28,7 @@ export const patchNode = style([
         border: `2px solid ${themeVars.color.primary.main}`,
         borderRadius: themeVars.borderRadius.half,
         cursor: "grab",
-        transition: `border-color ${themeVars.animation.fast}, box-shadow ${themeVars.animation.fast}`,
+        transition: PAINTER_TRANSITION,
 
         selectors: {
             [`&.${isHovered}`]: {
@@ -72,7 +73,7 @@ export const patchSocket = style([
         borderRadius: "50%",
         border: `2px solid ${themeVars.color.primary.main}`,
         cursor: "crosshair",
-        transition: `background ${themeVars.animation.fast}, border-color ${themeVars.animation.fast}, transform ${themeVars.animation.move}`,
+        transition: PAINTER_TRANSITION,
 
         selectors: {
             [`&.${isIn}`]: {

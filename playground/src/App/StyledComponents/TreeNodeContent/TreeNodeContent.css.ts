@@ -2,6 +2,7 @@ import { globalStyle, style } from "@vanilla-extract/css";
 
 import { themeVars } from "../../Theme.css";
 import { themeStyleEntries, themeStyleStates } from "../../ThemeStyles/ThemeStyle.css";
+import { PAINTER_TRANSITION } from "../../Transition.css";
 
 export const isBranch = style({});
 export const isExpanded = style({});
@@ -19,7 +20,7 @@ const treeNodeBase = style({
     gap: themeVars.spacing.full,
     padding: themeVars.spacing.half,
     whiteSpace: "nowrap",
-    transition: `background-color ${themeVars.animation.fast}, opacity ${themeVars.animation.fast}`,
+    transition: PAINTER_TRANSITION,
 
     selectors: {
         [`&.${isCategory}`]: {
@@ -36,7 +37,7 @@ export const treeNodeMarker = style({
     width: "1ch",
     fontSize: themeVars.fontSize.xSmall,
     opacity: 0.5,
-    transition: `transform ${themeVars.animation.move}`,
+    transition: PAINTER_TRANSITION,
 
     selectors: {
         [`${treeNodeBase}.${isBranch} &`]: {
@@ -83,7 +84,7 @@ export const treeRadialNode = style([
         borderRadius: "50%",
         fontSize: themeVars.fontSize.xSmall,
         whiteSpace: "nowrap",
-        transition: `background-color ${themeVars.animation.fast}, color ${themeVars.animation.fast}`,
+        transition: PAINTER_TRANSITION,
 
         selectors: {
             [`&.${isOuterRank}`]: {

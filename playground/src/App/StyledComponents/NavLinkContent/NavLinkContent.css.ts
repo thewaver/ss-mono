@@ -2,6 +2,7 @@ import { globalStyle, style } from "@vanilla-extract/css";
 
 import { themeVars } from "../../Theme.css";
 import { themeStyleEntries, themeStyleStates } from "../../ThemeStyles/ThemeStyle.css";
+import { PAINTER_TRANSITION } from "../../Transition.css";
 
 export const isHovered = style([themeStyleStates.isHovered]);
 export const isSelected = style([themeStyleStates.isSelected]);
@@ -27,7 +28,7 @@ const navLinkBase = style({
     fontWeight: "bold",
     textTransform: "uppercase",
     whiteSpace: "nowrap",
-    transition: `background-color ${themeVars.animation.fast}`,
+    transition: PAINTER_TRANSITION,
 });
 
 export const navLinkContent = style([themeStyleEntries.itemBase, navLinkBase]);

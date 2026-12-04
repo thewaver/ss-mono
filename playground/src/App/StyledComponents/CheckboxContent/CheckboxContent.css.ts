@@ -2,6 +2,7 @@ import { style } from "@vanilla-extract/css";
 
 import { themeVars } from "../../Theme.css";
 import { themeStyleEntries, themeStyleStates, themeStyleVars } from "../../ThemeStyles/ThemeStyle.css";
+import { PAINTER_TRANSITION } from "../../Transition.css";
 
 export const TICK_SIZE_RATIO = 0.75;
 
@@ -17,7 +18,7 @@ export const checkboxContent = style({
     display: "flex",
     alignItems: "center",
     gap: themeVars.spacing.full,
-    transition: `filter ${themeVars.animation.fast}, opacity ${themeVars.animation.fast}`,
+    transition: PAINTER_TRANSITION,
 
     selectors: {
         [`&.${isHovered}`]: {
@@ -40,7 +41,7 @@ export const checkboxBox = style([
         containerType: "size",
         width: themeStyleVars.size.checkbox.box.width,
         height: themeStyleVars.size.checkbox.box.height,
-        transition: `border-color ${themeVars.animation.fast}`,
+        transition: PAINTER_TRANSITION,
     },
 ]);
 
@@ -49,7 +50,7 @@ export const checkboxMark = style([
     {
         fontSize: TICK_FONT_SIZE,
         transform: "scale(0)",
-        transition: `transform ${themeVars.animation.move}`,
+        transition: PAINTER_TRANSITION,
 
         selectors: {
             [`${checkboxContent}.${isChecked} &, ${checkboxContent}.${isMixed} &`]: {

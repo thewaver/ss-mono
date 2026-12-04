@@ -2,6 +2,7 @@ import { style } from "@vanilla-extract/css";
 
 import { themeVars } from "../../Theme.css";
 import { themeStyleEntries, themeStyleStates } from "../../ThemeStyles/ThemeStyle.css";
+import { PAINTER_TRANSITION } from "../../Transition.css";
 
 export const isCurrent = style([themeStyleStates.isCurrent]);
 export const isHovered = style({});
@@ -16,7 +17,7 @@ export const breadcrumbContent = style([
         borderRadius: themeVars.borderRadius.half,
         fontSize: themeVars.fontSize.small,
         whiteSpace: "nowrap",
-        transition: `color ${themeVars.animation.fast}, filter ${themeVars.animation.fast}, opacity ${themeVars.animation.fast}`,
+        transition: PAINTER_TRANSITION,
 
         selectors: {
             [`&.${isCurrent}`]: {
