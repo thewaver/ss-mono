@@ -2,7 +2,13 @@
 
 Outstanding work in `components/src` — bugs, code and architectural smells, missing implementation, pending
 decisions. Nothing else belongs here. Once an item is done or dropped it is deleted outright rather
-than marked resolved, and the remaining items are renumbered to stay contiguous from 1.
+than marked resolved, and the remaining items in its group are renumbered to stay contiguous from 1.
+
+**Every item belongs to one group, and its code is the group's letter and its place in the group** — the user's
+scheme: **B** blockers and known issues, **D** deliberately not built (denied, deferred or dismissed), **A**
+accessibility gaps, **P** planned projects, **W** waiting on browser support. The groups are `brief.md`'s sections.
+A fault waiting on browser support is a **W** whatever its kind; a fault that is two kinds at once is two items,
+each pointing at the other. A new item takes the next number in its group.
 
 **`brief.md` beside this file lists the same faults one line each, grouped by kind, and the two are
 edited together.** Anything opened, closed or renumbered here is reflected there in the same change. If closing it
@@ -32,67 +38,180 @@ reading.
 
 ### Index
 
-1. Neither animation component can reveal its own children — _postponed until the platform catches up_
-2. Planned: a consumer-facing layer of controls above the library — _deferred to a session of its own_
-3. `ColorInput` — the eyedropper — _postponed until the platform catches up_
-4. `Spotlight` — one thing deliberately not built — _open_
-5. `Scroller` — one thing deliberately not built — _open_
-6. `Carousel` — one thing deliberately not built — _open_
-7. An anchored layer trails its anchor during a scroll — _postponed until the platform catches up_
-8. `Table` — two things deliberately not built — _open_
-9. `GlassSurface`'s ripple layer shows a defect at its edge — _postponed until the platform catches up_
-10. Arbitrary placement — the gaps the trials left — _open_
-11. The Playground's painters in Windows high-contrast mode — _open, decided, not yet built_
-12. Every array lookup is trusted to find something — _decided, not yet built_
-13. Planned: drawing every component on a server — _decided, not yet built_
-14. Solid 2 — _decided, waiting on TypeScript 7.1_
-15. TypeScript 7 — _waiting on 7.1_
-16. Joining scripts in the letter-by-letter text components — _decided, not yet built_
-17. `Table`'s end-pinned column in Safari inside a scaled `Viewport` — _postponed until the platform catches up_
+**B — Blockers and known issues**
+
+- **B1.** Arbitrary placement — the gaps the trials left — _open_
+- **B2.** Every array lookup is trusted to find something — _decided, not yet built_
+
+**D — Deliberately not built — denied, deferred or dismissed**
+
+- **D1.** `Table` — rows cannot be grouped — _open_
+
+**A — Accessibility gaps**
+
+- **A1.** `Spotlight` — a prompt cannot hide the page from a screen reader — _open_
+- **A2.** `Carousel` — no keyboard route unless the consumer builds buttons — _open_
+- **A3.** `Table` — a cell holding more than one control cannot be stepped into — _open_
+- **A4.** `Scroller` — whether its buttons are reachable is the consumer's — _open_
+- **A5.** The Playground's painters in Windows high-contrast mode — _open, decided, not yet built_
+
+**P — Planned projects**
+
+- **P1.** Planned: a consumer-facing layer of controls above the library — _deferred to a session of its own_
+- **P2.** Planned: drawing every component on a server — _decided, not yet built_
+- **P3.** Solid 2 — _decided, waiting on TypeScript 7.1_
+- **P4.** TypeScript 7 — _waiting on 7.1_
+
+**W — Waiting on browser support**
+
+- **W1.** `ColorInput` — the eyedropper — _postponed until the platform catches up_
+- **W2.** Neither animation component can reveal its own children — _postponed until the platform catches up_
+- **W3.** An anchored layer trails its anchor during a scroll — _postponed until the platform catches up_
+- **W4.** `Table`'s end-pinned column in Safari inside a scaled `Viewport` — _postponed until the platform catches up_
+- **W5.** `GlassSurface`'s ripple layer shows a defect at its edge — _postponed until the platform catches up_
 
 ---
 
-## 1. Neither animation component can reveal its own children
+## B1. Arbitrary placement — the gaps the trials left
 
-**The half this item used to be mostly about is closed.** A fill that is not a photograph — a gradient, a
-solid, a pattern — is a source like any other: an SVG string as a `data:image/svg+xml,` URI, which the
-component slices exactly as it slices a photograph. It needed one library fix, quoting the cell's background
-URL, and no new machinery; see `decisions.md`. `PageComponents/SVGDefsSources` goes further and serializes
-`Shape`'s own gradients and patterns into sources, so the two drawn examples pick from the same registry the
-Shape page uses.
+Built and in use: a control's items can be placed anywhere rather than along a line, through a layout it is handed —
+a menu as a ring, page numbers round a dial, tabs as a honeycomb. The reasoning is in `decisions.md` under
+_"Arbitrary item placement"_, _"Concentric submenus"_, _"A wheel of wedges"_, _"The wheel as the ring's second
+consumer"_, _"`WheelMenu`: the wheel becomes a component"_, _"`Paginator` takes a layout"_, _"`RadioGroup` and
+`Tabs` take a layout too"_, _"Every layout sample lives in one place"_, _"`Formation` is the abstract's"_, _"The band
+and the arc are two placers"_, _"The arc can be flattened or stretched"_, _"The fan places tilted boxes"_, _"A hover
+the pointer did not cause"_, _"A placed menu walks on all four arrows"_, _"A group's radios are ordered by the
+document"_, _"Five more controls take a layout"_ and _"Hold and flick"_. What the trials left open:
 
-What is left is the other half. The React-era component could fill each cell over **its own children**, which
-is what made a reveal-over-content effect possible — an animated button, a wipe over a card. The mechanism
-that would be analogous to what the component does now is a copy of the content per cell, offset by minus its
-own position and clipped by the cell box, so a slice flies as a unit the way an image slice does. That forces
-three things: the content arrives as a render callback rather than a slot, since Solid children are real nodes
-and cannot be placed in forty-two boxes at once; the content is built once per cell, forty-two times at the
-default grid and a hundred and twenty-one in the stress case; and nothing inside can be interactive, because
-every copy is a duplicate. **The user called that too costly.** A single copy with per-cell windows is not an
-alternative — transforming a window moves the window over static content, which is a different effect.
-
-**A single picture of the content would avoid that cost, and it is postponed until browser support exists.** Cut
-one image of the element into cells and nothing has to be built per cell — a button vanishing into smoke, a card
-wiped away. The platform's answer is HTML-in-Canvas, which draws a live element into a canvas; it is a trial in
-Chrome alone and no other browser has committed to it
-([Chrome's announcement](https://developer.chrome.com/blog/html-in-canvas-origin-trial)). Copying the element into
-an SVG works everywhere today and was turned down by the user, because web fonts, images from other sites and some
-effects do not travel with the copy and the picture comes out wrong without saying so. View Transitions can
-photograph a single element but cannot hand the picture out as an image. Text alone can already be drawn into an
-image exactly, since its string and font are known — Skiper UI's
-[disintegrating text](https://skiper-ui.com/v1/skiper56) does that — but that does not reach a button with an
-icon, which is the case that was asked for.
-
-**_Elsewhere._** There is nothing to compare against, and that is the finding: no headless library
-ships anything in this family. Ark UI's set is the widest of them at forty-seven components and has no
-cell, scanline or wipe animation; Radix and React Aria own no animation component at all. What the
-motion libraries do instead is animate a property over whatever children they were handed, with no
-source image anywhere in the contract — which is the arrangement this item is asking for rather than
-the one both components have.
+- **A placed item's box is guessed rather than measured.** A layout picks each item's size from numbers it is
+  given — `itemMaxWidthRatio`, `itemWidthRatio` — while the painter's content has an intrinsic width the
+  layout never sees. Where the content is wider it simply overflows, and on a ring that means overlapping a
+  neighbor. Every one of the four arrangements built for `Stepper`, `Toolbar`, `Sortable` and `Tree` had to be
+  widened by hand until its labels fitted, which is what makes this the abstract's problem rather than each
+  demo's tuning. One case of it is closed: a nested band's wedge is no longer allowed to be narrower than the
+  item box the same layout says it will draw, which is a layout disagreeing with itself rather than with its
+  content.
+- **A laid-out control can overflow its container, and it is no longer only popups.** A ring is centered on its
+  invoker and is as large as the box its consumer gave it, so nothing stops it reaching past the edge of the
+  screen — pinning deliberately turned off the clamping that would have moved it, and concentric submenus make
+  it louder, each level enclosing the one above it. **The mechanism changed** — a layout no longer sizes
+  itself from its item count — but the question did not: nothing decides what happens when the box is too big
+  for the room. In a page's flow the same thing bites differently: a placed `Toolbar` has
+  nothing to collapse into, so a layout that outgrows its column spills rather than adapting. What should
+  happen in either case has not been decided.
+- **The flick's travel threshold is a guess, not a measurement.** `FLICK_TRAVEL_RATIO` is 0.1 of the layout's
+  own width — about 30px on the demo wheel, and proportionally more on a bigger one. It reads well enough to
+  build on, but every other tuned constant in the repo is the user's, backed by something they measured, and
+  this one is not.
 
 ---
 
-## 2. Planned: a consumer-facing layer of controls above the library — _deferred to a session of its own_
+## B2. Every array lookup is trusted to find something
+
+**What happens.** Code reads `items[index]` and uses the result as if it were there. When the index is past the end,
+the value is `undefined`, the compiler says nothing, and the fault surfaces somewhere further on — a `NaN` in a
+position, a crash reading a property of nothing. An earlier review of `ss-utils` found several of its bugs were this
+shape.
+
+**Decided by the user: turn on the compiler option that catches it, in all six packages.** The option is
+`noUncheckedIndexedAccess`: with it on, every lookup by index or by key is typed as possibly missing, so each one has
+to be checked or proved before use. It goes in `tsconfig.base.json`, which every package and Playground extends.
+`utils/tsconfig.json` does not extend the base, so it gets the option in its own file.
+
+**What it costs**, measured by passing the option by hand: 359 errors in `ss-utils`, 1,213 in the core and 1,065 in
+the Solid package; React, Vue, Svelte and the Playgrounds were not counted. Most are lookups already guarded by a
+length check the compiler cannot follow.
+
+**Not yet settled:** how each error is answered — an early return, a default, or a non-null assertion (`!`) where the
+index is already proved in range — and the order the packages are taken in.
+
+---
+
+## D1. `Table` — rows cannot be grouped
+
+The decisions behind what exists are in `decisions.md` under _"Controls: `Table`, a grid rather than a
+table, and why the markup could not be `<table>`"_. The gap, with the reason it is still one. The other gap in
+`Table`, a cell holding more than one control, is an accessibility gap and sits under A3.
+
+- **Rows cannot be grouped, and there are no aggregate rows.** A run of rows under a heading, with a totals
+  row beneath them, is a second row kind the flattener and the roving cell would both have to know about.
+
+---
+
+## A1. `Spotlight` — a prompt cannot hide the page from a screen reader
+
+The decisions behind what exists are in `decisions.md` under _"Controls: `Spotlight`, and three presets
+because a mode cannot move at runtime"_. These are the gaps, each with the reason it is still one.
+
+- **`prompt` cannot hide the page from a screen reader.** `inert` is inherited and cannot be lifted off a
+  descendant, so a mode that keeps one element live cannot seal the rest — the overlay stops the pointer and
+  the `focusin` guard stops the tab order, but a virtual cursor still reads everything behind. The only escape
+  is portalling the highlighted element into the overlay for the duration, which is far more invasive than the
+  mode is worth. Recorded as a limit of the mechanism rather than an oversight.
+
+---
+
+## A2. `Carousel` — no keyboard route unless the consumer builds buttons
+
+The decisions behind what exists are in `decisions.md` under _"Controls: `Carousel`, and the first component
+that acts without being asked"_ and _"`Carousel`: one component, and how a slide sits is a placement rule"_. The gap, with
+the reason it is still one.
+
+- **The keyboard is whatever buttons the consumer builds.** There is no arrow-key handling on the region, and the
+  carousel draws no controls of its own, so a consumer who builds no buttons on its controller has a carousel the
+  keyboard cannot reach. The published pattern puts the arrows on the buttons rather than on the region, so this
+  matches it — but it is worth knowing before it is called a bug.
+
+---
+
+## A3. `Table` — a cell holding more than one control cannot be stepped into
+
+The decisions behind what exists are in `decisions.md` under _"Controls: `Table`, a grid rather than a
+table, and why the markup could not be `<table>`"_. The gap, with the reason it is still one. The resizer's
+discoverability is **not** here: the user weighed it and chose to leave it, so it sits under _Accepted limits_
+instead.
+
+- **A cell holding more than one control cannot be stepped into.**
+  The grid is a single tab stop with a roving cell, so a cell containing two buttons can be reached but there
+  is no defined key that moves _inside_ it to choose between them. The published answer is an `F2`-style
+  interaction mode, where a key swaps the grid between navigating cells and operating whatever is in one.
+
+---
+
+## A4. `Scroller` — whether its buttons are reachable is the consumer's
+
+The decisions behind what exists are in `decisions.md` under _"Controls: `Scroller`, and why it renders no
+button of its own"_. The gap, with the reason it is still one.
+
+- **The buttons are the consumer's, so their keyboard story is too.** The component renders no button, which
+  means it cannot guarantee one is reachable, named, or in the tab order — a consumer who paints them as bare
+  divs gets a control no keyboard can reach. The library's answer is that the scrolling itself is still
+  operable, because focus moving through the strip drags the track along, so the function survives even when
+  the buttons do not. Recorded because it is a real consequence of the ownership line rather than an oversight.
+
+---
+
+## A5. The Playground's painters in Windows high-contrast mode
+
+Reachable on the Range page with Windows' high-contrast mode on, or with Chrome's DevTools emulating
+`forced-colors: active`: the track and the filled part of the range turn white on the white page, and only the
+thumb's border is left, a circle floating on nothing. High-contrast mode replaces every color the page sets with a
+few system colors of the user's choosing, and a part drawn only as a background color is repainted in the page's
+own background. The track and fill measured 1:1 against the page there, where WCAG 1.4.11 asks parts of a control
+for 3:1. Found by an outside review, which tested Range only.
+
+**Decided by the user: every painter, not just Range, and later rather than now.** Nothing in the Playground or
+the library mentions `forced-colors`, so any painter whose shapes are background colors alone will vanish the same
+way; fixing Range by itself would leave the rest broken for the same reason. The work is to go through every
+Playground painter with forced colors emulated and, for each that vanishes, give it a `@media (forced-colors:
+active)` rule drawing its shapes in system colors (`CanvasText` for a track or an outline, `Highlight` for a
+selected or filled part), with `forced-color-adjust` left alone unless a part has to keep its own color. **The
+normal theme does not change**: this is the user's styling, and the rules apply only while high-contrast mode is
+on.
+
+---
+
+## P1. Planned: a consumer-facing layer of controls above the library — _deferred to a session of its own_
 
 **Deferred to a near-future session of its own**, by the user, because bundling it with the components then in
 progress would have been awkward. It is no longer deferred indefinitely. The packaging question inside it is a
@@ -186,7 +305,71 @@ yet.
 
 ---
 
-## 3. `ColorInput` — the eyedropper — _postponed until the platform catches up_
+## P2. Planned: drawing every component on a server
+
+**What a consumer meets today.** Next.js, Nuxt, SvelteKit and SolidStart draw a page on a server first, then hand it
+to the browser. Whether these components can be drawn there is not known: the built core and `ss-utils` load in Node
+without touching the browser (probed), but no component has been drawn on a server. The React package also carries no
+`"use client"` line, so a Next.js consumer has to wrap each component in a file of their own before it will load.
+
+**Decided by the user.** Each component package's README says **"browser only, server rendering not tested"**, so
+nobody is misled meanwhile; that sentence is already written (`ss-utils`' README does not carry it, since that package
+loads in Node). **This item is the project of making it true the other way**: every component draws on a server
+without error and takes over in the browser without a mismatch, tested in a small app per framework — Next.js, Nuxt,
+SvelteKit and SolidStart.
+
+**Not yet settled:** whether the React package gains a `"use client"` line as part of it.
+
+---
+
+## P3. Solid 2
+
+**What a consumer meets today.** Solid 2 is out (`solid-js` 2.0.3, `@solidjs/router` 2.0.1). The Solid package
+asks for `^1.9.15`, so a consumer on Solid 2 gets a warning on install, and the package uses functions Solid 2
+removed.
+
+**Decided by the user: a port, done together with item P4 once TypeScript 7.1 is out** — one rewrite rather than
+two. Solid 2 removes `on` (imported in 45 files of the Solid package), `createComputed` (12), `batch` (4) and
+`createResource` (2); each use is rewritten to Solid 2's equivalent, and the Playground's router moves to 2.0 with
+it.
+
+**The rest of the rewrite**, from Solid's migration guide (`documentation/solid-2.0/MIGRATION.md` in
+`solidjs/solid`):
+
+- Every `createEffect` splits into two functions — one that reads the values, one that acts on them. This is the
+  bulk of the work: a rewrite of each effect, not a rename.
+- `onMount` becomes `onSettled`, `<Index>` becomes `<For keyed={false}>`, `splitProps` becomes `omit`,
+  `mergeProps` becomes `merge`, and `Context.Provider` becomes the context itself (`<Theme value={…}>`).
+- Store setters take a draft to change in place, instead of a path or a new value; `createStore` is imported from
+  `solid-js`, no longer `solid-js/store`.
+- `solid-js/web` becomes the `@solidjs/web` package, and `jsxImportSource` in `tsconfig.base.json` becomes
+  `@solidjs/web`.
+- The build plugin `vite-plugin-solid` is replaced by `@solidjs/vite-plugin` (3.x), in both the Solid package and
+  `playground-solid`.
+- Every update is batched: a value written is not seen by a read until the batch finishes (`flush()` forces it).
+  Expect specs that check timing to go red; per `CLAUDE.md`, ask before changing either side.
+
+**Could be split across agents**, one per group of components, once the shared parts (imports, build plugin, the
+`tsconfig` setting) have landed.
+
+**Not yet settled:** whether the package then asks for Solid 2 only, or keeps working on Solid 1 too.
+
+---
+
+## P4. TypeScript 7
+
+**Waiting on TypeScript 7.1**, by the user: 7.0 broke some build tools. The repository stays on 6 until then
+(`decisions.md`, under _"TypeScript stays on 6 until 7.1"_). When 7.1 is out, the move is to update `typescript`
+and get the type check green in every package, alongside item P3.
+
+**What 7.0 broke here**: it has no interface that code can call into, and four things here call it — the script
+that builds the Playground's props tables (`playground/vite/componentApiBuild.ts`), tsup's declaration build,
+`vue-tsc` and `svelte-check`. 7.1 is to bring a new and different interface, so the props-table script will need
+rewriting against it, and the Vue and Svelte checkers must support 7.1 before those two packages can move.
+
+---
+
+## W1. `ColorInput` — the eyedropper — _postponed until the platform catches up_
 
 `ColorInput` is the custom picker now; the decisions are in `decisions.md` under the `ColorArea` heading.
 Having no system color picker to fall back on is the cost of owning the surface, recorded in `decisions.md`.
@@ -235,46 +418,47 @@ Having no system color picker to fall back on is the cost of owning the surface,
 
 ---
 
-## 4. `Spotlight` — one thing deliberately not built
+## W2. Neither animation component can reveal its own children
 
-The decisions behind what exists are in `decisions.md` under _"Controls: `Spotlight`, and three presets
-because a mode cannot move at runtime"_. These are the gaps, each with the reason it is still one.
+**The half this item used to be mostly about is closed.** A fill that is not a photograph — a gradient, a
+solid, a pattern — is a source like any other: an SVG string as a `data:image/svg+xml,` URI, which the
+component slices exactly as it slices a photograph. It needed one library fix, quoting the cell's background
+URL, and no new machinery; see `decisions.md`. `PageComponents/SVGDefsSources` goes further and serializes
+`Shape`'s own gradients and patterns into sources, so the two drawn examples pick from the same registry the
+Shape page uses.
 
-- **`prompt` cannot hide the page from a screen reader.** `inert` is inherited and cannot be lifted off a
-  descendant, so a mode that keeps one element live cannot seal the rest — the overlay stops the pointer and
-  the `focusin` guard stops the tab order, but a virtual cursor still reads everything behind. The only escape
-  is portalling the highlighted element into the overlay for the duration, which is far more invasive than the
-  mode is worth. Recorded as a limit of the mechanism rather than an oversight.
+What is left is the other half. The React-era component could fill each cell over **its own children**, which
+is what made a reveal-over-content effect possible — an animated button, a wipe over a card. The mechanism
+that would be analogous to what the component does now is a copy of the content per cell, offset by minus its
+own position and clipped by the cell box, so a slice flies as a unit the way an image slice does. That forces
+three things: the content arrives as a render callback rather than a slot, since Solid children are real nodes
+and cannot be placed in forty-two boxes at once; the content is built once per cell, forty-two times at the
+default grid and a hundred and twenty-one in the stress case; and nothing inside can be interactive, because
+every copy is a duplicate. **The user called that too costly.** A single copy with per-cell windows is not an
+alternative — transforming a window moves the window over static content, which is a different effect.
+
+**A single picture of the content would avoid that cost, and it is postponed until browser support exists.** Cut
+one image of the element into cells and nothing has to be built per cell — a button vanishing into smoke, a card
+wiped away. The platform's answer is HTML-in-Canvas, which draws a live element into a canvas; it is a trial in
+Chrome alone and no other browser has committed to it
+([Chrome's announcement](https://developer.chrome.com/blog/html-in-canvas-origin-trial)). Copying the element into
+an SVG works everywhere today and was turned down by the user, because web fonts, images from other sites and some
+effects do not travel with the copy and the picture comes out wrong without saying so. View Transitions can
+photograph a single element but cannot hand the picture out as an image. Text alone can already be drawn into an
+image exactly, since its string and font are known — Skiper UI's
+[disintegrating text](https://skiper-ui.com/v1/skiper56) does that — but that does not reach a button with an
+icon, which is the case that was asked for.
+
+**_Elsewhere._** There is nothing to compare against, and that is the finding: no headless library
+ships anything in this family. Ark UI's set is the widest of them at forty-seven components and has no
+cell, scanline or wipe animation; Radix and React Aria own no animation component at all. What the
+motion libraries do instead is animate a property over whatever children they were handed, with no
+source image anywhere in the contract — which is the arrangement this item is asking for rather than
+the one both components have.
 
 ---
 
-## 5. `Scroller` — one thing deliberately not built
-
-The decisions behind what exists are in `decisions.md` under _"Controls: `Scroller`, and why it renders no
-button of its own"_. The gap, with the reason it is still one.
-
-- **The buttons are the consumer's, so their keyboard story is too.** The component renders no button, which
-  means it cannot guarantee one is reachable, named, or in the tab order — a consumer who paints them as bare
-  divs gets a control no keyboard can reach. The library's answer is that the scrolling itself is still
-  operable, because focus moving through the strip drags the track along, so the function survives even when
-  the buttons do not. Recorded because it is a real consequence of the ownership line rather than an oversight.
-
----
-
-## 6. `Carousel` — one thing deliberately not built
-
-The decisions behind what exists are in `decisions.md` under _"Controls: `Carousel`, and the first component
-that acts without being asked"_ and _"`Carousel`: one component, and how a slide sits is a placement rule"_. The gap, with
-the reason it is still one.
-
-- **The keyboard is whatever buttons the consumer builds.** There is no arrow-key handling on the region, and the
-  carousel draws no controls of its own, so a consumer who builds no buttons on its controller has a carousel the
-  keyboard cannot reach. The published pattern puts the arrows on the buttons rather than on the region, so this
-  matches it — but it is worth knowing before it is called a bug.
-
----
-
-## 7. An anchored layer trails its anchor during a scroll — _postponed until the platform catches up_
+## W3. An anchored layer trails its anchor during a scroll — _postponed until the platform catches up_
 
 **While something is moving, the position an anchored layer paints at is the position its anchor was in one
 frame ago.** At rest the last frame catches up, so it looks settled and only moves when something else does.
@@ -360,198 +544,7 @@ neither was tried.
 
 ---
 
-## 8. `Table` — two things deliberately not built
-
-The decisions behind what exists are in `decisions.md` under _"Controls: `Table`, a grid rather than a
-table, and why the markup could not be `<table>`"_. These are the gaps, each with the reason it is still one.
-The resizer's discoverability is **not** here: the user weighed it and chose to leave it, so it sits under
-_Accepted limits_ instead.
-
-- **Rows cannot be grouped, and there are no aggregate rows.** A run of rows under a heading, with a totals
-  row beneath them, is a second row kind the flattener and the roving cell would both have to know about.
-- **A cell holding more than one control cannot be stepped into, and this one has an accessibility cost.**
-  The grid is a single tab stop with a roving cell, so a cell containing two buttons can be reached but there
-  is no defined key that moves _inside_ it to choose between them. The published answer is an `F2`-style
-  interaction mode, where a key swaps the grid between navigating cells and operating whatever is in one.
-
----
-
-## 9. `GlassSurface`'s ripple layer shows a defect at its edge — _postponed until the platform catches up_
-
-The component is built and works; the reasoning is in `decisions.md` under _"`GlassSurface`, and the two things
-that decide its shape"_. `GlassSurface` sits under `Composites`, which the Playground hides behind
-`SHOW_COMPOSITES` — that flag is what decides visibility by design, so the page not being in the menu is not a gap.
-
-**The ripple layer's edge shows a defect under real GPU rendering, and it is postponed rather than fixed.** Clipping
-the ripple layer with `clip-path`, an ancestor's `overflow: hidden`, or a `feComposite` mask built into the filter
-itself all either reproduce the fault or introduce a different one, a precise notch at two diagonally opposite
-corners, confirmed in a real Microsoft Edge window and unaffected by curve resolution or device pixel ratio — see
-`decisions.md` for the full investigation. This is not a bug particular to this codebase: the W3C SVG working group
-has an open issue ([w3c/svgwg#1142](https://github.com/w3c/svgwg/issues/1142)) asking for an interoperable way to do
-exactly this — backdrop displacement for "liquid glass" UI — because `backdrop-filter` combined with
-`feDisplacementMap` is not currently reliable, and Safari does not implement the combination at all
-([WebKit bug 245510](https://bugs.webkit.org/show_bug.cgi?id=245510)). **Do not propose a CSS-only or
-filter-internal workaround** — every shape one could take was tried and is recorded in `decisions.md`. Re-open when
-the platform actually supports this, which the W3C issue above is the thing to watch.
-
----
-
-## 10. Arbitrary placement — the gaps the trials left
-
-Built and in use: a control's items can be placed anywhere rather than along a line, through a layout it is handed —
-a menu as a ring, page numbers round a dial, tabs as a honeycomb. The reasoning is in `decisions.md` under
-_"Arbitrary item placement"_, _"Concentric submenus"_, _"A wheel of wedges"_, _"The wheel as the ring's second
-consumer"_, _"`WheelMenu`: the wheel becomes a component"_, _"`Paginator` takes a layout"_, _"`RadioGroup` and
-`Tabs` take a layout too"_, _"Every layout sample lives in one place"_, _"`Formation` is the abstract's"_, _"The band
-and the arc are two placers"_, _"The arc can be flattened or stretched"_, _"The fan places tilted boxes"_, _"A hover
-the pointer did not cause"_, _"A placed menu walks on all four arrows"_, _"A group's radios are ordered by the
-document"_, _"Five more controls take a layout"_ and _"Hold and flick"_. What the trials left open:
-
-- **A placed item's box is guessed rather than measured.** A layout picks each item's size from numbers it is
-  given — `itemMaxWidthRatio`, `itemWidthRatio` — while the painter's content has an intrinsic width the
-  layout never sees. Where the content is wider it simply overflows, and on a ring that means overlapping a
-  neighbor. Every one of the four arrangements built for `Stepper`, `Toolbar`, `Sortable` and `Tree` had to be
-  widened by hand until its labels fitted, which is what makes this the abstract's problem rather than each
-  demo's tuning. One case of it is closed: a nested band's wedge is no longer allowed to be narrower than the
-  item box the same layout says it will draw, which is a layout disagreeing with itself rather than with its
-  content.
-- **A laid-out control can overflow its container, and it is no longer only popups.** A ring is centered on its
-  invoker and is as large as the box its consumer gave it, so nothing stops it reaching past the edge of the
-  screen — pinning deliberately turned off the clamping that would have moved it, and concentric submenus make
-  it louder, each level enclosing the one above it. **The mechanism changed** — a layout no longer sizes
-  itself from its item count — but the question did not: nothing decides what happens when the box is too big
-  for the room. In a page's flow the same thing bites differently: a placed `Toolbar` has
-  nothing to collapse into, so a layout that outgrows its column spills rather than adapting. What should
-  happen in either case has not been decided.
-- **The flick's travel threshold is a guess, not a measurement.** `FLICK_TRAVEL_RATIO` is 0.1 of the layout's
-  own width — about 30px on the demo wheel, and proportionally more on a bigger one. It reads well enough to
-  build on, but every other tuned constant in the repo is the user's, backed by something they measured, and
-  this one is not.
-
----
-
-## 11. The Playground's painters in Windows high-contrast mode
-
-Reachable on the Range page with Windows' high-contrast mode on, or with Chrome's DevTools emulating
-`forced-colors: active`: the track and the filled part of the range turn white on the white page, and only the
-thumb's border is left, a circle floating on nothing. High-contrast mode replaces every color the page sets with a
-few system colors of the user's choosing, and a part drawn only as a background color is repainted in the page's
-own background. The track and fill measured 1:1 against the page there, where WCAG 1.4.11 asks parts of a control
-for 3:1. Found by an outside review, which tested Range only.
-
-**Decided by the user: every painter, not just Range, and later rather than now.** Nothing in the Playground or
-the library mentions `forced-colors`, so any painter whose shapes are background colors alone will vanish the same
-way; fixing Range by itself would leave the rest broken for the same reason. The work is to go through every
-Playground painter with forced colors emulated and, for each that vanishes, give it a `@media (forced-colors:
-active)` rule drawing its shapes in system colors (`CanvasText` for a track or an outline, `Highlight` for a
-selected or filled part), with `forced-color-adjust` left alone unless a part has to keep its own color. **The
-normal theme does not change**: this is the user's styling, and the rules apply only while high-contrast mode is
-on.
-
----
-
-## 12. Every array lookup is trusted to find something
-
-**What happens.** Code reads `items[index]` and uses the result as if it were there. When the index is past the end,
-the value is `undefined`, the compiler says nothing, and the fault surfaces somewhere further on — a `NaN` in a
-position, a crash reading a property of nothing. An earlier review of `ss-utils` found several of its bugs were this
-shape.
-
-**Decided by the user: turn on the compiler option that catches it, in all six packages.** The option is
-`noUncheckedIndexedAccess`: with it on, every lookup by index or by key is typed as possibly missing, so each one has
-to be checked or proved before use. It goes in `tsconfig.base.json`, which every package and Playground extends.
-`utils/tsconfig.json` does not extend the base, so it gets the option in its own file.
-
-**What it costs**, measured by passing the option by hand: 359 errors in `ss-utils`, 1,213 in the core and 1,065 in
-the Solid package; React, Vue, Svelte and the Playgrounds were not counted. Most are lookups already guarded by a
-length check the compiler cannot follow.
-
-**Not yet settled:** how each error is answered — an early return, a default, or a non-null assertion (`!`) where the
-index is already proved in range — and the order the packages are taken in.
-
----
-
-## 13. Planned: drawing every component on a server
-
-**What a consumer meets today.** Next.js, Nuxt, SvelteKit and SolidStart draw a page on a server first, then hand it
-to the browser. Whether these components can be drawn there is not known: the built core and `ss-utils` load in Node
-without touching the browser (probed), but no component has been drawn on a server. The React package also carries no
-`"use client"` line, so a Next.js consumer has to wrap each component in a file of their own before it will load.
-
-**Decided by the user.** Each component package's README says **"browser only, server rendering not tested"**, so
-nobody is misled meanwhile; that sentence is already written (`ss-utils`' README does not carry it, since that package
-loads in Node). **This item is the project of making it true the other way**: every component draws on a server
-without error and takes over in the browser without a mismatch, tested in a small app per framework — Next.js, Nuxt,
-SvelteKit and SolidStart.
-
-**Not yet settled:** whether the React package gains a `"use client"` line as part of it.
-
----
-
-## 14. Solid 2
-
-**What a consumer meets today.** Solid 2 is out (`solid-js` 2.0.3, `@solidjs/router` 2.0.1). The Solid package
-asks for `^1.9.15`, so a consumer on Solid 2 gets a warning on install, and the package uses functions Solid 2
-removed.
-
-**Decided by the user: a port, done together with item 15 once TypeScript 7.1 is out** — one rewrite rather than
-two. Solid 2 removes `on` (imported in 45 files of the Solid package), `createComputed` (12), `batch` (4) and
-`createResource` (2); each use is rewritten to Solid 2's equivalent, and the Playground's router moves to 2.0 with
-it.
-
-**The rest of the rewrite**, from Solid's migration guide (`documentation/solid-2.0/MIGRATION.md` in
-`solidjs/solid`):
-
-- Every `createEffect` splits into two functions — one that reads the values, one that acts on them. This is the
-  bulk of the work: a rewrite of each effect, not a rename.
-- `onMount` becomes `onSettled`, `<Index>` becomes `<For keyed={false}>`, `splitProps` becomes `omit`,
-  `mergeProps` becomes `merge`, and `Context.Provider` becomes the context itself (`<Theme value={…}>`).
-- Store setters take a draft to change in place, instead of a path or a new value; `createStore` is imported from
-  `solid-js`, no longer `solid-js/store`.
-- `solid-js/web` becomes the `@solidjs/web` package, and `jsxImportSource` in `tsconfig.base.json` becomes
-  `@solidjs/web`.
-- The build plugin `vite-plugin-solid` is replaced by `@solidjs/vite-plugin` (3.x), in both the Solid package and
-  `playground-solid`.
-- Every update is batched: a value written is not seen by a read until the batch finishes (`flush()` forces it).
-  Expect specs that check timing to go red; per `CLAUDE.md`, ask before changing either side.
-
-**Could be split across agents**, one per group of components, once the shared parts (imports, build plugin, the
-`tsconfig` setting) have landed.
-
-**Not yet settled:** whether the package then asks for Solid 2 only, or keeps working on Solid 1 too.
-
----
-
-## 15. TypeScript 7
-
-**Waiting on TypeScript 7.1**, by the user: 7.0 broke some build tools. The repository stays on 6 until then
-(`decisions.md`, under _"TypeScript stays on 6 until 7.1"_). When 7.1 is out, the move is to update `typescript`
-and get the type check green in every package, alongside item 14.
-
-**What 7.0 broke here**: it has no interface that code can call into, and four things here call it — the script
-that builds the Playground's props tables (`playground/vite/componentApiBuild.ts`), tsup's declaration build,
-`vue-tsc` and `svelte-check`. 7.1 is to bring a new and different interface, so the props-table script will need
-rewriting against it, and the Vue and Svelte checkers must support 7.1 before those two packages can move.
-
----
-
-## 16. Joining scripts in the letter-by-letter text components
-
-**What a reader sees.** `ScrambleText` and `Typewriter` put each character in a box of its own while they animate,
-and so does `PaintedText` while a wrapper drives it or its letters push each other. In Arabic, and any other script
-whose letters join, the letters come out unjoined, and right to left text runs the wrong way, because a browser only
-shapes and orders letters within one box — CSS Text 3 §7.3 keeps shaping only across inline boxes, and a box per
-letter is an inline-block. Accented letters and joined emoji are not part of this item: those are split by
-grapheme, which fixed them.
-
-**Decided by the user: a later piece of work.** A run of a joining or right-to-left script keeps a word in one box,
-animated as one piece, rather than a box per character. **Not yet settled:** how a word moves where each letter used
-to move on its own (one timing for the word, or the word's first letter's), and how the components tell which runs
-need it.
-
----
-
-## 17. `Table`'s end-pinned column in Safari inside a scaled `Viewport` — _postponed until the platform catches up_
+## W4. `Table`'s end-pinned column in Safari inside a scaled `Viewport` — _postponed until the platform catches up_
 
 **What a reader sees.** A table with a column pinned to the end edge, inside a `Viewport` that scales its content
 (any scale but 1), shows that column in Safari about 34 layout pixels further toward the end than it belongs — partly
@@ -569,6 +562,26 @@ Playground scale by about 1.07.
 miscalculation by hand, and would itself break once WebKit is fixed. **The trigger is checkable**: re-open when bug
 267765 is resolved, and confirm with `table.spec.ts`'s _"a pinned column stays put at either edge"_ under a
 `Viewport` scale other than 1 in WebKit.
+
+---
+
+## W5. `GlassSurface`'s ripple layer shows a defect at its edge — _postponed until the platform catches up_
+
+The component is built and works; the reasoning is in `decisions.md` under _"`GlassSurface`, and the two things
+that decide its shape"_. `GlassSurface` sits under `Composites`, which the Playground hides behind
+`SHOW_COMPOSITES` — that flag is what decides visibility by design, so the page not being in the menu is not a gap.
+
+**The ripple layer's edge shows a defect under real GPU rendering, and it is postponed rather than fixed.** Clipping
+the ripple layer with `clip-path`, an ancestor's `overflow: hidden`, or a `feComposite` mask built into the filter
+itself all either reproduce the fault or introduce a different one, a precise notch at two diagonally opposite
+corners, confirmed in a real Microsoft Edge window and unaffected by curve resolution or device pixel ratio — see
+`decisions.md` for the full investigation. This is not a bug particular to this codebase: the W3C SVG working group
+has an open issue ([w3c/svgwg#1142](https://github.com/w3c/svgwg/issues/1142)) asking for an interoperable way to do
+exactly this — backdrop displacement for "liquid glass" UI — because `backdrop-filter` combined with
+`feDisplacementMap` is not currently reliable, and Safari does not implement the combination at all
+([WebKit bug 245510](https://bugs.webkit.org/show_bug.cgi?id=245510)). **Do not propose a CSS-only or
+filter-internal workaround** — every shape one could take was tried and is recorded in `decisions.md`. Re-open when
+the platform actually supports this, which the W3C issue above is the thing to watch.
 
 ---
 
@@ -1086,7 +1099,7 @@ mostly reachable with what exists.
 [Skiper UI](https://skiper-ui.com)**, which is every catalog it set out to browse. What was taken up from Magic UI
 and Skiper UI is numbered. Animata, Aceternity UI and Motion Primitives gave nothing to take: the first had nothing
 past what exists, the second is mostly graphics-card spectacle, and the third's dock is kept only as a reference for
-how arrangements move. Element pictures, for cutting a live button into pieces, are postponed under item 1 until
+how arrangements move. Element pictures, for cutting a live button into pieces, are postponed under item W2 until
 browser support exists.
 
 ### A fourth round of Exotics candidates, and what became of each

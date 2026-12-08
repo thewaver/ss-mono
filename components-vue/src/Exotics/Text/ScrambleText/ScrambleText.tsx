@@ -1,6 +1,7 @@
-import { Fragment, type SlotsType, computed, defineComponent, onScopeDispose } from "vue";
+import { Fragment, type SlotsType, computed, defineComponent, onScopeDispose, shallowRef } from "vue";
 
 import {
+    LetterDriverStyles,
     LetterDriverUtils,
     type LetterState,
     SCRAMBLE_TEXT_DEFAULTS,
@@ -9,7 +10,7 @@ import {
     ScrambleTextUtils,
 } from "@thewaver/ss-components";
 import { ScrambleTextConst } from "@thewaver/ss-components/internal";
-import { StringUtils } from "@thewaver/ss-utils";
+import { StringUtils, type TextDirection } from "@thewaver/ss-utils";
 
 import { provideLetterDriverContext } from "../../../Abstracts/LetterDriver/LetterDriver.context";
 import { watchAfterRender } from "../../../Utils/effectUtils";
@@ -25,15 +26,25 @@ export const ScrambleText = defineComponent(
         const getIsDriven = () => registryState.value.entries.length > 0;
 
         const characters = computed(() =>
-            getIsDriven() ? registryState.value.characters : StringUtils.splitGraphemes(props.text ?? ""),
+            getIsDriven() ? registryState.value.characters : StringUtils.splitSeparableLetters(props.text ?? ""),
         );
         const segments = computed(() => ScrambleTextUtils.getSegments(characters.value));
 
-        const glyphSets = computed(() => {
-            const computeGlyphs = props.computeGlyphs ?? SCRAMBLE_TEXT_DEFAULTS.computeGlyphs;
+        const glyphSets = computed(() =>
+            ScrambleTextUtils.computeGlyphSets(
+                characters.value,
+                props.computeGlyphs ?? SCRAMBLE_TEXT_DEFAULTS.computeGlyphs,
+            ),
+        );
 
-            return characters.value.map((character) => Array.from(computeGlyphs(character)));
+        const wordRef = shallowRef<HTMLElement>();
+        const baseDirection = shallowRef<TextDirection>("ltr");
+
+        watchAfterRender([characters], () => {
+            baseDirection.value = LetterDriverUtils.getBaseDirection(wordRef.value);
         });
+
+        const directions = computed(() => LetterDriverUtils.computeDirections(characters.value, baseDirection.value));
 
         const getSettleDurationMs = () => props.settleDurationMs ?? SCRAMBLE_TEXT_DEFAULTS.settleDurationMs;
         const getSettleDelayMs = () => props.settleDelayMs ?? ScrambleTextConst.NO_DELAY;
@@ -111,36 +122,61 @@ export const ScrambleText = defineComponent(
         return () => {
             const timing = getTiming();
 
+            const renderCharacters = (indices: number[]) =>
+                indices.map((index) => {
+                    const isSettled = ScrambleTextUtils.getIsSettled(timing, settleTimes.value[index], index);
+                    const isPending = ScrambleTextUtils.getIsPending(timing, startTimes.value[index]);
+
+                    return (
+                        <span key={index} class={ScrambleTextStyles.scrambleTextCharacter}>
+                            <span class={isSettled ? undefined : ScrambleTextStyles.scrambleTextSettling}>
+                                {characters.value[index]}
+                            </span>
+
+                            {!isSettled && !isPending && (
+                                <span class={ScrambleTextStyles.scrambleTextNoise} aria-hidden="true">
+                                    {noise.value[index]}
+                                </span>
+                            )}
+                        </span>
+                    );
+                });
+
+            const firstWordIndex = segments.value.findIndex((segment) => !segment.isWhitespace);
+
             const ownText = getIsDriven()
                 ? undefined
                 : segments.value.map((segment, segmentIndex) =>
                       segment.isWhitespace ? (
                           <Fragment key={segmentIndex}>{segment.characters.join("")}</Fragment>
                       ) : (
-                          <span key={segmentIndex} class={ScrambleTextStyles.scrambleTextWord}>
-                              {segment.characters.map((character, offset) => {
-                                  const index = segment.startIndex + offset;
-                                  const isSettled = ScrambleTextUtils.getIsSettled(
-                                      timing,
-                                      settleTimes.value[index],
-                                      index,
-                                  );
-                                  const isPending = ScrambleTextUtils.getIsPending(timing, startTimes.value[index]);
-
-                                  return (
-                                      <span key={offset} class={ScrambleTextStyles.scrambleTextCharacter}>
-                                          <span class={isSettled ? undefined : ScrambleTextStyles.scrambleTextSettling}>
-                                              {character}
-                                          </span>
-
-                                          {!isSettled && !isPending && (
-                                              <span class={ScrambleTextStyles.scrambleTextNoise} aria-hidden="true">
-                                                  {noise.value[index]}
+                          <span
+                              key={segmentIndex}
+                              ref={segmentIndex === firstWordIndex ? wordRef : undefined}
+                              class={ScrambleTextStyles.scrambleTextWord}
+                          >
+                              {LetterDriverUtils.groupRuns(
+                                  directions.value,
+                                  segment.startIndex,
+                                  segment.startIndex + segment.characters.length,
+                              ).map((run, runIndex) => (
+                                  <span key={runIndex} class={LetterDriverStyles.letterDriverRun[run.direction]}>
+                                      {run.groups.map((group) =>
+                                          group.isNumber ? (
+                                              <span
+                                                  key={group.indices[0]}
+                                                  class={LetterDriverStyles.letterDriverNumber}
+                                              >
+                                                  {renderCharacters(group.indices)}
                                               </span>
-                                          )}
-                                      </span>
-                                  );
-                              })}
+                                          ) : (
+                                              <Fragment key={group.indices[0]}>
+                                                  {renderCharacters(group.indices)}
+                                              </Fragment>
+                                          ),
+                                      )}
+                                  </span>
+                              ))}
                           </span>
                       ),
                   );

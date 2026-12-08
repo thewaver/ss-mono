@@ -120,7 +120,12 @@ test("the gaps between the words are left alone, so only the characters are wrap
             const characters = [...document.querySelectorAll(`${value.scope} [data-demo] span`)].filter(
                 (element) => element.firstElementChild?.childElementCount === 0,
             );
-            const clone = characters[0]?.parentElement?.parentElement?.cloneNode(true) as HTMLElement;
+            const last = characters.at(-1);
+            let text = characters[0]?.parentElement;
+
+            while (text && last && !text.contains(last)) text = text.parentElement;
+
+            const clone = text?.cloneNode(true) as HTMLElement;
 
             for (const hidden of clone.querySelectorAll(value.noise)) hidden.remove();
 

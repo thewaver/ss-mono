@@ -11,6 +11,7 @@
         PaintedTextStyles as styles,
     } from "@thewaver/ss-components";
     import { PaintedTextConst } from "@thewaver/ss-components/internal";
+    import type { TextDirection } from "@thewaver/ss-utils";
 
     import { InteractionTrackerSvelteUtils } from "../../../Abstracts/InteractionTracker/InteractionTrackerSvelte.utils.svelte.js";
     import { getLetterDriverContext } from "../../../Abstracts/LetterDriver/LetterDriver.context.js";
@@ -112,6 +113,26 @@
         const letters = getLayoutState().letters;
 
         registration?.setCharacters(letters.map((letter) => letter.character));
+    });
+
+    const letterKey = $derived(getLayoutState().letters.map((letter) => letter.character).join("\u0000"));
+
+    let baseDirection = $state<TextDirection>("ltr");
+
+    $effect(() => {
+        const element = root;
+
+        void letterKey;
+
+        baseDirection = LetterDriverUtils.getBaseDirection(element);
+    });
+
+    const directions = $derived.by(() => {
+        void letterKey;
+
+        const characters = untrack(() => getLayoutState().letters.map((letter) => letter.character));
+
+        return LetterDriverUtils.computeDirections(characters, baseDirection);
     });
 
     $effect(() => {
@@ -252,8 +273,13 @@
             {@const letterState = driver?.getLetterState(offset + index)}
             <text
                 class={styles.paintedTextLayer}
-                x={letterState?.glyph ? letter.x + letter.width * 0.5 : letter.x}
+                x={letterState?.glyph
+                    ? letter.x + letter.width * 0.5
+                    : directions[index]?.direction === "rtl"
+                      ? letter.x + letter.width
+                      : letter.x}
                 y={letter.baseline}
+                direction={directions[index]?.direction}
                 text-anchor={letterState?.glyph ? "middle" : undefined}
                 style={toStyle({ ...getLayoutState().runs[letter.runIndex ?? 0]?.style, ...getLetterStyle(index) })}
                 >{letterState?.glyph ?? letter.character}</text
@@ -270,8 +296,13 @@
             <g transform={`translate(${placement.point.x} ${placement.point.y}) rotate(${placement.angle})`}>
                 <text
                     class={styles.paintedTextLayer}
-                    x={letterState?.glyph ? 0 : -placement.advance * 0.5}
+                    x={letterState?.glyph
+                        ? 0
+                        : directions[index]?.direction === "rtl"
+                          ? placement.advance * 0.5
+                          : -placement.advance * 0.5}
                     y={0}
+                    direction={directions[index]?.direction}
                     text-anchor={letterState?.glyph ? "middle" : undefined}
                     style={toStyle({
                         ...getLayoutState().runs[letter.runIndex ?? 0]?.style,

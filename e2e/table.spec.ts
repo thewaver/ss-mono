@@ -521,7 +521,7 @@ const frameOf = (page: Page, scope: string) => page.locator(grid(scope)).locator
 const leftOf = async (locator: Locator) => (await locator.boundingBox())!.x;
 
 /**
- * WebKit misplaces an end-sticky cell inside a scaled ancestor (WebKit bug 267765, `backlog.md` item 17), so there the
+ * WebKit misplaces an end-sticky cell inside a scaled ancestor (WebKit bug 267765, `backlog.md` item W4), so there the
  * end pin is left unchecked until that is fixed; the start pin is checked everywhere.
  */
 test("a pinned column stays put at either edge while the columns between them scroll sideways", async ({

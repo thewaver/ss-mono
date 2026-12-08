@@ -1,7 +1,8 @@
-import { Index, Show, createEffect, createMemo, on, onCleanup, onMount } from "solid-js";
+import { For, Index, Show, createEffect, createMemo, createSignal, on, onCleanup, onMount, untrack } from "solid-js";
 import type { ParentProps } from "solid-js";
 
 import {
+    LetterDriverStyles,
     LetterDriverUtils,
     type LetterState,
     SCRAMBLE_TEXT_DEFAULTS,
@@ -18,6 +19,8 @@ import { accessStore } from "../../../Utils/storeUtils";
 import type { ScrambleTextProps } from "./ScrambleTextSolid.types";
 
 export const ScrambleText = (props: ParentProps<ScrambleTextProps>) => {
+    const [getWordRef, setWordRef] = createSignal<HTMLElement>();
+
     const registry = LetterDriverUtils.createRegistry();
 
     const getIsDriven = accessStore(registry, (state) => state.entries.length > 0);
@@ -25,18 +28,23 @@ export const ScrambleText = (props: ParentProps<ScrambleTextProps>) => {
     const getDrivenCharacters = accessStore(registry, (state) => state.characters);
 
     const getCharacters = createMemo(
-        () => (getIsDriven() ? getDrivenCharacters() : StringUtils.splitGraphemes(access(props.text) ?? "")),
+        () => (getIsDriven() ? getDrivenCharacters() : StringUtils.splitSeparableLetters(access(props.text) ?? "")),
         undefined,
         { equals: (a, b) => a.join("") === b.join("") },
     );
 
     const getSegments = createMemo(() => ScrambleTextUtils.getSegments(getCharacters()));
 
-    const getGlyphSets = createMemo(() => {
-        const computeGlyphs = props.computeGlyphs ?? SCRAMBLE_TEXT_DEFAULTS.computeGlyphs;
+    const getDirections = createMemo(() =>
+        LetterDriverUtils.computeDirections(getCharacters(), LetterDriverUtils.getBaseDirection(getWordRef())),
+    );
 
-        return getCharacters().map((character) => Array.from(computeGlyphs(character)));
-    });
+    const getGlyphSets = createMemo(() =>
+        ScrambleTextUtils.computeGlyphSets(
+            getCharacters(),
+            props.computeGlyphs ?? SCRAMBLE_TEXT_DEFAULTS.computeGlyphs,
+        ),
+    );
 
     const getSettleDurationMs = createMemo(
         () => access(props.settleDurationMs) ?? SCRAMBLE_TEXT_DEFAULTS.settleDurationMs,
@@ -114,6 +122,24 @@ export const ScrambleText = (props: ParentProps<ScrambleTextProps>) => {
         };
     };
 
+    const renderCharacters = (indices: number[]) => (
+        <For each={indices}>
+            {(index) => (
+                <span class={styles.scrambleTextCharacter}>
+                    <span classList={{ [styles.scrambleTextSettling]: !getIsSettled(index) }}>
+                        {getCharacters()[index]}
+                    </span>
+
+                    {!getIsSettled(index) && !getIsPending(index) && (
+                        <span class={styles.scrambleTextNoise} aria-hidden="true">
+                            {getNoise()[index]}
+                        </span>
+                    )}
+                </span>
+            )}
+        </For>
+    );
+
     const driver: LetterDriverContextType = {
         registry,
         getLetterState,
@@ -129,30 +155,35 @@ export const ScrambleText = (props: ParentProps<ScrambleTextProps>) => {
                 <Index each={getSegments()}>
                     {(getSegment) => (
                         <Show when={!getSegment().isWhitespace} fallback={<>{getSegment().characters.join("")}</>}>
-                            <span class={styles.scrambleTextWord}>
-                                <Index each={getSegment().characters}>
-                                    {(getCharacter, offset) => {
-                                        const getIndex = () => getSegment().startIndex + offset;
-
-                                        return (
-                                            <span class={styles.scrambleTextCharacter}>
-                                                <span
-                                                    classList={{
-                                                        [styles.scrambleTextSettling]: !getIsSettled(getIndex()),
-                                                    }}
-                                                >
-                                                    {getCharacter()}
-                                                </span>
-
-                                                {!getIsSettled(getIndex()) && !getIsPending(getIndex()) && (
-                                                    <span class={styles.scrambleTextNoise} aria-hidden="true">
-                                                        {getNoise()[getIndex()]}
-                                                    </span>
-                                                )}
-                                            </span>
-                                        );
-                                    }}
-                                </Index>
+                            <span
+                                class={styles.scrambleTextWord}
+                                ref={(element) => {
+                                    if (!untrack(getWordRef)?.isConnected) setWordRef(element);
+                                }}
+                            >
+                                <For
+                                    each={LetterDriverUtils.groupRuns(
+                                        getDirections(),
+                                        getSegment().startIndex,
+                                        getSegment().startIndex + getSegment().characters.length,
+                                    )}
+                                >
+                                    {(run) => (
+                                        <span class={LetterDriverStyles.letterDriverRun[run.direction]}>
+                                            <For each={run.groups}>
+                                                {(group) =>
+                                                    group.isNumber ? (
+                                                        <span class={LetterDriverStyles.letterDriverNumber}>
+                                                            {renderCharacters(group.indices)}
+                                                        </span>
+                                                    ) : (
+                                                        renderCharacters(group.indices)
+                                                    )
+                                                }
+                                            </For>
+                                        </span>
+                                    )}
+                                </For>
                             </span>
                         </Show>
                     )}

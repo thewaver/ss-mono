@@ -302,3 +302,50 @@ describe("StringUtils.splitGraphemes", () => {
         expect(StringUtils.splitGraphemes("")).toEqual([]);
     });
 });
+
+describe("StringUtils.splitSeparableLetters", () => {
+    it("splits text in no joined or right-to-left script exactly as graphemes are split", () => {
+        for (const text of ["éa b!", "\u{1F468}‍\u{1F469}‍\u{1F467} ok", "Ünïcödé, 2026.", "日本語", ""]) {
+            expect(StringUtils.splitSeparableLetters(text)).toEqual(StringUtils.splitGraphemes(text));
+        }
+    });
+
+    it("keeps each word of a joined or right-to-left script whole, and splits what is around it", () => {
+        expect(StringUtils.splitSeparableLetters("Hi مرحبا بالعالم!")).toEqual([
+            "H",
+            "i",
+            " ",
+            "مرحبا",
+            " ",
+            "بالعالم",
+            "!",
+        ]);
+        expect(StringUtils.splitSeparableLetters("שלום עולם")).toEqual(["שלום", " ", "עולם"]);
+        expect(StringUtils.splitSeparableLetters("नमस्ते")).toEqual(["नमस्ते"]);
+    });
+
+    it("ends a kept word where another script starts", () => {
+        expect(StringUtils.splitSeparableLetters("مرحباab")).toEqual(["مرحبا", "a", "b"]);
+    });
+});
+
+describe("StringUtils.getStrongDirection", () => {
+    it("reads the direction of the first letter", () => {
+        expect(StringUtils.getStrongDirection("مرحبا")).toBe("rtl");
+        expect(StringUtils.getStrongDirection("שלום")).toBe("rtl");
+        expect(StringUtils.getStrongDirection("(hello")).toBe("ltr");
+        expect(StringUtils.getStrongDirection("12 مرحبا")).toBe("rtl");
+    });
+
+    it("counts an invisible direction mark as a letter of its direction", () => {
+        expect(StringUtils.getStrongDirection("\u200E")).toBe("ltr");
+        expect(StringUtils.getStrongDirection("\u200F")).toBe("rtl");
+    });
+
+    it("gives no direction to text without a letter, Arabic digits included", () => {
+        expect(StringUtils.getStrongDirection("123")).toBeUndefined();
+        expect(StringUtils.getStrongDirection("١٢٣")).toBeUndefined();
+        expect(StringUtils.getStrongDirection("(!)")).toBeUndefined();
+        expect(StringUtils.getStrongDirection("")).toBeUndefined();
+    });
+});

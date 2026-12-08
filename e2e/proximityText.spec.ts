@@ -10,16 +10,23 @@ import { demo } from "./helpers";
  */
 const POINTER = demo("pointer");
 
+/**
+ * A letter is a span with nothing inside it but its text. The wrappers around it — the segment carrying the source's
+ * styling, the run telling the browser which way the letters read, an isolated number — are spans too, and how deep
+ * a letter sits depends on the text, so a letter is found by having no element inside it, never by its depth.
+ */
+const LETTER = "span span:not(:has(*))";
+
 const visibleLetters = (page: Page) =>
-    page.locator(POINTER).evaluate((root) => {
+    page.locator(POINTER).evaluate((root, letterSelector) => {
         const lines = root.querySelector("[inert] + div") as HTMLElement;
 
-        return [...lines.querySelectorAll("span span")].map((letter) => ({
+        return [...lines.querySelectorAll(letterSelector)].map((letter) => ({
             progress: Number((letter as HTMLElement).getAnimations()[0]?.effect?.getComputedTiming().progress ?? -1),
             top: (letter as HTMLElement).offsetTop,
             text: letter.textContent,
         }));
-    });
+    }, LETTER);
 
 /** Which letters start a line, as the list of letter counts per line, which is what a moved break would change. */
 const lineLengths = (letters: { top: number }[]) =>
@@ -34,11 +41,11 @@ const lineLengths = (letters: { top: number }[]) =>
 test.beforeEach(async ({ page }) => {
     await page.goto("/proximity-text");
     await page.mouse.move(0, 0);
-    await expect(page.locator(`${POINTER} [inert] + div span span`).first()).toBeAttached();
+    await expect(page.locator(`${POINTER} [inert] + div ${LETTER}`).first()).toBeAttached();
 });
 
 test("a letter under the pointer is held further through its keyframes than one far from it", async ({ page }) => {
-    const first = page.locator(`${POINTER} [inert] + div span span`).first();
+    const first = page.locator(`${POINTER} [inert] + div ${LETTER}`).first();
     const box = (await first.boundingBox())!;
 
     await page.mouse.move(box.x + box.width * 0.5, box.y + box.height * 0.5);
@@ -57,7 +64,7 @@ test("a letter under the pointer is held further through its keyframes than one 
 
 test("swelling letters never move a line break", async ({ page }) => {
     const before = lineLengths(await visibleLetters(page));
-    const first = page.locator(`${POINTER} [inert] + div span span`).nth(3);
+    const first = page.locator(`${POINTER} [inert] + div ${LETTER}`).nth(3);
     const box = (await first.boundingBox())!;
 
     await page.mouse.move(box.x + box.width * 0.5, box.y + box.height * 0.5);
@@ -124,18 +131,18 @@ const BARREL = demo("barrel");
 const BARREL_BOX = "#barrelScrollBox";
 
 const barrelLines = (page: Page) =>
-    page.locator(BARREL).evaluate((root) => {
+    page.locator(BARREL).evaluate((root, letterSelector) => {
         const lines = root.querySelector("[inert] + div") as HTMLElement;
         const byLine = new Map<number, number[]>();
 
-        for (const letter of lines.querySelectorAll("span span") as NodeListOf<HTMLElement>) {
+        for (const letter of lines.querySelectorAll(letterSelector) as NodeListOf<HTMLElement>) {
             const progress = Number(letter.getAnimations()[0]?.effect?.getComputedTiming().progress ?? -1);
 
             byLine.set(letter.offsetTop, [...(byLine.get(letter.offsetTop) ?? []), progress]);
         }
 
         return [...byLine.entries()].sort(([first], [second]) => first - second).map(([, progresses]) => progresses);
-    });
+    }, LETTER);
 
 const strongestLine = (lines: number[][]) =>
     lines.reduce((best, line, index) => (line[0] > lines[best][0] ? index : best), 0);

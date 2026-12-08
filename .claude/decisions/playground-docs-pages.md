@@ -245,7 +245,7 @@ keyboard route (WCAG 2.1.1).
 - **The Spotlights**: each preset is its own page, each Basic carrying knobs for its real props (padding starting at
   the Playground's 20). Each page's alert names what only a screen reader shows: the guide's asks for `announcement`
   (4.1.3), the hint's says a hint is only drawn, so what it points at must be said in text (1.3.1), and the prompt's
-  carries backlog item 4's gap and asks for a lit control whose name states the question (2.4.6). Hint and prompt
+  carries backlog item A1's gap and asks for a lit control whose name states the question (2.4.6). Hint and prompt
   show no right-to-left example: each draws a hole at a measured rectangle and nothing with a direction.
   **`SpotlightGuide` requires `ariaLabel`**, its popup being a dialog (4.1.2), while the base `Spotlight` keeps it
   optional for the two with no popup; **a guide shown with no `announcement` warns once**

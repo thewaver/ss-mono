@@ -30,9 +30,9 @@ rather than by naming the demo's copy.
 
 **Characters are grouped into words, because an inline-block per character makes every gap a break
 opportunity.** Without the grouping a line breaks mid-word, which is the second way this effect looks
-broken. A word is one `inline-block` span, and an inline-block is an atomic inline box, so no line can break
-inside it; the whitespace between words stays a plain text node, which is what keeps the real break
-opportunities exactly where the text put them. `ScrambleTextUtils.getSegments` is that split, and it carries
+broken. A word is one span with `white-space: nowrap`, so no line can break inside it — an inline block until
+the letters were given their direction, see `LetterDriver.md`; the whitespace between words stays a plain text
+node, which is what keeps the real break opportunities exactly where the text put them. `ScrambleTextUtils.getSegments` is that split, and it carries
 each segment's `startIndex` so a weight still reaches the character it was computed for.
 
 **The settle order is a weight per character, in the same 0..1 vocabulary the animation samples use.**

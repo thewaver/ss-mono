@@ -1,4 +1,4 @@
-import type { ElementSegment, Rect, Store } from "@thewaver/ss-utils";
+import type { ElementSegment, Rect, Store, TextDirection } from "@thewaver/ss-utils";
 
 export type LetterAnimation = {
     /** The keyframes the letter plays. */
@@ -67,4 +67,31 @@ export type LetterSegment = ElementSegment & {
      * one. A break the wrapping inserted takes the index of whatever follows it and is not a letter.
      */
     startIndex: number;
+};
+
+export type LetterDirection = {
+    /** Which way the letter is placed, as the browser places it in plain text. */
+    direction: TextDirection;
+    /**
+     * Whether the letter is part of a number — a digit, a decimal point between digits, a sign against them — whose
+     * parts read left to right whichever way the text around them reads.
+     */
+    isNumberPart: boolean;
+};
+
+export type LetterGroup = {
+    /**
+     * Whether the letters are the digits of one number, with the separators between them, which read left to right
+     * whichever way the text around them reads.
+     */
+    isNumber: boolean;
+    /** The letters' places among every letter, in reading order: one, or a number's several. */
+    indices: number[];
+};
+
+export type LetterRun = {
+    /** Which way the run's letters are placed. */
+    direction: TextDirection;
+    /** The run's letters, one group per letter except for a number, which is one group. */
+    groups: LetterGroup[];
 };

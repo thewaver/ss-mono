@@ -489,6 +489,10 @@ several — **and its heading is added here in the same edit.**
 
 - Controls: `Label`
 
+**[`LetterDriver.md`](decisions/LetterDriver.md)**
+
+- Letters in joined and right-to-left scripts: a word is one letter, and every box is told its direction
+
 **[`Lens.md`](decisions/Lens.md)**
 
 - `Lens`: Reveal's window the other way round

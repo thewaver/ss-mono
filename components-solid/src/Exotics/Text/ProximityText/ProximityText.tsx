@@ -1,4 +1,4 @@
-import { For, Index, createEffect, createMemo, createSignal, on, onCleanup, onMount, untrack } from "solid-js";
+import { For, createEffect, createMemo, createSignal, on, onCleanup, onMount, untrack } from "solid-js";
 import type { ParentProps } from "solid-js";
 
 import {
@@ -70,6 +70,10 @@ export const ProximityText = (props: ParentProps<ProximityTextProps>) => {
 
     const getCharacters = createMemo(() =>
         getIsDriven() ? getDrivenCharacters() : LetterDriverUtils.getCharacters(getSegments()),
+    );
+
+    const getDirections = createMemo(() =>
+        LetterDriverUtils.computeDirections(getCharacters(), LetterDriverUtils.getBaseDirection(getRootRef())),
     );
 
     const getAnimationNames = createMemo(() => {
@@ -196,20 +200,46 @@ export const ProximityText = (props: ParentProps<ProximityTextProps>) => {
                     />
                 );
             case "text": {
-                const renderLetters = () => (
-                    <Index each={StringUtils.splitGraphemes(segment.text)}>
-                        {(getCharacter, charIndex) => (
+                const letters = StringUtils.splitSeparableLetters(segment.text);
+                const renderGroup = (indices: number[]) => (
+                    <For each={indices}>
+                        {(index) => (
                             <span
                                 ref={(element) => {
-                                    if (isResting) restLetterRefs[segment.startIndex + charIndex] = element;
+                                    if (isResting) restLetterRefs[index] = element;
                                 }}
                                 class={styles.proximityTextLetter}
-                                style={getLetterStyle(segment.startIndex + charIndex, isResting)}
+                                style={getLetterStyle(index, isResting)}
                             >
-                                {getCharacter()}
+                                {letters[index - segment.startIndex]}
                             </span>
                         )}
-                    </Index>
+                    </For>
+                );
+                const renderLetters = () => (
+                    <For
+                        each={LetterDriverUtils.groupRuns(
+                            getDirections(),
+                            segment.startIndex,
+                            segment.startIndex + letters.length,
+                        )}
+                    >
+                        {(run) => (
+                            <span class={LetterDriverStyles.letterDriverRun[run.direction]}>
+                                <For each={run.groups}>
+                                    {(group) =>
+                                        group.isNumber ? (
+                                            <span class={LetterDriverStyles.letterDriverNumber}>
+                                                {renderGroup(group.indices)}
+                                            </span>
+                                        ) : (
+                                            renderGroup(group.indices)
+                                        )
+                                    }
+                                </For>
+                            </span>
+                        )}
+                    </For>
                 );
                 const style = { ...segment.nonMetrics, ...segment.metrics };
 

@@ -21,7 +21,7 @@ import {
     ViewportUtils,
 } from "@thewaver/ss-components";
 import { ProximityTextConst } from "@thewaver/ss-components/internal";
-import { type Rect, StringUtils } from "@thewaver/ss-utils";
+import { type Rect, StringUtils, type TextDirection } from "@thewaver/ss-utils";
 import { assignInlineVars } from "@vanilla-extract/dynamic";
 
 import { ElementObserverReactUtils } from "../../../Abstracts/ElementObserver/ElementObserverReact.utils";
@@ -102,6 +102,17 @@ export const ProximityText = (props: ProximityTextProps) => {
     const characters = useMemo(
         () => (isDriven ? registryState.characters : LetterDriverUtils.getCharacters(state.segments)),
         [isDriven, registryState.characters, state.segments],
+    );
+
+    const [baseDirection, setBaseDirection] = useState<TextDirection>("ltr");
+
+    useLayoutEffect(() => {
+        setBaseDirection(LetterDriverUtils.getBaseDirection(rootRef.current ?? undefined));
+    }, [characters]);
+
+    const directions = useMemo(
+        () => LetterDriverUtils.computeDirections(characters, baseDirection),
+        [characters, baseDirection],
     );
 
     const animationNames = useStableList(
@@ -237,16 +248,35 @@ export const ProximityText = (props: ProximityTextProps) => {
                     />
                 );
             case "text": {
-                const letters = StringUtils.splitGraphemes(segment.text).map((character, offset) => (
-                    <span
-                        key={offset}
-                        ref={(node) => {
-                            if (isResting) restLetterRefs.current[segment.startIndex + offset] = node;
-                        }}
-                        className={ProximityTextStyles.proximityTextLetter}
-                        style={getLetterStyle(segment.startIndex + offset, isResting)}
-                    >
-                        {character}
+                const characters = StringUtils.splitSeparableLetters(segment.text);
+                const renderGroup = (indices: number[]) =>
+                    indices.map((index) => (
+                        <span
+                            key={index}
+                            ref={(node) => {
+                                if (isResting) restLetterRefs.current[index] = node;
+                            }}
+                            className={ProximityTextStyles.proximityTextLetter}
+                            style={getLetterStyle(index, isResting)}
+                        >
+                            {characters[index - segment.startIndex]}
+                        </span>
+                    ));
+                const letters = LetterDriverUtils.groupRuns(
+                    directions,
+                    segment.startIndex,
+                    segment.startIndex + characters.length,
+                ).map((run, runIndex) => (
+                    <span key={runIndex} className={LetterDriverStyles.letterDriverRun[run.direction]}>
+                        {run.groups.map((group) =>
+                            group.isNumber ? (
+                                <span key={group.indices[0]} className={LetterDriverStyles.letterDriverNumber}>
+                                    {renderGroup(group.indices)}
+                                </span>
+                            ) : (
+                                <Fragment key={group.indices[0]}>{renderGroup(group.indices)}</Fragment>
+                            ),
+                        )}
                     </span>
                 ));
                 const style = toReactStyle({ ...segment.nonMetrics, ...segment.metrics });

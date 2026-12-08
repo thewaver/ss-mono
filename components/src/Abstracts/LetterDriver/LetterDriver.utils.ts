@@ -6,18 +6,93 @@ import {
     type Rect,
     StoreUtils,
     StringUtils,
+    type TextDirection,
 } from "@thewaver/ss-utils";
 
 import type {
     LetterAnimation,
+    LetterDirection,
     LetterRegistry,
     LetterRegistryEntry,
     LetterRegistryState,
+    LetterRun,
     LetterSegment,
 } from "./LetterDriver.types";
 
 const EMPTY_OFFSET = 0;
 const SINGLE_ELEMENT = 1;
+const PREVIOUS = -1;
+const NEXT = 1;
+
+const DIGITS = /^\p{Nd}+$/u;
+const LINE_FEED = "\n";
+const NO_DIRECTION: LetterDirection = { direction: "ltr", isNumberPart: false };
+const COMMON_SEPARATOR = /^[.,:/]$/;
+const SIGN_SEPARATOR = /^[+\-]$/;
+const NUMBER_TERMINATOR = /^[#%°‰‱\p{Sc}]$/u;
+const ARABIC_LETTER =
+    /[\u061C\p{Script_Extensions=Arabic}\p{Script_Extensions=Syriac}\p{Script_Extensions=Thaana}\p{Script_Extensions=Hanifi_Rohingya}]/u;
+
+/** Whether some text holds a letter of a script whose numbers stand apart from the signs beside them. */
+const getIsArabicLetter = (text: string) => {
+    for (const character of text) {
+        if (ARABIC_LETTER.test(character) && (/\p{L}/u.test(character) || character === "\u061C")) return true;
+    }
+
+    return false;
+};
+
+/**
+ * Which letters are part of a number: digits; a decimal point, comma, colon or slash between digits; and, unless the
+ * last letter before is of an Arabic-like script, a plus or minus between digits and a percent, degree or currency
+ * sign against them.
+ */
+const findNumberParts = (characters: readonly string[]) => {
+    const isDigits = characters.map((character) => DIGITS.test(character));
+    const isAfterArabic: boolean[] = [];
+
+    let isArabic = false;
+
+    characters.forEach((character, index) => {
+        if (character === LINE_FEED) isArabic = false;
+        else if (StringUtils.getStrongDirection(character)) isArabic = getIsArabicLetter(character);
+
+        isAfterArabic[index] = isArabic;
+    });
+
+    const reachesDigits = (index: number, step: number) => {
+        for (let at = index + step; at >= 0 && at < characters.length; at += step) {
+            if (isDigits[at]) return true;
+            if (!NUMBER_TERMINATOR.test(characters[at] ?? "")) return false;
+        }
+
+        return false;
+    };
+
+    return characters.map((character, index) => {
+        if (isDigits[index]) return true;
+
+        const isBetweenDigits = !!isDigits[index + PREVIOUS] && !!isDigits[index + NEXT];
+
+        if (COMMON_SEPARATOR.test(character)) return isBetweenDigits;
+        if (isAfterArabic[index]) return false;
+        if (SIGN_SEPARATOR.test(character)) return isBetweenDigits;
+
+        return NUMBER_TERMINATOR.test(character) && (reachesDigits(index, PREVIOUS) || reachesDigits(index, NEXT));
+    });
+};
+
+const BRACKET_PAIRS: Record<string, string> = {
+    "(": ")",
+    "[": "]",
+    "{": "}",
+    "\u2329": "\u232A",
+    "\u27E8": "\u27E9",
+    "\u3008": "\u3009",
+    "\uFF08": "\uFF09",
+    "\uFF3B": "\uFF3D",
+    "\uFF5B": "\uFF5D",
+};
 
 /** Which end of a keyframes rule a letter is measured at. */
 type FrameEdge = "first" | "last";
@@ -162,7 +237,7 @@ const measureAtEdgeFrame = (
 
         word.style.display = "inline-block";
 
-        for (const character of StringUtils.splitGraphemes(text)) {
+        for (const character of StringUtils.splitSeparableLetters(text)) {
             const letter = document.createElement("span");
 
             for (const [key, value] of Object.entries(metrics)) letter.style.setProperty(key, value);
@@ -203,7 +278,7 @@ const compareByPagePosition = (a: LetterRegistryEntry, b: LetterRegistryEntry) =
  */
 export namespace LetterDriverUtils {
     /** What a line break stands as among a text's letters, wherever a letter is asked for its character. */
-    export const LINE_BREAK_CHARACTER = "\n";
+    export const LINE_BREAK_CHARACTER = LINE_FEED;
 
     /** What an image or any other whole element stands as among a text's letters. */
     export const WHOLE_ELEMENT_CHARACTER = "\uFFFC";
@@ -211,7 +286,8 @@ export namespace LetterDriverUtils {
     /**
      * Numbers every segment by where its first character sits among all of them.
      *
-     * A run of text counts one per character, by code point; an image or a line break counts as one.
+     * A run of text counts one per letter, as `StringUtils.splitSeparableLetters` splits it, so a word of a joined or
+     * right-to-left script counts as one; an image or a line break counts as one.
      *
      * @param segments The segments, in reading order.
      * @returns The segments with their start index, and how many characters there are in all.
@@ -222,7 +298,7 @@ export namespace LetterDriverUtils {
         const indexed = segments.map((segment): LetterSegment => {
             const result = { ...segment, startIndex: count };
 
-            if (segment.type === "text") count += StringUtils.splitGraphemes(segment.text).length;
+            if (segment.type === "text") count += StringUtils.splitSeparableLetters(segment.text).length;
             else if (!JSXTextParserUtils.getIsWrapBreak(segment)) count += SINGLE_ELEMENT;
 
             return result;
@@ -287,7 +363,8 @@ export namespace LetterDriverUtils {
     /**
      * Every animated character as the text it stands for, in reading order.
      *
-     * A character of text is itself; an image or other whole element is {@link WHOLE_ELEMENT_CHARACTER} and a break
+     * A letter of text is itself, as `StringUtils.splitSeparableLetters` splits it, so a word of a joined or
+     * right-to-left script is one entry; an image or other whole element is {@link WHOLE_ELEMENT_CHARACTER} and a break
      * the text holds is {@link LINE_BREAK_CHARACTER}, which are what a drawer reports for the
      * same slots, so an animation chosen by character picks the same letters either way.
      *
@@ -296,11 +373,152 @@ export namespace LetterDriverUtils {
      */
     export const getCharacters = (segments: readonly ElementSegment[]) =>
         segments.flatMap((segment) => {
-            if (segment.type === "text") return StringUtils.splitGraphemes(segment.text);
+            if (segment.type === "text") return StringUtils.splitSeparableLetters(segment.text);
             if (segment.type === "atomic") return [WHOLE_ELEMENT_CHARACTER];
 
             return getIsAnimated(segment) ? [LINE_BREAK_CHARACTER] : [];
         });
+
+    /**
+     * The direction text reads in an element, as its styles decide it.
+     *
+     * Browser only.
+     *
+     * @param element The element the letters are drawn in.
+     * @returns `"rtl"` when the element reads right to left, `"ltr"` otherwise and when there is no element.
+     */
+    export const getBaseDirection = (element: Element | undefined): TextDirection =>
+        element && getComputedStyle(element).direction === "rtl" ? "rtl" : "ltr";
+
+    /**
+     * Which way each letter is placed, as the browser would place it in one piece of text.
+     *
+     * A letter in a box of its own says nothing to the browser about direction, so a row of such boxes is laid out
+     * in the direction of the element holding them — an Arabic word comes out backwards on an English page, and an
+     * English one on an Arabic page. This works out, for each letter, the direction the browser gives it in plain
+     * text, by the rules of the Unicode Bidirectional Algorithm that decide where letters go:
+     *
+     * - a letter takes its script's direction, and an invisible direction mark counts as a letter;
+     * - a number takes the direction of the last letter before it, or the element's when there is none — its digits,
+     *   a decimal point or comma between them, and a sign standing against them, which the browser keeps apart from
+     *   the number after an Arabic-like letter;
+     * - a pair of brackets takes one direction for both: the element's when the letters and numbers inside them
+     *   include one reading that way, otherwise the other direction when the text inside and the text before the
+     *   opening bracket both read that way, otherwise the element's;
+     * - anything else — a space, a full stop — takes the direction shared by the nearest letters, numbers or
+     *   brackets on either side, and the element's when they differ.
+     *
+     * The start and end of the text, and a line break the text holds, count as the element's direction.
+     *
+     * @param characters Every letter, as {@link getCharacters} gives them.
+     * @param baseDirection The direction of the element the letters are drawn in, from {@link getBaseDirection}.
+     * @returns One entry per letter: its direction, and whether it is part of a number.
+     */
+    export const computeDirections = (
+        characters: readonly string[],
+        baseDirection: TextDirection,
+    ): LetterDirection[] => {
+        const resolved = characters.map((character) => StringUtils.getStrongDirection(character));
+        const numberParts = findNumberParts(characters);
+
+        let previous: TextDirection = baseDirection;
+
+        characters.forEach((character, index) => {
+            const strong = resolved[index];
+
+            if (character === LINE_BREAK_CHARACTER) previous = baseDirection;
+            else if (strong) previous = strong;
+            else if (numberParts[index]) resolved[index] = previous;
+        });
+
+        const findNearest = (index: number, step: number) => {
+            for (let at = index + step; at >= 0 && at < characters.length; at += step) {
+                if (characters[at] === LINE_BREAK_CHARACTER) return baseDirection;
+
+                const direction = resolved[at];
+
+                if (direction) return direction;
+            }
+
+            return baseDirection;
+        };
+
+        const opposite: TextDirection = baseDirection === "rtl" ? "ltr" : "rtl";
+        const openers: { index: number; closer: string }[] = [];
+
+        characters.forEach((character, index) => {
+            const closer = Object.hasOwn(BRACKET_PAIRS, character) ? BRACKET_PAIRS[character] : undefined;
+
+            if (character === LINE_BREAK_CHARACTER) openers.length = 0;
+            if (closer !== undefined) {
+                openers.push({ index, closer });
+
+                return;
+            }
+
+            const pairedAt = openers.findLastIndex((opener) => opener.closer === character);
+            const opener = openers[pairedAt];
+
+            if (!opener) return;
+
+            openers.length = pairedAt;
+
+            const inside = new Set(resolved.slice(opener.index + NEXT, index));
+
+            if (!inside.has(baseDirection) && !inside.has(opposite)) return;
+
+            const pairDirection =
+                !inside.has(baseDirection) && findNearest(opener.index, PREVIOUS) === opposite
+                    ? opposite
+                    : baseDirection;
+
+            resolved[opener.index] = pairDirection;
+            resolved[index] = pairDirection;
+        });
+
+        return characters.map((_, index) => {
+            const isNumberPart = !!numberParts[index];
+            const direction = resolved[index];
+
+            if (direction) return { direction, isNumberPart };
+
+            const before = findNearest(index, PREVIOUS);
+
+            return { direction: before === findNearest(index, NEXT) ? before : baseDirection, isNumberPart };
+        });
+    };
+
+    /**
+     * Groups a stretch of letters into runs placed one way, for a renderer that puts every letter in a box of its
+     * own.
+     *
+     * Each run is drawn in an inline element carrying `LetterDriverStyles.letterDriverRun[direction]`, and each
+     * number group in an inline element carrying `LetterDriverStyles.letterDriverNumber`. Those place the boxes as the browser
+     * places the same letters in plain text, without changing the text a reader, a copy or a screen reader gets.
+     *
+     * @param directions Every letter's direction, from {@link computeDirections}.
+     * @param start The first letter of the stretch.
+     * @param end The letter after the last of the stretch.
+     * @returns The runs, in reading order, together covering every letter of the stretch once.
+     */
+    export const groupRuns = (directions: readonly LetterDirection[], start: number, end: number) => {
+        const runs: LetterRun[] = [];
+
+        for (let index = start; index < end; index++) {
+            const { direction, isNumberPart: isNumber } = directions[index] ?? NO_DIRECTION;
+            const last = runs.at(-1);
+            const run = last && last.direction === direction ? last : { direction, groups: [] };
+
+            if (run !== last) runs.push(run);
+
+            const group = run.groups.at(-1);
+
+            if (isNumber && group?.isNumber) group.indices.push(index);
+            else run.groups.push({ isNumber, indices: [index] });
+        }
+
+        return runs;
+    };
 
     /**
      * The CSS that holds one letter's keyframes at the moment the run has reached.
@@ -366,7 +584,7 @@ export namespace LetterDriverUtils {
 
         for (const segment of segments) {
             if (segment.type === "text") {
-                for (const character of StringUtils.splitGraphemes(segment.text))
+                for (const character of StringUtils.splitSeparableLetters(segment.text))
                     names.add(computeAnimationName(character, index++, count));
             } else if (!JSXTextParserUtils.getIsWrapBreak(segment)) {
                 index++;

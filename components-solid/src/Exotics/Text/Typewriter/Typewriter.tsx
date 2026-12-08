@@ -1,9 +1,10 @@
-import { For, Index, Show, createEffect, createMemo, createSignal, on, onCleanup, onMount, untrack } from "solid-js";
+import { For, Show, createEffect, createMemo, createSignal, on, onCleanup, onMount, untrack } from "solid-js";
 import type { ParentProps } from "solid-js";
 
 import {
     LetterDriverStyles,
     LetterDriverUtils,
+    type LetterSegment,
     type LetterState,
     TYPEWRITER_DEFAULTS,
     TypewriterUtils,
@@ -101,6 +102,13 @@ export const Typewriter = (props: ParentProps<TypewriterProps>) => {
     const getCharacters = createMemo(() =>
         getIsDriven() ? getDrivenCharacters() : LetterDriverUtils.getCharacters(getIndexedSegments()),
     );
+
+    const getDirections = createMemo(() =>
+        LetterDriverUtils.computeDirections(getCharacters(), LetterDriverUtils.getBaseDirection(getContainerRef())),
+    );
+
+    const getRuns = (segment: LetterSegment, letters: string[]) =>
+        LetterDriverUtils.groupRuns(getDirections(), segment.startIndex, segment.startIndex + letters.length);
 
     const getAnimationNames = createMemo(() => {
         const characters = getCharacters();
@@ -277,27 +285,61 @@ export const Typewriter = (props: ParentProps<TypewriterProps>) => {
                                         );
                                     case "text": {
                                         const style = { ...segment.nonMetrics, ...segment.metrics };
+                                        const letters = StringUtils.splitSeparableLetters(segment.text);
+                                        const renderLetters = (indices: number[], startIndex: number) => (
+                                            <For each={indices}>
+                                                {(index) => (
+                                                    <>
+                                                        <span
+                                                            class={styles.typewriterChar}
+                                                            style={getAnimationStyle(index)}
+                                                        >
+                                                            {letters[index - startIndex]}
+                                                        </span>
+
+                                                        {renderCaretAfter(index)}
+                                                    </>
+                                                )}
+                                            </For>
+                                        );
 
                                         return (
                                             <>
                                                 {getIsAnimating() ? (
                                                     <span style={style}>
-                                                        <Index each={StringUtils.splitGraphemes(segment.text)}>
-                                                            {(getChar, charIndex) => (
-                                                                <>
-                                                                    <span
-                                                                        class={styles.typewriterChar}
-                                                                        style={getAnimationStyle(
-                                                                            segment.startIndex + charIndex,
-                                                                        )}
-                                                                    >
-                                                                        {getChar()}
-                                                                    </span>
-
-                                                                    {renderCaretAfter(segment.startIndex + charIndex)}
-                                                                </>
+                                                        <For each={getRuns(segment, letters)}>
+                                                            {(run) => (
+                                                                <span
+                                                                    class={
+                                                                        LetterDriverStyles.letterDriverRun[
+                                                                            run.direction
+                                                                        ]
+                                                                    }
+                                                                >
+                                                                    <For each={run.groups}>
+                                                                        {(group) =>
+                                                                            group.isNumber ? (
+                                                                                <span
+                                                                                    class={
+                                                                                        LetterDriverStyles.letterDriverNumber
+                                                                                    }
+                                                                                >
+                                                                                    {renderLetters(
+                                                                                        group.indices,
+                                                                                        segment.startIndex,
+                                                                                    )}
+                                                                                </span>
+                                                                            ) : (
+                                                                                renderLetters(
+                                                                                    group.indices,
+                                                                                    segment.startIndex,
+                                                                                )
+                                                                            )
+                                                                        }
+                                                                    </For>
+                                                                </span>
                                                             )}
-                                                        </Index>
+                                                        </For>
                                                     </span>
                                                 ) : segment.meta?.anchor ? (
                                                     <a

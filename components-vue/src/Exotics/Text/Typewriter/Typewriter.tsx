@@ -19,7 +19,7 @@ import {
     TypewriterUtils,
 } from "@thewaver/ss-components";
 import { TypewriterConst } from "@thewaver/ss-components/internal";
-import { StringUtils } from "@thewaver/ss-utils";
+import { StringUtils, type TextDirection } from "@thewaver/ss-utils";
 import { setElementVars } from "@vanilla-extract/dynamic";
 
 import { provideLetterDriverContext } from "../../../Abstracts/LetterDriver/LetterDriver.context";
@@ -114,6 +114,14 @@ export const Typewriter = defineComponent(
         const characters = useStableList(() =>
             getIsDriven() ? drivenCharacters.value : LetterDriverUtils.getCharacters(segments.value),
         );
+
+        const baseDirection = shallowRef<TextDirection>("ltr");
+
+        watchAfterRender([characters], () => {
+            baseDirection.value = LetterDriverUtils.getBaseDirection(containerRef.value);
+        });
+
+        const directions = computed(() => LetterDriverUtils.computeDirections(characters.value, baseDirection.value));
 
         const animationNames = useStableList(() => {
             const computeAnimationName = getComputeAnimationName();
@@ -288,19 +296,41 @@ export const Typewriter = defineComponent(
                         };
 
                         if (isRunning) {
+                            const letters = StringUtils.splitSeparableLetters(segment.text);
+                            const renderLetters = (indices: number[]) =>
+                                indices.map((index) => (
+                                    <Fragment key={index}>
+                                        <span class={TypewriterStyles.typewriterChar} style={getAnimationStyle(index)}>
+                                            {letters[index - segment.startIndex]}
+                                        </span>
+
+                                        {renderCaretAfter(index)}
+                                    </Fragment>
+                                ));
+
                             return (
                                 <span style={style}>
-                                    {StringUtils.splitGraphemes(segment.text).map((character, offset) => (
-                                        <Fragment key={offset}>
-                                            <span
-                                                class={TypewriterStyles.typewriterChar}
-                                                style={getAnimationStyle(segment.startIndex + offset)}
-                                            >
-                                                {character}
-                                            </span>
-
-                                            {renderCaretAfter(segment.startIndex + offset)}
-                                        </Fragment>
+                                    {LetterDriverUtils.groupRuns(
+                                        directions.value,
+                                        segment.startIndex,
+                                        segment.startIndex + letters.length,
+                                    ).map((run, runIndex) => (
+                                        <span key={runIndex} class={LetterDriverStyles.letterDriverRun[run.direction]}>
+                                            {run.groups.map((group) =>
+                                                group.isNumber ? (
+                                                    <span
+                                                        key={group.indices[0]}
+                                                        class={LetterDriverStyles.letterDriverNumber}
+                                                    >
+                                                        {renderLetters(group.indices)}
+                                                    </span>
+                                                ) : (
+                                                    <Fragment key={group.indices[0]}>
+                                                        {renderLetters(group.indices)}
+                                                    </Fragment>
+                                                ),
+                                            )}
+                                        </span>
                                     ))}
                                 </span>
                             );

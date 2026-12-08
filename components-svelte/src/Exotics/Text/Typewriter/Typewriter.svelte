@@ -10,7 +10,7 @@
         TypewriterStyles as styles,
     } from "@thewaver/ss-components";
     import { TypewriterConst } from "@thewaver/ss-components/internal";
-    import { StringUtils } from "@thewaver/ss-utils";
+    import { StringUtils, type TextDirection } from "@thewaver/ss-utils";
     import { assignInlineVars } from "@vanilla-extract/dynamic";
 
     import { setLetterDriverContext } from "../../../Abstracts/LetterDriver/LetterDriver.context.js";
@@ -81,6 +81,17 @@
     const characters = $derived(
         isDriven ? getDrivenCharacters() : LetterDriverUtils.getCharacters(getSegments()),
     );
+    let baseDirection = $state<TextDirection>("ltr");
+
+    $effect(() => {
+        const element = container;
+
+        void characters;
+
+        baseDirection = LetterDriverUtils.getBaseDirection(element);
+    });
+
+    const directions = $derived(LetterDriverUtils.computeDirections(characters, baseDirection));
     const animationNames = $derived(
         characters.map((character, index) => computeAnimationName(character, index, characters.length)),
     );
@@ -211,6 +222,13 @@
     {/if}
 {/snippet}
 
+{#snippet typedLetters(indices: number[], letters: string[], startIndex: number)}
+    {#each indices as index (index)}
+        <span class={styles.typewriterChar} style={getAnimationStyle(index)}>{letters[index - startIndex]}</span
+        >{@render caretAfter(index)}
+    {/each}
+{/snippet}
+
 <div {@attach attachTimeVar} class={styles.typewriterRoot}>
     <div
         bind:this={container}
@@ -244,12 +262,20 @@
                 {:else}
                     {@const textStyle = toStyle({ ...segment.nonMetrics, ...segment.metrics })}
                     {#if isAnimating}
+                        {@const letters = StringUtils.splitSeparableLetters(segment.text)}
                         <span style={textStyle}>
-                            {#each StringUtils.splitGraphemes(segment.text) as character, offset (offset)}
-                                <span
-                                    class={styles.typewriterChar}
-                                    style={getAnimationStyle(segment.startIndex + offset)}
-                                >{character}</span>{@render caretAfter(segment.startIndex + offset)}
+                            {#each LetterDriverUtils.groupRuns(directions, segment.startIndex, segment.startIndex + letters.length) as run, runIndex (runIndex)}
+                                <span class={LetterDriverStyles.letterDriverRun[run.direction]}>
+                                    {#each run.groups as group (group.indices[0])}
+                                        {#if group.isNumber}
+                                            <span class={LetterDriverStyles.letterDriverNumber}
+                                                >{@render typedLetters(group.indices, letters, segment.startIndex)}</span
+                                            >
+                                        {:else}
+                                            {@render typedLetters(group.indices, letters, segment.startIndex)}
+                                        {/if}
+                                    {/each}
+                                </span>
                             {/each}
                         </span>
                     {:else if segment.meta?.anchor}

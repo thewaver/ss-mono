@@ -283,7 +283,12 @@ const runFrame = (page: Page) =>
                 requestAnimationFrame(() => {
                     const output = document.querySelector(copySelector)!.nextElementSibling;
                     const characters = output
-                        ? [...output.querySelectorAll(":scope > span > span:not([aria-hidden])")]
+                        ? [...output.querySelectorAll("span")].filter(
+                              (element) =>
+                                  element.childElementCount === 0 &&
+                                  element.getAnimations().length > 0 &&
+                                  !element.closest("[aria-hidden]"),
+                          )
                         : [];
                     const animations = characters.map((character) => character.getAnimations()[0]);
 
@@ -293,7 +298,7 @@ const runFrame = (page: Page) =>
 
                     const carets = [...output.querySelectorAll("[aria-hidden]")];
                     const caret = carets[0];
-                    const caretAfter = caret ? characters.indexOf(caret.previousElementSibling!) : -1;
+                    const caretAfter = caret ? characters.indexOf(caret.previousElementSibling as HTMLSpanElement) : -1;
                     const caretRect = caret?.getBoundingClientRect();
                     const beforeRect = caretAfter >= 0 ? characters[caretAfter].getBoundingClientRect() : undefined;
                     const delayOf = (animation: Animation) => Number(animation.effect!.getTiming().delay ?? 0);
@@ -535,7 +540,14 @@ const HALFWAY_STEPS = 50;
 const letterProgresses = (page: Page) =>
     page.evaluate((copySelector) => {
         const output = document.querySelector(copySelector)!.nextElementSibling;
-        const letters = output ? [...output.querySelectorAll(":scope > span > span:not([aria-hidden])")] : [];
+        const letters = output
+            ? [...output.querySelectorAll("span")].filter(
+                  (element) =>
+                      element.childElementCount === 0 &&
+                      element.getAnimations().length > 0 &&
+                      !element.closest("[aria-hidden]"),
+              )
+            : [];
 
         return letters.map((letter) => Number(letter.getAnimations()[0]?.effect?.getComputedTiming().progress ?? -1));
     }, `${KARAOKE} [inert]`);
@@ -642,3 +654,87 @@ test("the flying-outward box never scrolls sideways, however far its letters fly
 
     expect(await box.evaluate((element) => element.scrollLeft), "and a sideways scroll moves it nowhere").toBe(0);
 });
+
+/**
+ * While the text types, every letter sits in a box of its own, and a box tells the browser nothing about which way
+ * its letter reads: left alone, a row of them is laid out in the page's direction, so an Arabic phrase on an English
+ * page types backwards and jumps round when the run ends. The run must place its letters where the same text puts
+ * them at rest.
+ *
+ * The rest side is built from the run's own letters: each line's letters, in reading order, laid out again as plain
+ * inline text in a hidden line beside the output — plain inline elements leave the browser's ordering untouched — so
+ * the comparison reads only the order, never a position written down here. Bidirectional text is ordered line by
+ * line, which is why each line is rebuilt on its own. Positions are layout offsets, which a letter's keyframes do
+ * not move. A letter is an element animating with no element inside it, which holds however deep the direction
+ * wrappers nest it.
+ */
+const CUSTOM_INPUT = example("customInput");
+const MIXED_TEXT = "Hi (مرحبا) 3.5% بالعالم 2026 ok";
+
+const readRunAndRestOrder = ({ selector, text }: { selector: string; text: string }) => {
+    const output = document.querySelector(`${selector} [inert]`)?.nextElementSibling;
+    const letters = Array.from(output?.querySelectorAll<HTMLElement>("span") ?? []).filter(
+        (element) => element.childElementCount === 0 && element.getAnimations().length > 0,
+    );
+
+    if (!output || letters.map((letter) => letter.textContent).join("") !== text) return undefined;
+
+    const lines = new Map<number, HTMLElement[]>();
+
+    for (const letter of letters) lines.set(letter.offsetTop, [...(lines.get(letter.offsetTop) ?? []), letter]);
+
+    const byPosition = (elements: HTMLElement[]) =>
+        elements
+            .map((element, index) => ({ index, left: element.offsetLeft, isBlank: !element.textContent?.trim() }))
+            .filter(({ isBlank }) => !isBlank)
+            .sort((a, b) => a.left - b.left)
+            .map(({ index }) => index);
+
+    return Array.from(lines.values()).map((line) => {
+        const rest = document.createElement("div");
+
+        rest.style.cssText = "position:absolute;left:0;top:0;visibility:hidden;white-space:pre;";
+        rest.append(
+            ...line.map((letter) => {
+                const span = document.createElement("span");
+
+                span.textContent = letter.textContent;
+
+                return span;
+            }),
+        );
+        output.append(rest);
+
+        const order = { run: byPosition(line), rest: byPosition(Array.from(rest.children) as HTMLElement[]) };
+
+        rest.remove();
+
+        return order;
+    });
+};
+
+for (const direction of ["ltr", "rtl"] as const) {
+    test(`a mixed-direction text types with its letters where they sit at rest, on a ${direction} page`, async ({
+        page,
+    }) => {
+        await page.locator(CUSTOM_INPUT).evaluate((element, dir) => element.setAttribute("dir", dir), direction);
+        await page.getByRole("textbox", { name: "Custom text", exact: true }).fill(MIXED_TEXT);
+
+        let lines: Awaited<ReturnType<typeof readRunAndRestOrder>>;
+
+        await expect
+            .poll(
+                async () => {
+                    lines = await page.evaluate(readRunAndRestOrder, { selector: CUSTOM_INPUT, text: MIXED_TEXT });
+
+                    return lines !== undefined;
+                },
+                { message: "the run of the new text was caught while it typed", intervals: [10] },
+            )
+            .toBe(true);
+
+        for (const line of lines ?? []) {
+            expect(line.run, "each line's letters sit in the order the same text takes at rest").toEqual(line.rest);
+        }
+    });
+}

@@ -1,4 +1,4 @@
-import { MathUtils, StoreUtils } from "@thewaver/ss-utils";
+import { MathUtils, StoreUtils, StringUtils } from "@thewaver/ss-utils";
 
 import type {
     ScrambleTextScrambler,
@@ -113,6 +113,40 @@ export namespace ScrambleTextUtils {
     };
 
     /**
+     * The glyphs each position churns through.
+     *
+     * A position is usually one character, and churns through what `computeGlyphs` gives for it. A word of a joined
+     * or right-to-left script is one position, as `StringUtils.splitSeparableLetters` splits it, and churns through
+     * what `computeGlyphs` gives for any of its characters.
+     *
+     * @param characters The text, split into positions.
+     * @param computeGlyphs The glyphs one character churns through, as `computeGlyphs` takes it.
+     * @returns One set per position.
+     */
+    export const computeGlyphSets = (characters: string[], computeGlyphs: (character: string) => string) =>
+        characters.map((character) => {
+            const graphemes = StringUtils.splitGraphemes(character);
+
+            return graphemes.length > SINGLE_CHARACTER
+                ? Array.from(new Set(graphemes.flatMap((grapheme) => Array.from(computeGlyphs(grapheme)))))
+                : Array.from(computeGlyphs(character));
+        });
+
+    /**
+     * Rolls the noise one position shows: a glyph for each character it holds, never that character itself.
+     *
+     * @param character What the position will settle on.
+     * @param glyphs The position's glyphs, from {@link computeGlyphSets}.
+     * @param roll Gives a number from `0` to `1` for each glyph picked.
+     * @returns The noise, as many characters long as the position.
+     */
+    export const rollGlyphs = (character: string, glyphs: string[], roll: () => number) => {
+        const graphemes = character.length > SINGLE_CHARACTER ? StringUtils.splitGraphemes(character) : [character];
+
+        return graphemes.map((grapheme) => pickGlyph(glyphs, grapheme, roll())).join("");
+    };
+
+    /**
      * Pairs each character of a new text with the one it was carried over from in the old text.
      *
      * This is what lets a text change scramble only what changed. The pairing is a longest common
@@ -221,8 +255,8 @@ export namespace ScrambleTextUtils {
                     getIsSettled(state, settleTimes[index], index) || getIsPending(state, startTimes[index]);
 
                 return isQuiet
-                    ? (state.noise[index] ?? pickGlyph(glyphSets[index] ?? [], character, Math.random()))
-                    : pickGlyph(glyphSets[index] ?? [], character, Math.random());
+                    ? (state.noise[index] ?? rollGlyphs(character, glyphSets[index] ?? [], Math.random))
+                    : rollGlyphs(character, glyphSets[index] ?? [], Math.random);
             });
         };
 

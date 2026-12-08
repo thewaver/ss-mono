@@ -1,7 +1,7 @@
 import { style } from "@vanilla-extract/css";
 
 export const scrambleTextWord = style({
-    display: "inline-block",
+    whiteSpace: "nowrap",
 });
 
 export const scrambleTextCharacter = style({

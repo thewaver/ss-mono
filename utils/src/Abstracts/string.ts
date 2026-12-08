@@ -8,6 +8,53 @@ let graphemeSegmenter: Intl.Segmenter | undefined;
 
 const getGraphemeSegmenter = () => (graphemeSegmenter ??= new Intl.Segmenter(undefined, { granularity: "grapheme" }));
 
+const RIGHT_TO_LEFT_SCRIPTS = [
+    "Arabic",
+    "Hebrew",
+    "Syriac",
+    "Thaana",
+    "Nko",
+    "Samaritan",
+    "Mandaic",
+    "Adlam",
+    "Hanifi_Rohingya",
+    "Manichaean",
+    "Psalter_Pahlavi",
+    "Sogdian",
+];
+
+const SHAPED_SCRIPTS = [
+    "Mongolian",
+    "Phags_Pa",
+    "Devanagari",
+    "Bengali",
+    "Gurmukhi",
+    "Gujarati",
+    "Oriya",
+    "Tamil",
+    "Telugu",
+    "Kannada",
+    "Malayalam",
+    "Sinhala",
+    "Tibetan",
+];
+
+const toScriptClass = (scripts: string[]) =>
+    new RegExp(`[${scripts.map((script) => `\\p{Script_Extensions=${script}}`).join("")}]`, "u");
+
+const RIGHT_TO_LEFT_SCRIPT = toScriptClass(RIGHT_TO_LEFT_SCRIPTS);
+
+const KEPT_WHOLE_SCRIPT = toScriptClass([...RIGHT_TO_LEFT_SCRIPTS, ...SHAPED_SCRIPTS]);
+
+const LETTER = /\p{L}/u;
+
+const LEFT_TO_RIGHT_MARK = "\u200E";
+
+const RIGHT_TO_LEFT_MARKS = new Set(["\u200F", "\u061C"]);
+
+/** Which way a run of text reads. */
+export type TextDirection = "ltr" | "rtl";
+
 /** Text helpers: case and naming conversions, line breaks and white space, word pieces, and safe link addresses. */
 export namespace StringUtils {
     /**
@@ -21,6 +68,57 @@ export namespace StringUtils {
      */
     export const splitGraphemes = (text: string): string[] =>
         Array.from(getGraphemeSegmenter().segment(text), (segment) => segment.segment);
+
+    /**
+     * Splits text into the smallest pieces that can each be put in a box of their own and still draw as they would
+     * in one piece of text.
+     *
+     * That is a character a reader sees, as {@link splitGraphemes} gives it, except in a script whose letters
+     * change shape with their neighbors or read right to left — Arabic, Hebrew, Syriac, the scripts of India,
+     * Mongolian and the rest. There a run of letters up to the next space or character of another script stays in
+     * one piece, so its letters still join and read in their own order. Text in no such script comes back exactly as
+     * {@link splitGraphemes} gives it.
+     *
+     * @param text The text to split.
+     * @returns The pieces, in order. An empty string gives an empty list.
+     */
+    export const splitSeparableLetters = (text: string): string[] => {
+        const letters: string[] = [];
+
+        let isKeptWhole = false;
+
+        for (const grapheme of splitGraphemes(text)) {
+            const isGraphemeKeptWhole = KEPT_WHOLE_SCRIPT.test(grapheme);
+
+            if (isGraphemeKeptWhole && isKeptWhole) letters[letters.length - 1] += grapheme;
+            else letters.push(grapheme);
+
+            isKeptWhole = isGraphemeKeptWhole;
+        }
+
+        return letters;
+    };
+
+    /**
+     * Which way a piece of text reads, from its first letter.
+     *
+     * A letter of a right-to-left script — Arabic, Hebrew, Syriac, Thaana and the rest — reads right to left, any
+     * other letter left to right, and the invisible direction marks (U+200E, U+200F, U+061C) count as letters of
+     * their direction. Digits, punctuation, spaces and symbols say nothing on their own, so text holding no letter
+     * has no direction of its own.
+     *
+     * @param text The text to read.
+     * @returns `"rtl"` or `"ltr"`, or `undefined` when the text holds no letter.
+     */
+    export const getStrongDirection = (text: string): TextDirection | undefined => {
+        for (const character of text) {
+            if (character === LEFT_TO_RIGHT_MARK) return "ltr";
+            if (RIGHT_TO_LEFT_MARKS.has(character)) return "rtl";
+            if (LETTER.test(character)) return RIGHT_TO_LEFT_SCRIPT.test(character) ? "rtl" : "ltr";
+        }
+
+        return undefined;
+    };
 
     /**
      * Applies a CSS `text-transform` to a string.

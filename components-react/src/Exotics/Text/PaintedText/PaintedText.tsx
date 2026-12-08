@@ -24,14 +24,14 @@ import {
     TrailUtils,
 } from "@thewaver/ss-components";
 import { PaintedTextConst } from "@thewaver/ss-components/internal";
-import { StringUtils } from "@thewaver/ss-utils";
+import { StringUtils, type TextDirection } from "@thewaver/ss-utils";
 
 import { InteractionTrackerReactUtils } from "../../../Abstracts/InteractionTracker/InteractionTrackerReact.utils";
 import { useLetterDriverContext } from "../../../Abstracts/LetterDriver/LetterDriver.context";
 import { SignalMirrorReactUtils } from "../../../Abstracts/SignalMirror/SignalMirrorReact.utils";
 import type { SVGDefs } from "../../../Generators/SVGDefs/SVGDefs.types";
 import { PaintAreaContextProvider } from "../../../Generators/SVGDefs/SVGGradients/PaintArea.context";
-import { useElement, useLatest } from "../../../Utils/refUtils";
+import { useElement, useLatest, useStableList } from "../../../Utils/refUtils";
 import { useStore } from "../../../Utils/storeUtils";
 import type { PaintedTextController, PaintedTextProps } from "./PaintedText.types";
 
@@ -128,6 +128,17 @@ export const PaintedText = (props: PaintedTextProps) => {
     const atomics = useStore(layout, (state) => state.atomics);
     const letters = useStore(layout, (state) => state.letters);
     const restLetters = useStore(layout, (state) => state.restLetters);
+    const letterCharacters = useStableList(letters.map((letter) => letter.character));
+    const [baseDirection, setBaseDirection] = useState<TextDirection>("ltr");
+
+    useLayoutEffect(() => {
+        setBaseDirection(LetterDriverUtils.getBaseDirection(rootRef.current ?? undefined));
+    }, [letterCharacters]);
+
+    const directions = useMemo(
+        () => LetterDriverUtils.computeDirections(letterCharacters, baseDirection),
+        [letterCharacters, baseDirection],
+    );
     const width = useStore(layout, (state) => state.width ?? 0);
     const height = useStore(layout, (state) => state.height);
     const origin = useStore(layout, (state) => state.origin);
@@ -305,8 +316,15 @@ export const PaintedText = (props: PaintedTextProps) => {
             <text
                 key={localIndex}
                 className={PaintedTextStyles.paintedTextLayer}
-                x={state?.glyph ? letter.x + letter.width * 0.5 : letter.x}
+                x={
+                    state?.glyph
+                        ? letter.x + letter.width * 0.5
+                        : directions[localIndex]?.direction === "rtl"
+                          ? letter.x + letter.width
+                          : letter.x
+                }
                 y={letter.baseline}
+                direction={directions[localIndex]?.direction}
                 textAnchor={state?.glyph ? "middle" : undefined}
                 style={toReactStyle({ ...runs[letter.runIndex ?? 0]?.style, ...letterStyle })}
             >
@@ -332,8 +350,15 @@ export const PaintedText = (props: PaintedTextProps) => {
             >
                 <text
                     className={PaintedTextStyles.paintedTextLayer}
-                    x={state?.glyph ? 0 : -placement.advance * 0.5}
+                    x={
+                        state?.glyph
+                            ? 0
+                            : directions[localIndex]?.direction === "rtl"
+                              ? placement.advance * 0.5
+                              : -placement.advance * 0.5
+                    }
                     y={0}
+                    direction={directions[localIndex]?.direction}
                     textAnchor={state?.glyph ? "middle" : undefined}
                     style={toReactStyle({ ...runs[letter.runIndex ?? 0]?.style, ...letterStyle })}
                 >

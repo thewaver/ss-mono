@@ -8,10 +8,11 @@ import {
     type Rect,
     StoreUtils,
     StringUtils,
+    type TextDirection,
 } from "@thewaver/ss-utils";
 
 import { ElementObserverUtils } from "../../../Abstracts/ElementObserver/ElementObserver.utils";
-import type { LetterState } from "../../../Abstracts/LetterDriver/LetterDriver.types";
+import type { LetterDirection, LetterSegment, LetterState } from "../../../Abstracts/LetterDriver/LetterDriver.types";
 import { LetterDriverUtils } from "../../../Abstracts/LetterDriver/LetterDriver.utils";
 import type { SVGDefsOf } from "../../../Generators/SVGDefs/SVGDefs.types";
 import { TrailUtils } from "../../Trail/Trail.utils";
@@ -136,30 +137,62 @@ type PushedLetter =
     | { kind: "text"; element: HTMLElement; probe: HTMLElement; style?: Record<string, string> }
     | { kind: "atomic"; element: HTMLElement; atomic: SVGElement; style?: Record<string, string> };
 
+/** The invisible mark that tells the browser which way a run reads, written at either end of it. */
+const DIRECTION_MARKS: Record<TextDirection, string> = { ltr: "\u200E", rtl: "\u200F" };
+
 /**
- * The HTML one segment is laid out as when its letters push each other along: every character in an inline block of
- * its own, so a letter's keyframes can be applied to it alone and its box read back.
+ * The HTML one segment is laid out as when its letters push each other along: every letter in an inline block of
+ * its own, so a letter's keyframes can be applied to it alone and its box read back. The blocks are grouped into
+ * runs as `LetterDriverUtils.groupRuns` describes, so they sit where the same letters would in plain text.
  */
-const createPushingLayoutNode = (segment: ElementSegment) => {
-    if (segment.type !== "text") return createLayoutNode(segment);
+const createPushingLayoutNode = (
+    segment: LetterSegment,
+    characters: readonly string[],
+    directions: readonly LetterDirection[],
+) => {
+    if (segment.type !== "text") return { node: createLayoutNode(segment), letters: [] };
 
     const span = document.createElement("span");
+    const letters: HTMLElement[] = [];
+    const end = segment.startIndex + StringUtils.splitSeparableLetters(segment.text).length;
 
     for (const [key, value] of Object.entries({ ...segment.nonMetrics, ...segment.metrics })) {
         span.style.setProperty(key, String(value));
     }
 
-    for (const character of StringUtils.splitGraphemes(segment.text)) {
-        const letter = document.createElement("span");
+    for (const run of LetterDriverUtils.groupRuns(directions, segment.startIndex, end)) {
+        const runElement = document.createElement("span");
+        const mark = DIRECTION_MARKS[run.direction];
 
-        letter.style.display = "inline-block";
-        letter.textContent = character;
-        span.append(letter);
+        runElement.style.direction = run.direction;
+        runElement.append(mark);
+
+        for (const group of run.groups) {
+            const parent = group.isNumber ? document.createElement("span") : runElement;
+
+            if (group.isNumber) {
+                parent.style.unicodeBidi = "isolate";
+                parent.style.direction = "ltr";
+                runElement.append(parent);
+            }
+
+            for (const index of group.indices) {
+                const letter = document.createElement("span");
+
+                letter.style.display = "inline-block";
+                letter.textContent = characters[index] ?? "";
+                parent.append(letter);
+                letters.push(letter);
+            }
+        }
+
+        runElement.append(mark);
+        span.append(runElement);
     }
 
     span.append(createBaselineProbe());
 
-    return span;
+    return { node: span, letters };
 };
 
 /** Swaps one inline style set for another on an element, leaving every other property alone. */
@@ -612,15 +645,28 @@ export namespace PaintedTextUtils {
             let unit = 0;
 
             segments.forEach((segment, runIndex) => {
-                for (const character of StringUtils.splitGraphemes(segment.text)) {
+                for (const character of StringUtils.splitSeparableLetters(segment.text)) {
                     if (unit < charCount) {
-                        const start = text.getStartPositionOfChar(unit);
-                        const end = text.getEndPositionOfChar(unit);
-                        const extent = text.getExtentOfChar(unit);
+                        let from = Infinity;
+                        let to = -Infinity;
 
-                        ascent = Math.max(ascent, start.y - extent.y);
-                        descent = Math.max(descent, extent.y + extent.height - start.y);
-                        bases.push({ character, runIndex, distance: start.x, advance: end.x - start.x });
+                        let at = unit;
+
+                        for (const codePoint of character) {
+                            if (at >= charCount) break;
+
+                            const start = text.getStartPositionOfChar(at);
+                            const end = text.getEndPositionOfChar(at);
+                            const extent = text.getExtentOfChar(at);
+
+                            from = Math.min(from, start.x, end.x);
+                            to = Math.max(to, start.x, end.x);
+                            ascent = Math.max(ascent, start.y - extent.y);
+                            descent = Math.max(descent, extent.y + extent.height - start.y);
+                            at += codePoint.length;
+                        }
+
+                        bases.push({ character, runIndex, distance: from, advance: to - from });
                     }
 
                     unit += character.length;
@@ -683,9 +729,20 @@ export namespace PaintedTextUtils {
             const segments = computePushingName
                 ? LetterDriverUtils.wrapAtWidestFrame(tokens, width, host.parentElement ?? host, computePushingName)
                 : JSXTextParserUtils.getInlinedSegments(tokens, width);
-            const nodes = segments.map((segment) =>
-                computePushingName ? createPushingLayoutNode(segment) : createLayoutNode(segment),
+            const indexed = computePushingName ? LetterDriverUtils.indexSegments(segments).segments : undefined;
+            const characters = indexed ? LetterDriverUtils.getCharacters(indexed) : [];
+            const directions = LetterDriverUtils.computeDirections(
+                characters,
+                LetterDriverUtils.getBaseDirection(host),
             );
+            const built = segments.map((segment, index) => {
+                const indexedSegment = indexed?.[index];
+
+                return indexedSegment
+                    ? createPushingLayoutNode(indexedSegment, characters, directions)
+                    : { node: createLayoutNode(segment), letters: [] };
+            });
+            const nodes = built.map((entry) => entry.node);
 
             host.replaceChildren(...nodes);
 
@@ -730,8 +787,10 @@ export namespace PaintedTextUtils {
                     const baseline = probe.getBoundingClientRect().top;
 
                     if (computePushingName) {
-                        StringUtils.splitGraphemes(segment.text).forEach((character, charIndex) => {
-                            const element = node.childNodes[charIndex] as HTMLElement;
+                        StringUtils.splitSeparableLetters(segment.text).forEach((character, charIndex) => {
+                            const element = built[index]?.letters[charIndex];
+
+                            if (!element) return;
 
                             letters.push({
                                 kind: "text",
@@ -747,7 +806,7 @@ export namespace PaintedTextUtils {
                         const range = document.createRange();
                         let offset = 0;
 
-                        for (const character of StringUtils.splitGraphemes(segment.text)) {
+                        for (const character of StringUtils.splitSeparableLetters(segment.text)) {
                             range.setStart(textNode, offset);
                             range.setEnd(textNode, offset + character.length);
                             offset += character.length;

@@ -21,7 +21,7 @@ import {
     TypewriterUtils,
 } from "@thewaver/ss-components";
 import { TypewriterConst } from "@thewaver/ss-components/internal";
-import { StringUtils } from "@thewaver/ss-utils";
+import { StringUtils, type TextDirection } from "@thewaver/ss-utils";
 import { assignInlineVars } from "@vanilla-extract/dynamic";
 
 import { LetterDriverContextProvider } from "../../../Abstracts/LetterDriver/LetterDriver.context";
@@ -142,6 +142,17 @@ export const Typewriter = (props: TypewriterProps) => {
     const characters = useMemo(
         () => (isDriven ? registryState.characters : LetterDriverUtils.getCharacters(state.segments)),
         [isDriven, registryState.characters, state.segments],
+    );
+
+    const [baseDirection, setBaseDirection] = useState<TextDirection>("ltr");
+
+    useLayoutEffect(() => {
+        setBaseDirection(LetterDriverUtils.getBaseDirection(containerRef.current ?? undefined));
+    }, [characters]);
+
+    const directions = useMemo(
+        () => LetterDriverUtils.computeDirections(characters, baseDirection),
+        [characters, baseDirection],
     );
 
     const animationNames = useStableList(
@@ -275,19 +286,39 @@ export const Typewriter = (props: TypewriterProps) => {
                 };
 
                 if (isAnimating) {
+                    const letters = StringUtils.splitSeparableLetters(segment.text);
+                    const renderLetters = (indices: number[]) =>
+                        indices.map((index) => (
+                            <Fragment key={index}>
+                                <span className={TypewriterStyles.typewriterChar} style={getAnimationStyle(index)}>
+                                    {letters[index - segment.startIndex]}
+                                </span>
+
+                                {renderCaretAfter(index)}
+                            </Fragment>
+                        ));
+
                     return (
                         <span style={style}>
-                            {StringUtils.splitGraphemes(segment.text).map((character, offset) => (
-                                <Fragment key={offset}>
-                                    <span
-                                        className={TypewriterStyles.typewriterChar}
-                                        style={getAnimationStyle(segment.startIndex + offset)}
-                                    >
-                                        {character}
-                                    </span>
-
-                                    {renderCaretAfter(segment.startIndex + offset)}
-                                </Fragment>
+                            {LetterDriverUtils.groupRuns(
+                                directions,
+                                segment.startIndex,
+                                segment.startIndex + letters.length,
+                            ).map((run, runIndex) => (
+                                <span key={runIndex} className={LetterDriverStyles.letterDriverRun[run.direction]}>
+                                    {run.groups.map((group) =>
+                                        group.isNumber ? (
+                                            <span
+                                                key={group.indices[0]}
+                                                className={LetterDriverStyles.letterDriverNumber}
+                                            >
+                                                {renderLetters(group.indices)}
+                                            </span>
+                                        ) : (
+                                            <Fragment key={group.indices[0]}>{renderLetters(group.indices)}</Fragment>
+                                        ),
+                                    )}
+                                </span>
                             ))}
                         </span>
                     );

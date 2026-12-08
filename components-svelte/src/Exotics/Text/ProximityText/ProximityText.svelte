@@ -13,7 +13,7 @@
         ViewportUtils,
     } from "@thewaver/ss-components";
     import { ProximityTextConst } from "@thewaver/ss-components/internal";
-    import { type Rect, StringUtils } from "@thewaver/ss-utils";
+    import { type Rect, StringUtils, type TextDirection } from "@thewaver/ss-utils";
     import { assignInlineVars } from "@vanilla-extract/dynamic";
 
     import { ElementObserverSvelteUtils } from "../../../Abstracts/ElementObserver/ElementObserverSvelte.utils.svelte.js";
@@ -78,6 +78,17 @@
     const characters = $derived(
         getIsDriven() ? getDrivenCharacters() : LetterDriverUtils.getCharacters(getSegments()),
     );
+    let baseDirection = $state<TextDirection>("ltr");
+
+    $effect(() => {
+        const element = root;
+
+        void characters;
+
+        baseDirection = LetterDriverUtils.getBaseDirection(element);
+    });
+
+    const directions = $derived(LetterDriverUtils.computeDirections(characters, baseDirection));
     const animationNames = $derived(
         characters.map((character, index) => computeAnimationName(character, index, characters.length)),
     );
@@ -182,13 +193,30 @@
     };
 </script>
 
-{#snippet letters(segment: LetterSegment & { type: "text" }, isResting: boolean)}
-    {#each StringUtils.splitGraphemes(segment.text) as character, offset (offset)}
+{#snippet letterGroup(indices: number[], letters: string[], startIndex: number, isResting: boolean)}
+    {#each indices as index (index)}
         <span
-            {@attach isResting && attachRest(segment.startIndex + offset)}
+            {@attach isResting && attachRest(index)}
             class={styles.proximityTextLetter}
-            style={toStyle(getLetterStyle(segment.startIndex + offset, isResting))}>{character}</span
+            style={toStyle(getLetterStyle(index, isResting))}>{letters[index - startIndex]}</span
         >
+    {/each}
+{/snippet}
+
+{#snippet letters(segment: LetterSegment & { type: "text" }, isResting: boolean)}
+    {@const segmentLetters = StringUtils.splitSeparableLetters(segment.text)}
+    {#each LetterDriverUtils.groupRuns(directions, segment.startIndex, segment.startIndex + segmentLetters.length) as run, runIndex (runIndex)}
+        <span class={LetterDriverStyles.letterDriverRun[run.direction]}>
+            {#each run.groups as group (group.indices[0])}
+                {#if group.isNumber}
+                    <span class={LetterDriverStyles.letterDriverNumber}
+                        >{@render letterGroup(group.indices, segmentLetters, segment.startIndex, isResting)}</span
+                    >
+                {:else}
+                    {@render letterGroup(group.indices, segmentLetters, segment.startIndex, isResting)}
+                {/if}
+            {/each}
+        </span>
     {/each}
 {/snippet}
 

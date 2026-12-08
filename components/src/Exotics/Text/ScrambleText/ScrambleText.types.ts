@@ -27,7 +27,7 @@ export type ScrambleTextState = {
 export type ScrambleTextScramblerOpts = {
     /** The text, split into characters. */
     getCharacters: () => string[];
-    /** The glyphs each position churns through. */
+    /** The glyphs each position churns through, as `ScrambleTextUtils.computeGlyphSets` gives them. */
     getGlyphSets: () => string[][];
     /** When each position settles, from the start of a run. */
     getSettleTimes: () => number[];

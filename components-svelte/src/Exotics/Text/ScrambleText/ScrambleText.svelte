@@ -1,8 +1,9 @@
 <script lang="ts">
-    import { StringUtils } from "@thewaver/ss-utils";
+    import { StringUtils, type TextDirection } from "@thewaver/ss-utils";
     import { untrack } from "svelte";
 
     import {
+        LetterDriverStyles,
         LetterDriverUtils,
         type LetterState,
         SCRAMBLE_TEXT_DEFAULTS,
@@ -21,11 +22,28 @@
     const getRegistryState = readStore(registry);
     const isDriven = $derived(getRegistryState().entries.length > 0);
 
-    const characters = $derived(isDriven ? getRegistryState().characters : StringUtils.splitGraphemes(props.text ?? ""));
+    const characters = $derived(isDriven ? getRegistryState().characters : StringUtils.splitSeparableLetters(props.text ?? ""));
     const segments = $derived(ScrambleTextUtils.getSegments(characters));
 
     const computeGlyphs = $derived(props.computeGlyphs ?? SCRAMBLE_TEXT_DEFAULTS.computeGlyphs);
-    const glyphSets = $derived(characters.map((character) => Array.from(computeGlyphs(character))));
+    const glyphSets = $derived(ScrambleTextUtils.computeGlyphSets(characters, computeGlyphs));
+
+    let wordElement = $state<HTMLElement>();
+    let baseDirection = $state<TextDirection>("ltr");
+
+    $effect(() => {
+        const element = wordElement;
+
+        void characters;
+
+        baseDirection = LetterDriverUtils.getBaseDirection(element);
+    });
+
+    const directions = $derived(LetterDriverUtils.computeDirections(characters, baseDirection));
+
+    const attachWord = (element: HTMLElement) => {
+        if (!untrack(() => wordElement)?.isConnected) wordElement = element;
+    };
 
     const settleDurationMs = $derived(props.settleDurationMs ?? SCRAMBLE_TEXT_DEFAULTS.settleDurationMs);
     const settleDelayMs = $derived(props.settleDelayMs ?? ScrambleTextConst.NO_DELAY);
@@ -103,21 +121,36 @@
 
 {@render props.children?.()}
 
+{#snippet scrambledCharacters(indices: number[])}
+    {#each indices as index (index)}
+        {@const isSettled = ScrambleTextUtils.getIsSettled(timing, settleTimes[index], index)}
+        {@const isPending = ScrambleTextUtils.getIsPending(timing, startTimes[index])}
+        <span class={styles.scrambleTextCharacter}>
+            <span class={isSettled ? undefined : styles.scrambleTextSettling}>{characters[index]}</span
+            >{#if !isSettled && !isPending}
+                <span class={styles.scrambleTextNoise} aria-hidden="true">{getNoise()[index]}</span>
+            {/if}
+        </span>
+    {/each}
+{/snippet}
+
 {#if !isDriven}
 {#each segments as segment, segmentIndex (segmentIndex)}
     {#if segment.isWhitespace}
         {segment.characters.join("")}
     {:else}
-        <span class={styles.scrambleTextWord}>
-            {#each segment.characters as character, offset (offset)}
-                {@const index = segment.startIndex + offset}
-                {@const isSettled = ScrambleTextUtils.getIsSettled(timing, settleTimes[index], index)}
-                {@const isPending = ScrambleTextUtils.getIsPending(timing, startTimes[index])}
-                <span class={styles.scrambleTextCharacter}>
-                    <span class={isSettled ? undefined : styles.scrambleTextSettling}>{character}</span
-                    >{#if !isSettled && !isPending}
-                        <span class={styles.scrambleTextNoise} aria-hidden="true">{getNoise()[index]}</span>
-                    {/if}
+        <span {@attach attachWord} class={styles.scrambleTextWord}>
+            {#each LetterDriverUtils.groupRuns(directions, segment.startIndex, segment.startIndex + segment.characters.length) as run, runIndex (runIndex)}
+                <span class={LetterDriverStyles.letterDriverRun[run.direction]}>
+                    {#each run.groups as group (group.indices[0])}
+                        {#if group.isNumber}
+                            <span class={LetterDriverStyles.letterDriverNumber}
+                                >{@render scrambledCharacters(group.indices)}</span
+                            >
+                        {:else}
+                            {@render scrambledCharacters(group.indices)}
+                        {/if}
+                    {/each}
                 </span>
             {/each}
         </span>

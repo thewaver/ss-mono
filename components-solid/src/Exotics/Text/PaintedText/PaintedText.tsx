@@ -206,6 +206,17 @@ export const PaintedText = (props: ParentProps<PaintedTextProps>) => {
 
     const renderRuns = (isReadable: boolean) => <For each={getRuns()}>{(run) => renderRun(run, isReadable)}</For>;
 
+    const getLetterCharacters = createMemo(() => getLetters().map((letter) => letter.character), undefined, {
+        equals: (a, b) => a.length === b.length && a.every((character, index) => character === b[index]),
+    });
+
+    const getDirections = createMemo(() =>
+        LetterDriverUtils.computeDirections(getLetterCharacters(), LetterDriverUtils.getBaseDirection(getRootRef())),
+    );
+
+    const getStartX = (letter: PaintedTextLetter, localIndex: number) =>
+        getDirections()[localIndex]?.direction === "rtl" ? letter.x + letter.width : letter.x;
+
     const renderLetter = (letter: PaintedTextLetter, localIndex: number) => {
         const getState = () => driver?.getLetterState(getOffset() + localIndex);
         const getGlyph = () => getState()?.glyph;
@@ -213,8 +224,9 @@ export const PaintedText = (props: ParentProps<PaintedTextProps>) => {
         return (
             <text
                 class={styles.paintedTextLayer}
-                x={getGlyph() ? letter.x + letter.width * 0.5 : letter.x}
+                x={getGlyph() ? letter.x + letter.width * 0.5 : getStartX(letter, localIndex)}
                 y={letter.baseline}
+                direction={getDirections()[localIndex]?.direction}
                 text-anchor={getGlyph() ? "middle" : undefined}
                 style={{ ...getRuns()[letter.runIndex ?? 0]?.style, ...getLetterStyle(localIndex) }}
             >
@@ -242,8 +254,15 @@ export const PaintedText = (props: ParentProps<PaintedTextProps>) => {
                             >
                                 <text
                                     class={styles.paintedTextLayer}
-                                    x={getGlyph() ? 0 : -getPlacement().advance * 0.5}
+                                    x={
+                                        getGlyph()
+                                            ? 0
+                                            : getDirections()[localIndex]?.direction === "rtl"
+                                              ? getPlacement().advance * 0.5
+                                              : -getPlacement().advance * 0.5
+                                    }
                                     y={0}
+                                    direction={getDirections()[localIndex]?.direction}
                                     text-anchor={getGlyph() ? "middle" : undefined}
                                     style={{
                                         ...getRuns()[getLetter().runIndex ?? 0]?.style,

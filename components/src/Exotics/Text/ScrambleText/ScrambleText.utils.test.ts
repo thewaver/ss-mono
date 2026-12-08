@@ -146,13 +146,30 @@ describe("getCarriedIndices", () => {
     });
 });
 
+describe("rollGlyphs", () => {
+    it("rolls one glyph for a single character and one per character for a kept word, never the character itself", () => {
+        const word = "مرحبا";
+        const [letterGlyphs = [], wordGlyphs = []] = ScrambleTextUtils.computeGlyphSets(["a", word], (character) =>
+            character === "a" ? "ab" : `${character}x`,
+        );
+
+        expect(letterGlyphs).toEqual(["a", "b"]);
+        expect(ScrambleTextUtils.rollGlyphs("a", letterGlyphs, () => 0)).toBe("b");
+
+        const noise = Array.from(ScrambleTextUtils.rollGlyphs(word, wordGlyphs, () => 0));
+
+        expect(noise).toHaveLength(Array.from(word).length);
+        noise.forEach((glyph, at) => expect(glyph).not.toBe(Array.from(word)[at]));
+    });
+});
+
 describe("createScrambler", () => {
     const makeScrambler = (onAnimationEnd = () => {}) => {
         const characters = Array.from("AB C");
 
         return ScrambleTextUtils.createScrambler({
             getCharacters: () => characters,
-            getGlyphSets: () => characters.map(() => Array.from("ABCXYZ")),
+            getGlyphSets: () => ScrambleTextUtils.computeGlyphSets(characters, () => "ABCXYZ"),
             getSettleTimes: () => [0, 50, 50, 100],
             getStartTimes: () => [0, 0, 0, 0],
             getSettleDelayMs: () => 0,

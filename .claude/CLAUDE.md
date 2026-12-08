@@ -111,7 +111,8 @@ among the most useful here:
 - **The list, not prose.** One heading per option, `Pro:` and `Con:` bullets of one line each, then the question. No
   paragraphs around it. A non-starter is still listed, with the reason as its con.
 - **Letters, never numbers** — `A`, `B`, `C`, for any list they might answer by label. A one-character answer works by
-  voice, and `backlog.md`'s items are numbered, so a bare "5" would be ambiguous.
+  voice, and a bare number reads as a count or a step. `backlog.md`'s items carry a letter and a number (`A3`, `W1`),
+  so a lone letter is always an option, never an item.
 - **A lean, when there is one** — "you used to be more opinionated … and I liked that". One line after the options:
   _"Leaning A: the option name explains the scheme."_ If the options weigh the same, say nothing rather than invent one.
 - **An option with no real con is not a question.** If one wins outright, take it, say so in a line, and move on.
@@ -317,7 +318,10 @@ This file, the rules and `decisions.md` are written for Claude; `backlog.md` and
   **It never restates a value the code shows** — a default, a constant, a limit — the user's correction, after a
   copied cell size had already drifted from the code. Name where the value lives and say only what the code cannot:
   that it was a guess, whose call it is, why it is that.
-- **`backlog.md`** — outstanding work, numbered contiguously from 1. **It holds work items — planned, deferred or
+- **`backlog.md`** — outstanding work, coded by group — **B** blockers, **D** deliberately not built (denied, deferred
+  or dismissed), **A** accessibility gaps, **P** planned projects, **W** waiting on browser support, the user's
+  scheme — and numbered contiguously from 1 within each group (`B1`, `A3`). An item belongs to one group; a fault of
+  two kinds is two items pointing at each other. **It holds work items — planned, deferred or
   rejected — and never a description of how something behaves.** The user's correction, after an item was drafted
   that only wrote down a behavior and left the fixable half of it unfixed: a behavior worth recording is either
   something to change (an item), something consciously left alone (an accepted limit, which is a rejected item), or
@@ -327,13 +331,12 @@ This file, the rules and `decisions.md` are written for Claude; `backlog.md` and
   into or out of either is the user's decision. **An idea or sketch goes in _Open discussion_**, never in the rules or
   `decisions.md`, where it would read as settled — including one carrying the user's verdict, so it is not put to them
   twice.
-- **`brief.md`** — the same outstanding work, one line per fault, grouped by kind (missing components, blockers,
-  things not built, accessibility gaps, planned projects, waiting on browser support), each line pointing at a
-  numbered `backlog.md` item. **A fault waiting on browser support goes in that section whatever its kind**, so the
+- **`brief.md`** — the same outstanding work, one line per fault, grouped into the same sections as the backlog's letters,
+  each line carrying its `backlog.md` item's code. **A fault waiting on browser support goes in that section whatever its kind**, so the
   backlog's _"postponed until the platform catches up"_ items and the section hold the same set. **Every fault**, not a selection, and no reasoning.
 
 **`backlog.md` and `brief.md` change together, always**; where they differ, `backlog.md` is the truth and the brief is
-corrected. **A closed or dropped item is deleted outright** and the rest renumbered; a decision it settled moves to the
+corrected. **A closed or dropped item is deleted outright** and the rest of its group renumbered; a decision it settled moves to the
 rules or `decisions.md`, and the record of the work goes nowhere. **Work left for another session is written for
 immediate pickup**: an item marked _decided, not yet built_ settles prop names and types, defaults, edge behavior and
 asset sources, and a call that could not be settled says so in its own line. **Routine release steps** — publishing,
@@ -350,12 +353,12 @@ edits into `session-<machine name>.md` at the repo root — one per machine, com
 the user has had it merged. The merge happens when they ask, once both sides are pushed. **The machine name is the one
 the user gave it**, not its hostname; an existing staging file's name wins over anything the machine reports.
 
-The reason is `backlog.md`: `brief.md` points at it by number, so two machines closing items both renumber the same
-lines, and git merges that textually — duplicate numbers, or items silently dropped. Staging turns two renumbers into
+The reason is `backlog.md`: `brief.md` points at it by code, so two machines closing items in one group both renumber
+the same lines, and git merges that textually — duplicate numbers, or items silently dropped. Staging turns two renumbers into
 one.
 
 **Entries are lift-and-paste ready**: under a heading naming the destination, in the finished words and voice of that
 file — a `decisions.md` entry naming its component, a `backlog.md` entry naming its item or marked `new`, a `brief.md`
-entry as its one line under its group. **No numbers are invented**: new items are listed under `new` in the order
-argued and numbered at the merge, with both machines' entries in view. Every rule above still holds for staged text —
+entry as its one line under its group. **No codes are invented**: new items are listed under `new` with their group's letter, in the order
+argued, and numbered at the merge, with both machines' entries in view. Every rule above still holds for staged text —
 no changelog, and no fault staged for `brief.md` or `backlog.md` before its explanation has landed.
