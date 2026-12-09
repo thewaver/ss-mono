@@ -213,3 +213,10 @@ churn the accessibility tree once per idle step. `wheel.spec.ts:401` pins that r
 **`Carousel` was already target-driven** — you write `index` and an effect turns the drum to match — so
 the two primitives run the same way round now. `Carousel`'s prop keeps the vaguer name; it has no separate
 current to be confused with.
+
+### A spin reports the step under the marker when it lands
+
+The landing used to report the target chosen at the spin's start, wrapped by the step count at its end, while the
+angle had been computed from the count at the start, so a wheel whose wedges changed mid-spin could announce and report
+one wedge and show another. `settle` now reads the step from the angle with the current count, which is the
+controller's own rule that the angle is the truth; when nothing changed, it is the target.

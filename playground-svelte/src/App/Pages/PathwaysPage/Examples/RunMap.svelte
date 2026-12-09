@@ -10,6 +10,7 @@
         RUN_MAP_LINKS,
         RUN_MAP_NODES,
         RUN_MAP_NODE_SIZE,
+        computeRunMapRouteText,
     } from "@thewaver/ss-playground/App/Pages/PathwaysPage/PathwaysPage.const";
     import * as styles from "@thewaver/ss-playground/App/Pages/PathwaysPage/PathwaysPage.css";
     import { CONTROL_GLYPHS } from "@thewaver/ss-playground/App/StyledComponents/ControlButtonContent/ControlButtonContent.const";
@@ -88,6 +89,8 @@
 
                 {#snippet renderNode(node, state)}
                     <PagePathwaysNode {node} {state} />
+
+                    <span class={styles.hiddenText}>{computeRunMapRouteText(node.id)}</span>
                 {/snippet}
             </Pathways>
         </div>

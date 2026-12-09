@@ -15,7 +15,11 @@ const readEntries = (value: object) => Object.entries(value);
 const getIsSameEntries = (a: [string, unknown][], b: [string, unknown][]) =>
     a.length === b.length && a.every(([key, item], index) => key === b[index][0] && Object.is(item, b[index][1]));
 
-const getIsCopyOf = (copy: object, original: object) => {
+const getIsCopyOf = (copy: object, original: object, visited: WeakSet<object> = new WeakSet()): boolean => {
+    if (visited.has(original)) return true;
+
+    visited.add(original);
+
     const copyEntries = readEntries(copy);
     const originalEntries = readEntries(original);
 
@@ -27,7 +31,11 @@ const getIsCopyOf = (copy: object, original: object) => {
             if (key !== originalKey) return false;
             if (Object.is(item, originalItem)) return true;
 
-            return getIsCopiedOnWrite(item) && getIsCopiedOnWrite(originalItem);
+            return (
+                getIsCopiedOnWrite(item) &&
+                getIsCopiedOnWrite(originalItem) &&
+                getIsCopyOf(item as object, originalItem as object, visited)
+            );
         })
     );
 };
@@ -42,7 +50,8 @@ const getIsCopyOf = (copy: object, original: object) => {
  * straight afterwards, and answers the written value for as long as the prop still reads that copy, unchanged. A
  * value the owner puts there afterwards is answered as it is, and so is the copy once the owner changes it in place —
  * a `push`, a `splice`, a key set or deleted. A write the owner refuses leaves the owner's value showing, and one the
- * owner stores in a different form — fewer items, other keys, other primitives — is answered as the owner stored it.
+ * owner stores in a different form — fewer items, other keys, other primitives at any depth, so a different record or
+ * the same records in another order — is answered as the owner stored it.
  * Primitives, dates and class instances are never copied by Svelte, so they pass through as the prop reads them.
  *
  * It mends only what the component reads. The consumer's own `$state` still holds the copy, so a consumer that

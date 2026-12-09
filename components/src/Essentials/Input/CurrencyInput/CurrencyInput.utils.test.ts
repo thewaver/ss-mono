@@ -108,6 +108,14 @@ describe("createFieldRules", () => {
         expect(rules.getHasImpossibleDigits(`${TextSyncUtils.MASK_MINUS}1250`)).toBe(false);
     });
 
+    it("reads no amount from digits a number cannot hold exactly, so typing them commits nothing", () => {
+        const rules = rulesFor(SIGNED);
+
+        expect(rules.fromDigits("9007199254740991"), "rounding would commit a penny nobody typed").toBeUndefined();
+        expect(MaskedFieldUtils.computeTypedValue("9007199254740991", rules)).toBeUndefined();
+        expect(rules.fromDigits("3518437208883199")).toBe(35184372088831.99);
+    });
+
     it("has no fixed length and compares amounts by value", () => {
         const rules = rulesFor(BRITISH);
 

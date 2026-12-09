@@ -93,10 +93,11 @@
 
     const branchDefs = $derived(TreeUtils.createBranchDefs(props.nodes));
 
-    const getCheckedState = (nodeValue: T) =>
-        props.isMultiple
-            ? SelectionUtils.getBranchState(nodeValue, getChecked() ?? [], branchDefs)
-            : nodeValue === getValue();
+    const branchJudge = $derived(
+        props.isMultiple ? SelectionUtils.createBranchJudge(getChecked() ?? [], branchDefs) : undefined,
+    );
+
+    const getCheckedState = (nodeValue: T) => branchJudge?.(nodeValue) ?? nodeValue === getValue();
 
     const getFirstCheckedValue = () =>
         navigableRows.find((row) => getCheckedState(row.node.value) === true)?.node.value;

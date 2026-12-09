@@ -56,7 +56,9 @@ export namespace CurrencyInputUtils {
      *
      * Digits become an amount by placing the decimal separator `decimals` from the right, with a leading minus
      * read as the sign where the field takes one. A held negative amount is still written with its minus where the
-     * field takes no sign, so it is shown as it is and marked, never quietly turned positive. The bounds do not make
+     * field takes no sign, so it is shown as it is and marked, never quietly turned positive. Digits a number cannot hold
+     * exactly, such as a penny beyond a double's precision, read as no amount: the entry is marked and the last amount
+     * stays held, never rounded into one nobody typed. The bounds do not make
      * an amount wrong: one outside them is kept as typed and pulled to the nearest bound when the field settles. A
      * complete entry has no fixed length.
      *
@@ -76,7 +78,7 @@ export namespace CurrencyInputUtils {
     export const createFieldRules = (
         defs: CurrencyInputRuleDefs,
     ): Omit<MaskedFieldDefs<number>, "getValue" | "setValue"> => {
-        const fromDigits = (digits: string) => {
+        const readAmount = (digits: string) => {
             const isNegative = digits.startsWith(TextSyncUtils.MASK_MINUS);
             const magnitude = DecimalUtils.fromDigits(isNegative ? digits.slice(1) : digits, defs.getDecimals());
 
@@ -96,10 +98,12 @@ export namespace CurrencyInputUtils {
         };
 
         const getIsHeldExactly = (digits: string) => {
-            const value = fromDigits(digits);
+            const value = readAmount(digits);
 
             return value !== undefined && toComparableDigits(toDigits(value)) === toComparableDigits(digits);
         };
+
+        const fromDigits = (digits: string) => (getIsHeldExactly(digits) ? readAmount(digits) : undefined);
 
         return {
             formatDigits: (digits) => TextSyncUtils.formatWithGroups({ ...defs.getGroupDefs(), hasSign: true }, digits),

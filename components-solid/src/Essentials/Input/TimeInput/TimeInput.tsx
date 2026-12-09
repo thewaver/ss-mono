@@ -33,6 +33,7 @@ export const TimeInput = (props: TimeInputProps) => {
     const field = MaskedFieldSolidUtils.createField<TimeValue>({
         getValue: () => valueSignal[0](),
         setValue: (next) => valueSignal[1](() => next),
+        getIsReadOnly: () => access(props.isReadOnly) ?? false,
         formatDigits: (digits) => TextSyncUtils.formatWithMask(getMask(), digits),
         getDigitCount: () => getSegmentCount() * TimeInputUtils.SEGMENT_DIGITS,
         toDigits: (value) => TimeInputUtils.toDigits(value, getIsTwelveHour(), access(props.hasSeconds) ?? false),

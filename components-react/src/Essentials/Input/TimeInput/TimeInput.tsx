@@ -22,6 +22,7 @@ export const TimeInput = (props: TimeInputProps) => {
         value,
         digitCount: segmentCount * TimeInputUtils.SEGMENT_DIGITS,
         setValue,
+        getIsReadOnly: () => props.isReadOnly ?? false,
         formatDigits: (digits) => TextSyncUtils.formatWithMask(mask, digits),
         toDigits: (next) => TimeInputUtils.toDigits(next, isTwelveHour, props.hasSeconds ?? false),
         fromDigits: (digits) =>

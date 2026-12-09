@@ -131,7 +131,11 @@ export const NumberInput = (props: NumberInputProps) => {
                     if ("value" in move) applyValue(move.value);
                     else stepValue(move.direction, move.distance);
                 }}
-                onBlur={() => applyValue(NumberInputUtils.computeSettledValue(getTypedValue(), getStepDefs()))}
+                onBlur={() => {
+                    if (access(props.isReadOnly) ?? false) return;
+
+                    applyValue(NumberInputUtils.computeSettledValue(getTypedValue(), getStepDefs()));
+                }}
             />
 
             <FormValue

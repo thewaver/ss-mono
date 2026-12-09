@@ -39,16 +39,25 @@ export namespace SelectionUtils {
     /**
      * The selection after a run of items is added to it.
      *
-     * Items already selected are not duplicated, and what was there keeps its order, so extending a
-     * selection does not disturb it.
+     * Items already selected are not duplicated, nor is an item the run names twice, and what was there keeps its
+     * order, so extending a selection does not disturb it.
      *
      * @param selection The current selection.
-     * @param added The items to add.
+     * @param added The items to add, in the order they join the end.
      */
-    export const getMerged = <T>(selection: T[], added: T[]) => [
-        ...selection,
-        ...added.filter((item) => !selection.includes(item)),
-    ];
+    export const getMerged = <T>(selection: T[], added: T[]) => {
+        const members = new Set(selection);
+        const merged = [...selection];
+
+        for (const item of added) {
+            if (members.has(item)) continue;
+
+            members.add(item);
+            merged.push(item);
+        }
+
+        return merged;
+    };
 
     /**
      * Every item between two, both ends included, whichever way round they were given.
@@ -97,18 +106,38 @@ export namespace SelectionUtils {
      * @param defs The caller's accessor for the shape of its own tree.
      * @returns `true`, `false` or `"mixed"`, which is what a tri-state box and `aria-checked` both want.
      */
-    export const getBranchState = <T>(item: T, selection: T[], defs: SelectionBranchDefs<T>): CheckedState => {
+    export const getBranchState = <T>(item: T, selection: T[], defs: SelectionBranchDefs<T>): CheckedState =>
+        createBranchJudge(selection, defs)(item);
+
+    /**
+     * {@link getBranchState} for many nodes against one selection.
+     *
+     * Judging row after row with `getBranchState` reads the whole selection, and every subtree under the row, once
+     * per row. A judge reads the selection once and remembers each node it has judged, so asking about every row of
+     * a tree costs about as much as asking about its root. Make a new one whenever the selection or the tree changes.
+     *
+     * @param selection The current selection.
+     * @param defs The caller's accessor for the shape of its own tree.
+     * @returns A function answering `true`, `false` or `"mixed"` for a node, as {@link getBranchState} does.
+     */
+    export const createBranchJudge = <T>(selection: T[], defs: SelectionBranchDefs<T>) => {
         const selected = new Set(selection);
+        const judged = new Map<T, CheckedState>();
 
         const judge = (node: T): CheckedState => {
+            const known = judged.get(node);
+
+            if (known !== undefined) return known;
+
             const children = defs.computeChildren(node) ?? EMPTY_CHILDREN;
+            const state = children.length < 1 ? selected.has(node) : getFoldedState(children.map(judge));
 
-            if (children.length < 1) return selected.has(node);
+            judged.set(node, state);
 
-            return getFoldedState(children.map(judge));
+            return state;
         };
 
-        return judge(item);
+        return judge;
     };
 
     /**
@@ -126,7 +155,9 @@ export namespace SelectionUtils {
         const branch = getBranchItems(item, defs);
 
         if (getBranchState(item, selection, defs) === true) {
-            return selection.filter((entry) => !branch.includes(entry));
+            const members = new Set(branch);
+
+            return selection.filter((entry) => !members.has(entry));
         }
 
         return getMerged(selection, branch);

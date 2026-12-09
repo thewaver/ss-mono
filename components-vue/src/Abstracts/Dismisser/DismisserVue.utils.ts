@@ -19,6 +19,9 @@ export namespace DismisserVueUtils {
      * Escape arrives, so they should read the component's current state rather than a copy of it. `isPassive` marks a
      * layer that takes no input of its own, which `DismisserUtils.getTopLayer` skips, and `group` names a set of
      * layers of which only the topmost should act; both are read once.
+     * @returns The layer as it is registered, the same object for the component's whole life: the one to hand
+     * `ShortcutUtils.addBinding` for a shortcut that answers only while this layer is on top, since a binding finds its
+     * layer by identity.
      */
     export const useLayer = (isOpen: MaybeRefOrGetter<boolean>, defs: DismisserLayerDefs) => {
         const layer: DismisserLayerDefs = {
@@ -33,5 +36,7 @@ export namespace DismisserVueUtils {
 
             return DismisserUtils.addLayer(layer);
         });
+
+        return layer;
     };
 }

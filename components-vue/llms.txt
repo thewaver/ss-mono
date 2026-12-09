@@ -42,7 +42,7 @@ Trail, Treemap, Typewriter, ViewportWrapper, WheelMenu, Wraparound.
 GlassSurface, Surface.
 
 ### Primitives — lower-level building blocks the above are built from
-Barrel, BinarySwitch, FormValue, InteractionSettings, InteractionWrapper, Mosaic, PlacementBox, PlacementItem,
+Barrel, BinarySwitch, FormValue, InteractionSettings, InteractionWrapper, PlacementBox, PlacementItem,
 Popover, PopupTrigger, Spine, Spotlight, TextField, Wheel.
 
 ### Abstracts — Vue composables for state and behavior (no markup of their own)

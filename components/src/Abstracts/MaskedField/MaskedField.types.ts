@@ -9,4 +9,5 @@ export type MaskedFieldDefs<T> = {
     getHasImpossibleDigits: (digits: string) => boolean;
     getIsSame: (a: T | undefined, b: T | undefined) => boolean;
     settleValue?: (value: T) => T;
+    getIsReadOnly?: () => boolean;
 };

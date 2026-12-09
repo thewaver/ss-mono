@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 
 import { type DismisserLayerDefs, DismisserUtils } from "@thewaver/ss-components";
 
@@ -16,19 +16,30 @@ export namespace DismisserReactUtils {
      * @param defs The layer's own elements, and what to do when it is dismissed. Read when a press, a focus move
      * or Escape arrives, so this render's are always the ones used. `isPassive`, for a layer that takes no input of
      * its own, and `group`, for layers of which only the topmost should act, are read when the layer opens.
+     * @returns The layer as it is registered, the same object for the component's whole life: the one to hand
+     * `ShortcutUtils.addBinding` for a shortcut that answers only while this layer is on top, since a binding finds its
+     * layer by identity.
      */
     export const useLayer = (isOpen: boolean, defs: DismisserLayerDefs) => {
         const latest = useLatest(defs);
 
+        const layer = useMemo<DismisserLayerDefs>(
+            () => ({
+                getRoots: () => latest.current.getRoots(),
+                onDismiss: (reason) => latest.current.onDismiss(reason),
+            }),
+            [latest],
+        );
+
         useEffect(() => {
             if (!isOpen) return;
 
-            return DismisserUtils.addLayer({
-                isPassive: latest.current.isPassive,
-                group: latest.current.group,
-                getRoots: () => latest.current.getRoots(),
-                onDismiss: (reason) => latest.current.onDismiss(reason),
-            });
-        }, [isOpen, latest]);
+            layer.isPassive = latest.current.isPassive;
+            layer.group = latest.current.group;
+
+            return DismisserUtils.addLayer(layer);
+        }, [isOpen, latest, layer]);
+
+        return layer;
     };
 }

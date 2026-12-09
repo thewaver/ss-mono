@@ -26,8 +26,10 @@ Built for `CommandPalette`, in `Abstracts/Shortcut`. A shortcut is data — `{ k
   warn on registration. Named keys such as F8 are not characters, and `Toasts`' F8 must keep working in a field.
 - **Warnings print once per message**, since re-registration would otherwise repeat them, and on every build, as
   `Select`'s do.
-- **Vue's `DismisserVueUtils.useLayer` registers one stable layer object per component** (it used to build a new one
-  on each opening), since a binding given a layer compares it by identity. React re-registers only when the list of
+- **React's and Vue's `useLayer` register one stable layer object per component and return it** (Vue used to build a
+  new one on each opening), since a binding given a layer compares it by identity, and the object they register is
+  their own wrapper rather than the defs the caller passed — so a custom layer's shortcut is bound to the returned
+  object. Solid and Svelte register the caller's object itself. React re-registers only when the list of
   shortcuts changes and reads what each does from the latest render.
 - **`Toasts`' shortcuts sit on the register**, so they are quiet under a `Modal` like every page shortcut — they used
   to move focus out of a modal's trap. The keys are `toastHotkeys` on an `InteractionSettings` wrapper; the Escape back

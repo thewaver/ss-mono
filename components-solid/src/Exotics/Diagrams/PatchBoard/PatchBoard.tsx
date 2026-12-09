@@ -350,12 +350,13 @@ export const PatchBoard = <T,>(props: PatchBoardProps<T>) => {
                             class={styles.patchBoardSlot}
                             role="group"
                             style={{
-                                left: PlacementUtils.toContainerWidth(getPlacement()?.spot.x ?? getNode().spot.x),
-                                top: PlacementUtils.toContainerWidth(getPlacement()?.spot.y ?? getNode().spot.y),
-                                width: PlacementUtils.toContainerWidth(getNode().sizeShare.width),
-                                height: PlacementUtils.toContainerWidth(getNode().sizeShare.height),
-                                visibility:
-                                    getIsCarriedAway() && getCarriedNodeKey() === getKey() ? "hidden" : undefined,
+                                "left": PlacementUtils.toContainerWidth(getPlacement()?.spot.x ?? getNode().spot.x),
+                                "top": PlacementUtils.toContainerWidth(getPlacement()?.spot.y ?? getNode().spot.y),
+                                "width": PlacementUtils.toContainerWidth(getNode().sizeShare.width),
+                                "height": PlacementUtils.toContainerWidth(getNode().sizeShare.height),
+                                "opacity": getIsCarriedAway() && getCarriedNodeKey() === getKey() ? "0" : undefined,
+                                "pointer-events":
+                                    getIsCarriedAway() && getCarriedNodeKey() === getKey() ? "none" : undefined,
                             }}
                         >
                             <div class={styles.patchBoardNodeHolder}>

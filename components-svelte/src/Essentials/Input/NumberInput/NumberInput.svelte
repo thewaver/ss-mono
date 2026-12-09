@@ -126,7 +126,11 @@
         if ("value" in move) applyValue(move.value);
         else stepValue(move.direction, move.distance);
     }}
-    onBlur={() => applyValue(NumberInputUtils.computeSettledValue(typedValue, stepDefs))}
+    onBlur={() => {
+        if (props.isReadOnly ?? false) return;
+
+        applyValue(NumberInputUtils.computeSettledValue(typedValue, stepDefs));
+    }}
 />
 
 <FormValue name={props.name} values={[FormValueUtils.computeText(value) ?? FormValueUtils.EMPTY_TEXT]} />

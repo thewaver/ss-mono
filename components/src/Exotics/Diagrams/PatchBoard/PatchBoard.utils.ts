@@ -44,6 +44,7 @@ const HORIZONTAL_BANDS: PatchBoardHorizontalBand[] = ["left", "center", "right"]
 const FULL_WIDTH = 1;
 /** How many steps an arrow key takes while Shift is held. */
 const COARSE_STEP_FACTOR = 4;
+const NEXT_ZONE_KEY = "Tab";
 /** What each arrow key nudges a carry by. */
 const NUDGE_KEYS: Record<string, CarryNudge | undefined> = {
     ArrowRight: { x: 1 },
@@ -698,12 +699,13 @@ export namespace PatchBoardUtils {
             getLabel: defs.getLabel,
             getRootRef: defs.getRootRef,
             getIsDisabled: defs.getIsDisabled,
-            getKeyHint: () => {
+            getKeyHint: (hasOtherZones) => {
                 const carry = CarrierUtils.getCarry();
+                const announcements = defs.getAnnouncements();
 
-                return carry && asCarry<T>(carry).kind === "plug"
-                    ? defs.getAnnouncements().plugKeyHint
-                    : defs.getAnnouncements().nodeKeyHint;
+                if (carry && asCarry<T>(carry).kind === "plug") return announcements.plugKeyHint;
+
+                return hasOtherZones ? announcements.nodeKeyHintAcrossZones : announcements.nodeKeyHint;
             },
             getAnnouncements: defs.getAnnouncements,
             computeCanAccept: (carry) => {
@@ -775,7 +777,10 @@ export namespace PatchBoardUtils {
                 const value = asCarry<T>(carry);
 
                 return value.kind === "node"
-                    ? ({ kind: "spot", ...value.node.spot } satisfies PatchBoardPlace)
+                    ? ({
+                          kind: "spot",
+                          ...getClampedSpot(value.node.spot, value.node.sizeShare, getBoundsShare()),
+                      } satisfies PatchBoardPlace)
                     : ({ kind: "socket", ...value.from } satisfies PatchBoardPlace);
             },
             computeIsSamePlace: (first, second) => {
@@ -840,10 +845,17 @@ export namespace PatchBoardUtils {
                 if (value.kind !== "node" || current.kind !== "spot") return;
 
                 const spot = { x: current.x, y: current.y };
+                const focused = document.activeElement;
 
                 defs.updateNodes((nodes) => [...nodes, { ...value.node, spot }]);
 
                 defs.onMove?.(carry.key, spot);
+
+                requestAnimationFrame(() => {
+                    if (focused !== null && focused.isConnected) return;
+
+                    defs.focusStop(carry.key);
+                });
             },
             moveAt: (_unusedFrom, toPlace, carry) => {
                 const current = asPlace(toPlace);
@@ -940,7 +952,8 @@ export namespace PatchBoardUtils {
 
         const dropAtPointer = (e: MouseEvent) => {
             if (CarrierUtils.getCarryMode() === "drag") return;
-            if (CarrierUtils.getCarryMode() === "key") CarrierUtils.aimAtPoint(e.clientX, e.clientY);
+
+            CarrierUtils.aimAtPoint(e.clientX, e.clientY);
 
             finish("drop");
         };
@@ -1051,6 +1064,17 @@ export namespace PatchBoardUtils {
                 }
 
                 if (NavigatorUtils.getHasCommandModifier(e)) return;
+
+                if (isCarrying && e.key === NEXT_ZONE_KEY) {
+                    const carry = CarrierUtils.getCarry();
+
+                    if (!carry || asCarry<T>(carry).kind !== "node") return;
+
+                    e.preventDefault();
+                    CarrierUtils.aimAtNextZone(e.shiftKey ? -SINGLE : SINGLE);
+
+                    return;
+                }
 
                 if (isCarrying) {
                     const nudge = Object.hasOwn(NUDGE_KEYS, e.key) ? NUDGE_KEYS[e.key] : undefined;

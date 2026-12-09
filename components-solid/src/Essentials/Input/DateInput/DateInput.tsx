@@ -57,6 +57,7 @@ export const DateInput = (props: DateInputProps) => {
     const field = MaskedFieldSolidUtils.createField<DateValue>({
         getValue: getFieldValue,
         setValue: (next) => valueSignal[1](() => next),
+        getIsReadOnly: () => access(props.isReadOnly) ?? false,
         formatDigits: (digits) => TextSyncUtils.formatWithMask(getMask(), digits),
         getDigitCount: () => DateInputUtils.DIGIT_COUNT,
         toDigits: (value) => DateInputUtils.toDigits(value, getFormat()),

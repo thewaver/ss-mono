@@ -52,17 +52,28 @@ const sealCounts = new Map<HTMLElement, number>();
 let scrollLockCount = 0;
 let unlockedStyle = { overflow: "", paddingRight: "" };
 
+const getIsGroupedRadio = (element: Element | null): element is HTMLInputElement =>
+    element instanceof HTMLInputElement && element.type === "radio" && element.name !== "";
+
+const getIsSameRadioGroup = (a: HTMLInputElement, b: HTMLInputElement) => a.name === b.name && a.form === b.form;
+
 const getIsSameTabStop = (active: Element | null, stop: HTMLElement) => {
     if (active === stop) return true;
-    if (!(active instanceof HTMLInputElement) || !(stop instanceof HTMLInputElement)) return false;
 
-    return (
-        active.type === "radio" &&
-        stop.type === "radio" &&
-        active.name !== "" &&
-        active.name === stop.name &&
-        active.form === stop.form
+    return getIsGroupedRadio(active) && getIsGroupedRadio(stop) && getIsSameRadioGroup(active, stop);
+};
+
+const getTabStopsFrom = (active: Element | null, children: HTMLElement[]) => {
+    const checkedRadios = children.filter(
+        (element): element is HTMLInputElement => getIsGroupedRadio(element) && element.checked,
     );
+
+    return children.filter((element) => {
+        if (getIsSameTabStop(active, element)) return false;
+        if (!getIsGroupedRadio(element) || element.checked) return true;
+
+        return !checkedRadios.some((radio) => getIsSameRadioGroup(radio, element));
+    });
 };
 
 export namespace FocusManagerUtils {
@@ -170,8 +181,10 @@ export namespace FocusManagerUtils {
      * Wraps Tab around inside an element, so focus cannot leave it.
      *
      * Only the two ends are intercepted; everywhere else Tab is left alone, so the browser's own
-     * ordering is what moves focus through the layer. Attach this to a `keydown` handler on the layer's
-     * root.
+     * ordering is what moves focus through the layer. An end is wherever the browser would find no further stop in
+     * the direction pressed, reckoned the browser's way for radio buttons: the rest of a focused radio's group is
+     * never a stop, and an unchecked radio is not one while another in its group is checked — so a group split
+     * around other fields does not hide them. Attach this to a `keydown` handler on the layer's root.
      *
      * @param e The keyboard event. Keys other than Tab are ignored.
      * @param ref The element to trap within. Nothing is trapped when it has nothing focusable inside,
@@ -187,18 +200,27 @@ export namespace FocusManagerUtils {
         if (e.key !== "Tab") return;
 
         const children = getFocusableChildren(ref);
-        const first = children[0];
-        const last = children.at(-1);
 
-        if (!first || !last) return;
+        if (children.length === 0) return;
 
-        if (e.shiftKey && getIsSameTabStop(document.activeElement, first)) {
-            e.preventDefault();
-            last.focus();
-        } else if (!e.shiftKey && getIsSameTabStop(document.activeElement, last)) {
-            e.preventDefault();
-            first.focus();
-        }
+        const active = document.activeElement;
+
+        if (!(ref ?? document.body).contains(active)) return;
+
+        const stops = getTabStopsFrom(active, children);
+        const towards = e.shiftKey ? Node.DOCUMENT_POSITION_PRECEDING : Node.DOCUMENT_POSITION_FOLLOWING;
+
+        const getIsAhead = (stop: HTMLElement) => {
+            const position = active!.compareDocumentPosition(stop);
+
+            return (position & towards) !== 0 && (position & Node.DOCUMENT_POSITION_CONTAINS) === 0;
+        };
+
+        if (stops.some(getIsAhead)) return;
+
+        e.preventDefault();
+
+        (e.shiftKey ? stops.at(-1) : stops[0])?.focus();
     };
 
     /**

@@ -318,7 +318,8 @@ export const PatchBoard = <T,>(props: PatchBoardProps<T>) => {
                     top: PlacementUtils.toContainerWidth(placement?.spot.y ?? node.spot.y),
                     width: PlacementUtils.toContainerWidth(node.sizeShare.width),
                     height: PlacementUtils.toContainerWidth(node.sizeShare.height),
-                    visibility: isCarriedAway && carriedNodeKey === nodeKey ? "hidden" : undefined,
+                    opacity: isCarriedAway && carriedNodeKey === nodeKey ? 0 : undefined,
+                    pointerEvents: isCarriedAway && carriedNodeKey === nodeKey ? "none" : undefined,
                 }}
             >
                 <div className={styles.patchBoardNodeHolder}>

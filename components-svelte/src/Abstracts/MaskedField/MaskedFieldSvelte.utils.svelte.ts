@@ -11,7 +11,8 @@ export namespace MaskedFieldSvelteUtils {
      *
      * The rules are {@link MaskedFieldUtils}'. Typing updates the value only when the digits make a complete,
      * possible value, so a half-finished entry leaves the last good value alone rather than clearing it. A value
-     * arriving from outside rewrites the text, unless the user is mid-edit with the value already cleared. A change
+     * arriving from outside rewrites the text, half-typed or not; `refresh` and leaving the field keep a half-typed
+     * entry while the value is empty. A change
      * of spelling — a locale, a decimal count, a date order — rewrites the text in the new form and commits nothing,
      * since nobody typed it. And an incomplete entry is not called an error until the user leaves the field.
      *
@@ -47,11 +48,17 @@ export namespace MaskedFieldSvelteUtils {
                 MaskedFieldUtils.getIsUnheld(defs.getValue(), text, defs),
         );
 
+        const rewrite = () => {
+            untrack(() => {
+                text = getText();
+            });
+        };
+
         const refresh = () => {
             untrack(() => {
                 if (defs.getValue() === undefined && digits.length > 0) return;
 
-                text = getText();
+                rewrite();
             });
         };
 
@@ -81,9 +88,10 @@ export namespace MaskedFieldSvelteUtils {
 
             untrack(() => {
                 if (value !== last && defs.getIsSame(value, last)) return;
-                if (defs.getIsSame(value, defs.fromDigits(digits))) return;
+                if (defs.getIsSame(value, defs.fromDigits(digits)) && (value !== undefined || last === undefined))
+                    return;
 
-                refresh();
+                rewrite();
             });
         });
 
@@ -121,7 +129,7 @@ export namespace MaskedFieldSvelteUtils {
 
                 const value = untrack(defs.getValue);
 
-                if (value !== undefined && defs.settleValue) commit(defs.settleValue(value));
+                if (value !== undefined && defs.settleValue && !defs.getIsReadOnly?.()) commit(defs.settleValue(value));
 
                 refresh();
             },

@@ -41,3 +41,13 @@ layer, so a refused Escape does not fall through to a layer below.
 **Both flags off with nothing inside that closes the dialog is a keyboard trap**, and the library cannot see
 whether the consumer painted a close control. The doc block says it plainly instead of the library guessing. The
 alert-dialog demo switches both off and paints Delete and Cancel inside.
+
+### The focus trap finds its ends the way the browser walks radio groups
+
+`FocusManagerUtils.focusTrapKeyDown` used to compare focus with the first and last focusable element, treating two
+radios of one group as one stop. With a group split around a text field, both ends were that group, so Tab from the
+first radio wrapped back to it and the field was never reached (WCAG 2.1.1, 2.4.3). It now asks whether the browser
+would find any stop ahead in the direction pressed, using the browser's own rule for radios: the rest of the focused
+radio's group is never a stop, and an unchecked radio is not one while its group has a checked member. Only when none
+is ahead does it wrap, to the first or last such stop. Focus outside the trapped element — a portalled popup whose key
+reached the layer through Solid's delegation — is left alone.

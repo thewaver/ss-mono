@@ -138,7 +138,11 @@ export const NumberInput = defineComponent(
                         if ("value" in move) applyValue(move.value);
                         else stepValue(move.direction, move.distance);
                     }}
-                    onBlur={() => applyValue(NumberInputUtils.computeSettledValue(typedValue.value, stepDefs.value))}
+                    onBlur={() => {
+                        if (props.isReadOnly ?? false) return;
+
+                        applyValue(NumberInputUtils.computeSettledValue(typedValue.value, stepDefs.value));
+                    }}
                 >
                     {
                         {

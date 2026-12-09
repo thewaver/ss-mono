@@ -135,8 +135,14 @@ const TreeComposite = <T,>(props: TreeCompositeProps<T>) => {
 
     const branchDefs = useMemo(() => TreeUtils.createBranchDefs(nodes), [nodes]);
 
-    const computeCheckedState = (rowValue: T) =>
-        props.isMultiple ? SelectionUtils.getBranchState(rowValue, checked, branchDefs) : rowValue === value;
+    const isMultiple = props.isMultiple ?? false;
+
+    const branchJudge = useMemo(
+        () => (isMultiple ? SelectionUtils.createBranchJudge(checked, branchDefs) : undefined),
+        [isMultiple, checked, branchDefs],
+    );
+
+    const computeCheckedState = (rowValue: T) => branchJudge?.(rowValue) ?? rowValue === value;
 
     const computeFirstCheckedValue = () =>
         navigableRows.find((row) => computeCheckedState(row.node.value) === true)?.node.value;

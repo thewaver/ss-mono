@@ -120,6 +120,23 @@ describe("parseContent with attributes", () => {
         ]);
     });
 
+    it("pairs the closing tag of a refused opening with that opening, not with an outer tag of its name", () => {
+        expect(RichTextUtils.parseContent('[a href="/x"]out [a title="y"]in[/a] end[/a]', LINKS)).toEqual([
+            tag(
+                "a",
+                [text("out "), text('[a title="y"]'), text("in"), text("[/a]"), text(" end")],
+                { href: "/x" },
+                '[a href="/x"]',
+            ),
+        ]);
+    });
+
+    it("restores a skipped tag as the exact source it was written as", () => {
+        expect(RichTextUtils.parseContent("[a][b]one [c]two[/c] [i]x[/I][/a]")).toEqual([
+            tag("a", [text("[b]one [c]two[/c] [i]x[/I]")]),
+        ]);
+    });
+
     it("allows no attribute on any tag when nothing is allowed", () => {
         expect(RichTextUtils.parseContent('[a href="/about"]about[/a]')).toEqual([
             text('[a href="/about"]'),

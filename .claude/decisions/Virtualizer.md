@@ -68,8 +68,11 @@ somebody else's popup.**
   answer; the offset has to be worked out in layout space rather than off raw client rects, because `Viewport`
   scales the page. **The offset is live geometry**: anything above the list growing or appearing moves it, so
   `VirtualizerUtils.observeScrollMargin`, which all four adapters call, measures it again whenever an element before
-  the list, or one of the list's ancestors below the scroller, resizes, appears or goes —
-  measured once, an accordion opening above a `Table` left the window drawing rows where the list no longer was.
+  the list, or one of the list's ancestors below the scroller, resizes, appears, goes or has its `class` or `style`
+  rewritten, and on every scroll of the scroller — measured once, an accordion opening above a `Table` left the window
+  drawing rows where the list no longer was, and a sibling's margin growing moves the list without resizing anything
+  observed. The scroll listener is the catch-all for a move nothing announces, such as a stylesheet rule changing; a
+  measurement equal to the last is not reported, so the adapters do not re-render for it.
 - **A highlighted row must be mounted whether or not it is in view.** `aria-activedescendant` names an element
   by id, and scrolling to a row is not the same instant as mounting it, so the name refers to nothing until the
   window catches up. The row carrying the highlight is pinned into the range.

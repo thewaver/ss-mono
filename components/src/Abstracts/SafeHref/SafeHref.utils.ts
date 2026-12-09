@@ -1,6 +1,6 @@
 import { StringUtils } from "@thewaver/ss-utils";
 
-const warnedAddresses = new Set<string>();
+const warnedComponents = new Set<string>();
 
 export namespace SafeHrefUtils {
     /**
@@ -8,8 +8,8 @@ export namespace SafeHrefUtils {
      *
      * {@link StringUtils.toSafeHref} for a component drawing an item as a link: an address beginning `javascript:`,
      * however disguised, is refused, and the component draws the item as it would with no address, following no
-     * link. Each refused address is warned about once in development, naming the component. Every other address
-     * passes unchanged.
+     * link. In development the first refusal in each component is warned about, naming the component and not the
+     * address, which may hold anything the consumer was handed. Every other address passes unchanged.
      *
      * @param href The address the consumer gave, if any.
      * @param component The component's name, for the warning.
@@ -20,12 +20,10 @@ export namespace SafeHrefUtils {
 
         if (process.env.NODE_ENV === "production" || href === undefined || safeHref !== undefined) return safeHref;
 
-        const key = `${component}\n${href}`;
-
-        if (!warnedAddresses.has(key)) {
-            warnedAddresses.add(key);
+        if (!warnedComponents.has(component)) {
+            warnedComponents.add(component);
             console.warn(
-                `${component}: the link address "${href}" would run script when followed, so it is not written and the item follows no link.`,
+                `${component}: a link address would run script when followed, so it is not written and the item follows no link. Further refusals here are not reported.`,
             );
         }
 

@@ -40,6 +40,7 @@ export const DateInput = (props: DateInputProps) => {
         value: fieldValue,
         digitCount: DateInputUtils.DIGIT_COUNT,
         setValue,
+        getIsReadOnly: () => props.isReadOnly ?? false,
         formatDigits: (digits) => TextSyncUtils.formatWithMask(mask, digits),
         toDigits: (next) => DateInputUtils.toDigits(next, format),
         fromDigits: (digits) =>

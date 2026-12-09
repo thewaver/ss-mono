@@ -23,6 +23,16 @@ describe("SafeHrefUtils.resolve", () => {
         expect(warn.mock.calls[0][0]).toContain("Breadcrumbs");
     });
 
+    it("keeps the refused address out of the warning, and warns once per component however many it refuses", () => {
+        const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
+
+        SafeHrefUtils.resolve("javascript:alert('secret-one')", "Tree");
+        SafeHrefUtils.resolve("javascript:alert('secret-two')", "Tree");
+
+        expect(warn).toHaveBeenCalledTimes(1);
+        expect(warn.mock.calls[0][0]).not.toContain("secret");
+    });
+
     it("answers nothing for nothing, without a warning", () => {
         const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
 

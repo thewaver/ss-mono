@@ -44,3 +44,12 @@ multi-select `Tree` with nothing left to argue about.
 **`TableSelectionMode` is now an alias of `SelectionMode`.** The three modes were `Table`'s own string union
 and are the abstract's vocabulary now, but the name is published, so it stays as an alias rather than being
 renamed out from under a consumer — the same move `SortableDir` made over `CarryDir`.
+
+### A tree judges its rows with one `createBranchJudge` per selection
+
+`getBranchState` built a set of the whole selection on every call, and each `Tree` port called it row by row while
+looking for the first checked row, so a long checked list was copied once per row probed. `createBranchJudge(selection,
+defs)` reads the selection once and remembers every node it judges, and each port keeps one in a memo keyed on the
+checked list and the tree (`createMemo`, `useMemo`, `computed`, `$derived`), built only for a multiple tree.
+`getMerged` likewise skips an item the added run names twice — a keyboard range over a parent and its child expanded
+both to the child, and an empty checked list received it twice.

@@ -26,6 +26,7 @@ export const CurrencyInput = (props: CurrencyInputProps) => {
     );
 
     const field = MaskedFieldReactUtils.useMaskedField<number>({
+        getIsReadOnly: () => props.isReadOnly ?? false,
         ...CurrencyInputUtils.createFieldRules({
             getGroupDefs: () => groupDefs,
             getDecimals: () => decimals,

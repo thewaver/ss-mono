@@ -83,3 +83,11 @@ takes the root look, an available node the route ring, and each line status a wi
 **Where paths merge, the skill web marks its rule with a badge on the edge the lines arrive at**, `&` for "needs every
 skill before it" and `or` for "needs one" — the user's design, symbols included. The rule is the page's own, read
 through `PathwaysUtils.getPreviousIds`, which the user chose over a field the component would read.
+
+### The examples name where a room leads and what a skill needs
+
+The Run map's opening rooms were three buttons named "Fight", and the Skill web said only that a skill needs "every"
+or "one" skill before it (WCAG 1.3.1: the connections the drawing shows were not in the text). Each node's painter now
+adds a visually hidden phrase built from the example's links — ", leads to Event or Fight", ", needs Fire and Frost" —
+in the shared `PathwaysPage.const.ts`. The library is unchanged: the connector drawing stays decorative, and what a
+node's name says is the consumer's.

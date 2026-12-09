@@ -343,23 +343,28 @@ export const FlyoutMenu = <T,>(props: FlyoutMenuProps<T>) => {
         },
     });
 
-    const renderLink = (getLink: Accessor<FlyoutMenuLinkRecord<T>>) => (
-        <InteractionWrapper<FlyoutMenuLinkFlags>
-            extraFlags={() => ({ isCurrent: getLink().isCurrent ?? false })}
-            renderControl={(setElementRef, getFlags) => (
-                <Dynamic
-                    component={props.linkComponent ?? "a"}
-                    ref={setElementRef}
-                    href={SafeHrefUtils.resolve(getLink().href, "FlyoutMenu")}
-                    class={styles.flyoutMenuLink}
-                    aria-current={getLink().isCurrent ? "page" : undefined}
-                    onClick={close}
-                >
-                    {props.renderLink(getLink, getFlags)}
-                </Dynamic>
-            )}
-        />
-    );
+    const renderLink = (getLink: Accessor<FlyoutMenuLinkRecord<T>>) => {
+        const getHref = createMemo(() => SafeHrefUtils.resolve(getLink().href, "FlyoutMenu"));
+        const getLinkComponent = createMemo(() => (getHref() === undefined ? "a" : (props.linkComponent ?? "a")));
+
+        return (
+            <InteractionWrapper<FlyoutMenuLinkFlags>
+                extraFlags={() => ({ isCurrent: getLink().isCurrent ?? false })}
+                renderControl={(setElementRef, getFlags) => (
+                    <Dynamic
+                        component={getLinkComponent()}
+                        ref={setElementRef}
+                        href={getHref()}
+                        class={styles.flyoutMenuLink}
+                        aria-current={getLink().isCurrent ? "page" : undefined}
+                        onClick={close}
+                    >
+                        {props.renderLink(getLink, getFlags)}
+                    </Dynamic>
+                )}
+            />
+        );
+    };
 
     const renderToggle = (defs: ToggleDefs) => (
         <InteractionWrapper<FlyoutMenuToggleFlags>

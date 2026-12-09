@@ -30,6 +30,7 @@
         setValue: (next) => {
             value = next;
         },
+        getIsReadOnly: () => props.isReadOnly ?? false,
         formatDigits: (digits) => TextSyncUtils.formatWithMask(mask, digits),
         getDigitCount: () => segmentCount * TimeInputUtils.SEGMENT_DIGITS,
         toDigits: (next) => TimeInputUtils.toDigits(next, isTwelveHour, props.hasSeconds ?? false),

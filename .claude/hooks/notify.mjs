@@ -288,7 +288,10 @@ if (command === "start") {
     const paths = pathsFor(sessionId);
     const isBuried = getIsReplyBuried(input);
     const marked = readText(paths.mode);
-    const mode = Object.hasOwn(BEEP_COUNTS, marked ?? "") ? marked : DEFAULT_MODE;
+    const hasWorked =
+        input.transcript_path !== undefined &&
+        readTurnBlocks(input.transcript_path).some((block) => block.type === "tool_use");
+    const mode = Object.hasOwn(BEEP_COUNTS, marked ?? "") ? marked : hasWorked ? DEFAULT_MODE : "quiet";
 
     const count = isBuried ? 0 : BEEP_COUNTS[mode];
 

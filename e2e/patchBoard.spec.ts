@@ -288,9 +288,9 @@ test("a box dragged from one board to another is previewed on the second, and la
         "the second board draws where the box would land",
     ).toHaveCount(1);
     await expect(
-        page.locator(node(SHARED, "Synth", FIRST_LABEL)),
-        "and the first no longer shows it in its old place",
-    ).toBeHidden();
+        page.locator(node(SHARED, "Synth", FIRST_LABEL)).locator('xpath=ancestor::*[@role="group"][1]'),
+        "and the first no longer shows it in its old place, though it keeps it, and its focus, until the drop",
+    ).toHaveCSS("opacity", "0");
 
     await page.mouse.up();
 

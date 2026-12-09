@@ -361,7 +361,8 @@
                 style:top={PlacementUtils.toContainerWidth(placement?.spot.y ?? node.spot.y)}
                 style:width={PlacementUtils.toContainerWidth(node.sizeShare.width)}
                 style:height={PlacementUtils.toContainerWidth(node.sizeShare.height)}
-                style:visibility={isCarriedAway && carriedNodeKey === nodeKey ? "hidden" : undefined}
+                style:opacity={isCarriedAway && carriedNodeKey === nodeKey ? "0" : undefined}
+                style:pointer-events={isCarriedAway && carriedNodeKey === nodeKey ? "none" : undefined}
             >
                 <div class={styles.patchBoardNodeHolder}>
                     <InteractionWrapper

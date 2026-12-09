@@ -1,5 +1,6 @@
 /** The `overflow` values that make an element a scroller. */
 const SCROLLING_OVERFLOWS = new Set(["auto", "scroll", "overlay"]);
+const RESTYLE_OPTIONS: MutationObserverInit = { attributes: true, attributeFilter: ["class", "style", "hidden"] };
 
 const rectReporters = new WeakMap<object, () => void>();
 
@@ -122,8 +123,10 @@ export namespace VirtualizerUtils {
      *
      * The offset is what TanStack calls `scrollMargin`. It moves whenever anything above the list grows, shrinks,
      * appears or goes — an accordion opening, a banner arriving — so it is measured again whenever an element before
-     * the list, or one of the list's ancestors below the scroller, is resized, added or removed. It is worked out in
-     * layout pixels, so a scaled ancestor does not skew it.
+     * the list, or one of the list's ancestors below the scroller, is resized, added, removed or restyled through its
+     * `class` or `style`, and again on every scroll, which catches a move nothing else announced — a stylesheet's
+     * margin changing, say — before the rows are next placed. It is worked out in layout pixels, so a scaled ancestor
+     * does not skew it, and reported only when it changes.
      *
      * @param element The list's own element.
      * @param scrollParent The scroller it sits in, as {@link findScrollParent} finds it.
@@ -135,15 +138,22 @@ export namespace VirtualizerUtils {
         scrollParent: HTMLElement,
         onMargin: (margin: number) => void,
     ) => {
+        let lastMargin: number | undefined;
+
         const measure = () => {
             const scrollParentRect = scrollParent.getBoundingClientRect();
             const scale = scrollParent.offsetHeight ? scrollParentRect.height / scrollParent.offsetHeight : 1;
             const inset = (element.getBoundingClientRect().top - scrollParentRect.top) / (scale || 1);
+            const margin = inset - scrollParent.clientTop + scrollParent.scrollTop;
 
-            onMargin(inset - scrollParent.clientTop + scrollParent.scrollTop);
+            if (margin === lastMargin) return;
+
+            lastMargin = margin;
+            onMargin(margin);
         };
 
         const resizeObserver = new ResizeObserver(measure);
+        const restyleObserver = new MutationObserver(measure);
         const mutationObserver = new MutationObserver(() => {
             watch();
             measure();
@@ -151,14 +161,18 @@ export namespace VirtualizerUtils {
 
         const watch = () => {
             resizeObserver.disconnect();
+            restyleObserver.disconnect();
             mutationObserver.disconnect();
 
             for (let node: Element | null = element; node && node !== scrollParent; node = node.parentElement) {
                 if (node !== element) resizeObserver.observe(node);
                 if (node.parentElement) mutationObserver.observe(node.parentElement, { childList: true });
 
+                restyleObserver.observe(node, RESTYLE_OPTIONS);
+
                 for (let above = node.previousElementSibling; above; above = above.previousElementSibling) {
                     resizeObserver.observe(above);
+                    restyleObserver.observe(above, RESTYLE_OPTIONS);
                 }
             }
         };
@@ -166,9 +180,13 @@ export namespace VirtualizerUtils {
         watch();
         measure();
 
+        scrollParent.addEventListener("scroll", measure, { passive: true });
+
         return () => {
             resizeObserver.disconnect();
+            restyleObserver.disconnect();
             mutationObserver.disconnect();
+            scrollParent.removeEventListener("scroll", measure);
         };
     };
 }

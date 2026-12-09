@@ -117,11 +117,9 @@ export namespace RotatorUtils {
         LiveAnnouncerUtils.reserve("polite");
 
         const store = StoreUtils.create(RESTING_STATE, { isEqual: StoreUtils.getIsShallowEqual });
-        const [getTargetIndex, setTargetIndex] = defs.targetIndex;
+        const [, setTargetIndex] = defs.targetIndex;
 
         const write = (next: Partial<RotatorState>) => store.update((current) => ({ ...current, ...next }));
-
-        let targetIndex: number | undefined;
 
         const tween = TurnClockUtils.createTween();
         const targetRequest = TurnClockUtils.createTargetRequest();
@@ -149,9 +147,7 @@ export namespace RotatorUtils {
         };
 
         const settle = () => {
-            const index = MathUtils.wrapIndex(targetIndex ?? getTargetIndex(), defs.getStepCount());
-
-            targetIndex = undefined;
+            const index = RotationUtils.getAngleIndex(store.get().angle, defs.getStepCount());
 
             land(index);
 
@@ -171,8 +167,6 @@ export namespace RotatorUtils {
                     const jitterAngle = RotationUtils.getJitterAngle(spinDefs.jitterRatio, stepCount);
                     const spinAngle =
                         RotationUtils.getSpinAngle(store.get().angle, index, stepCount, spinDefs.turns) + jitterAngle;
-
-                    targetIndex = index;
 
                     write({ spinPhase: "spinning", isAwaitingTarget: false });
                     setTargetIndex(MathUtils.wrapIndex(index, stepCount));
@@ -234,7 +228,6 @@ export namespace RotatorUtils {
 
         const stop = () => {
             targetRequest.cancel();
-            targetIndex = undefined;
 
             tween.cancel();
             write({ spinPhase: "still", isAwaitingTarget: false });

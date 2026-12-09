@@ -217,6 +217,27 @@ describe("createField", () => {
         dispose();
     });
 
+    it("empties the text when the owner clears a value it held", () => {
+        const { value, field, dispose } = buildField({ hour: 9, minute: 30 });
+
+        value[1](undefined);
+
+        expect(field.text[0](), "a reset from outside must not leave the old time looking held").toBe("");
+
+        dispose();
+    });
+
+    it("empties the text when the owner clears a value while a replacement is half typed", () => {
+        const { value, field, type, dispose } = buildField({ hour: 9, minute: 30 });
+
+        type("17:4");
+        value[1](undefined);
+
+        expect(field.text[0]()).toBe("");
+
+        dispose();
+    });
+
     it("reads digits through whatever punctuation the mask puts between them", () => {
         const { field, type, dispose } = buildField();
 

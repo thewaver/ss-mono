@@ -5,29 +5,6 @@ const NAME_RE = /^\[\/?([a-z_][a-z0-9_]*)/i;
 const ATTRIBUTE_RE = /([a-z_][a-z0-9_]*)="((?:[^"\\]|\\[\s\S])*)"/gi;
 const ESCAPE_RE = /\\(["\\])/g;
 
-/** Writes a node back out as the markup it came from, for a tag that turned out never to be closed. */
-const stringifyNode = (node: RichTextNode) => {
-    const parts: string[] = [];
-    const pending: (RichTextNode | string)[] = [node];
-
-    while (pending.length > 0) {
-        const item = pending.pop()!;
-
-        if (typeof item === "string") {
-            parts.push(item);
-        } else if (item.type === "text") {
-            parts.push(item.content);
-        } else {
-            parts.push(item.openingMarkup);
-            pending.push(`[/${item.tag}]`);
-
-            for (let i = item.children.length - 1; i >= 0; i--) pending.push(item.children[i]);
-        }
-    }
-
-    return parts.join("");
-};
-
 /** Reads the attributes after a tag's name, or refuses the tag when one is not allowed or appears twice. */
 const readAttributes = (source: string, tag: string, allowedAttributes: RichTextAllowedAttributes) => {
     const allowed = Object.hasOwn(allowedAttributes, tag) ? allowedAttributes[tag] : [];
@@ -58,8 +35,10 @@ export namespace RichTextUtils {
      * stray bracket in a translated string shows up on screen rather than swallowing the rest of the
      * sentence. A closing tag with no opening one is text. A tag left unclosed at the end is text, and
      * so is everything inside it. A closing tag that skips over an unclosed tag closes the one it names
-     * and turns the skipped one back into text, what it held included. That case is almost always a typo rather
-     * than an intention, so a parse that meets it warns once, naming the first place and how many there were.
+     * and turns the skipped one back into text, what it held included, exactly as it was written. That case is almost
+     * always a typo rather than an intention, so a parse that meets it warns once, naming the first place and how many
+     * there were. A closing tag pairs with the nearest opening of its name still waiting, so one whose opening was
+     * printed as text is text too, and never closes an outer tag of the same name.
      *
      * A tag name, and an attribute name, is a letter or an underscore followed by letters, digits and
      * underscores. Attributes follow the name, each after one or more spaces, written `key="value"` with
@@ -86,17 +65,42 @@ export namespace RichTextUtils {
         allowedAttributes: RichTextAllowedAttributes = {},
         maxDepth?: number,
     ): RichTextNode[] => {
-        const stack: {
+        type Frame = {
             tag: string;
             attributes: Record<string, string>;
             openingMarkup: string;
+            start: number;
             children: RichTextNode[];
-        }[] = [{ tag: "root", attributes: {}, openingMarkup: "", children: [] }];
-        const openCounts = new Map<string, number>();
+            refusedTags: string[];
+        };
+
+        const stack: Frame[] = [
+            { tag: "root", attributes: {}, openingMarkup: "", start: 0, children: [], refusedTags: [] },
+        ];
+        const openings = new Map<string, { frameIndex: number; isRefused: boolean }[]>();
 
         let lastIndex = 0;
         let unwoundCount = 0;
         let firstUnwound: { tag: string; skipped: string; index: number } | undefined;
+
+        const addOpening = (tag: string, frameIndex: number, isRefused: boolean) => {
+            const entries = openings.get(tag);
+
+            if (entries) entries.push({ frameIndex, isRefused });
+            else openings.set(tag, [{ frameIndex, isRefused }]);
+        };
+
+        const forgetOpenings = (tag: string, cutoff: number) => {
+            const entries = openings.get(tag);
+
+            if (!entries) return;
+
+            while (entries.length > 0 && entries[entries.length - 1].frameIndex >= cutoff) entries.pop();
+
+            if (entries.length === 0) openings.delete(tag);
+        };
+
+        const pushText = (content: string) => stack[stack.length - 1].children.push({ type: "text", content });
 
         for (const match of input.matchAll(TAG_RE)) {
             const tagRaw = match[0];
@@ -104,56 +108,41 @@ export namespace RichTextUtils {
             const isClosing = tagRaw.startsWith("[/");
             const tag = tagRaw.match(NAME_RE)![1];
 
-            if (index > lastIndex) {
-                stack[stack.length - 1].children.push({
-                    type: "text",
-                    content: input.slice(lastIndex, index),
-                });
-            }
+            if (index > lastIndex) pushText(input.slice(lastIndex, index));
 
             if (isClosing) {
-                let found = false;
+                const entries = openings.get(tag);
+                const nearest = entries?.[entries.length - 1];
 
-                for (let i = stack.length - 1; i >= 1 && openCounts.has(tag); i--) {
-                    if (stack[i].tag === tag) {
-                        found = true;
+                if (!nearest || nearest.isRefused) {
+                    entries?.pop();
 
-                        const popped = stack.splice(i);
-                        const completed = popped[0];
+                    if (entries?.length === 0) openings.delete(tag);
 
-                        for (const frame of popped) {
-                            const count = openCounts.get(frame.tag)! - 1;
+                    pushText(tagRaw);
+                } else {
+                    const popped = stack.splice(nearest.frameIndex);
+                    const completed = popped[0];
 
-                            if (count > 0) openCounts.set(frame.tag, count);
-                            else openCounts.delete(frame.tag);
-                        }
-
-                        if (popped.length > 1) {
-                            unwoundCount++;
-                            firstUnwound ??= { tag, skipped: popped[1].tag, index };
-                        }
-
-                        for (let k = popped.length - 1; k >= 1; k--) {
-                            popped[k - 1].children.push({
-                                type: "text",
-                                content: popped[k].openingMarkup + popped[k].children.map(stringifyNode).join(""),
-                            });
-                        }
-
-                        stack[stack.length - 1].children.push({
-                            type: "tag",
-                            tag,
-                            attributes: completed.attributes,
-                            openingMarkup: completed.openingMarkup,
-                            children: completed.children,
-                        });
-
-                        break;
+                    for (const frame of popped) {
+                        forgetOpenings(frame.tag, nearest.frameIndex);
+                        frame.refusedTags.forEach((refusedTag) => forgetOpenings(refusedTag, nearest.frameIndex));
                     }
-                }
 
-                if (!found) {
-                    stack[stack.length - 1].children.push({ type: "text", content: tagRaw });
+                    if (popped.length > 1) {
+                        unwoundCount++;
+                        firstUnwound ??= { tag, skipped: popped[1].tag, index };
+
+                        completed.children.push({ type: "text", content: input.slice(popped[1].start, index) });
+                    }
+
+                    stack[stack.length - 1].children.push({
+                        type: "tag",
+                        tag,
+                        attributes: completed.attributes,
+                        openingMarkup: completed.openingMarkup,
+                        children: completed.children,
+                    });
                 }
             } else {
                 const isTooDeep = maxDepth !== undefined && stack.length > maxDepth;
@@ -162,29 +151,23 @@ export namespace RichTextUtils {
                     : readAttributes(tagRaw.slice(tag.length + 1, -1), tag, allowedAttributes);
 
                 if (attributes) {
-                    stack.push({ tag, attributes, openingMarkup: tagRaw, children: [] });
-                    openCounts.set(tag, (openCounts.get(tag) ?? 0) + 1);
+                    stack.push({ tag, attributes, openingMarkup: tagRaw, start: index, children: [], refusedTags: [] });
+                    addOpening(tag, stack.length - 1, false);
                 } else {
-                    stack[stack.length - 1].children.push({ type: "text", content: tagRaw });
+                    stack[stack.length - 1].refusedTags.push(tag);
+                    addOpening(tag, stack.length - 1, true);
+                    pushText(tagRaw);
                 }
             }
 
             lastIndex = index + tagRaw.length;
         }
 
-        if (lastIndex < input.length) {
-            stack[stack.length - 1].children.push({
-                type: "text",
-                content: input.slice(lastIndex),
-            });
-        }
-
-        while (stack.length > 1) {
-            const unclosed = stack.pop()!;
-            stack[stack.length - 1].children.push({
-                type: "text",
-                content: unclosed.openingMarkup + unclosed.children.map(stringifyNode).join(""),
-            });
+        if (stack.length > 1) {
+            stack[0].children.push({ type: "text", content: input.slice(stack[1].start) });
+            stack.length = 1;
+        } else if (lastIndex < input.length) {
+            pushText(input.slice(lastIndex));
         }
 
         if (process.env.NODE_ENV !== "production" && firstUnwound) {

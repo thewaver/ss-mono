@@ -5,13 +5,13 @@ import { Button, PATHWAYS_DEFAULTS, Pathways, PathwaysUtils } from "@thewaver/ss
 import type { PathwaysNode } from "@thewaver/ss-components-vue";
 import {
     SKILL_NEEDS_BADGES,
-    SKILL_NEEDS_NAMES,
     SKILL_WEB_LABEL,
     SKILL_WEB_LINKS,
     SKILL_WEB_NEEDS,
     SKILL_WEB_NODES,
     SKILL_WEB_NODE_SIZE,
     computeNeedsEdge,
+    computeSkillNeedsText,
 } from "@thewaver/ss-playground/App/Pages/PathwaysPage/PathwaysPage.const";
 import * as styles from "@thewaver/ss-playground/App/Pages/PathwaysPage/PathwaysPage.css";
 import { CONTROL_GLYPHS } from "@thewaver/ss-playground/App/StyledComponents/ControlButtonContent/ControlButtonContent.const";
@@ -85,9 +85,9 @@ const take = (node: PathwaysNode<string>) => {
                         <span :class="[styles.needsBadge, styles.needsBadgeEdge[needsEdge]]" aria-hidden="true">
                             {{ SKILL_NEEDS_BADGES[SKILL_WEB_NEEDS[node.id]] }}
                         </span>
-
-                        <span :class="styles.hiddenText">{{ SKILL_NEEDS_NAMES[SKILL_WEB_NEEDS[node.id]] }}</span>
                     </template>
+
+                    <span :class="styles.hiddenText">{{ computeSkillNeedsText(node.id) }}</span>
                 </template>
             </Pathways>
         </div>

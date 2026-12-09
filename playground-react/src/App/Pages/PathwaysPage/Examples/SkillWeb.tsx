@@ -4,13 +4,13 @@ import { Button, PATHWAYS_DEFAULTS, Pathways, PathwaysUtils } from "@thewaver/ss
 import type { PathwaysNode } from "@thewaver/ss-components-react";
 import {
     SKILL_NEEDS_BADGES,
-    SKILL_NEEDS_NAMES,
     SKILL_WEB_LABEL,
     SKILL_WEB_LINKS,
     SKILL_WEB_NEEDS,
     SKILL_WEB_NODES,
     SKILL_WEB_NODE_SIZE,
     computeNeedsEdge,
+    computeSkillNeedsText,
 } from "@thewaver/ss-playground/App/Pages/PathwaysPage/PathwaysPage.const";
 import * as styles from "@thewaver/ss-playground/App/Pages/PathwaysPage/PathwaysPage.css";
 import { CONTROL_GLYPHS } from "@thewaver/ss-playground/App/StyledComponents/ControlButtonContent/ControlButtonContent.const";
@@ -78,10 +78,10 @@ export const SkillWebExample = (props: Props) => {
                                         >
                                             {SKILL_NEEDS_BADGES[needs]}
                                         </span>
-
-                                        <span className={styles.hiddenText}>{SKILL_NEEDS_NAMES[needs]}</span>
                                     </>
                                 )}
+
+                                <span className={styles.hiddenText}>{computeSkillNeedsText(node.id)}</span>
                             </>
                         );
                     }}

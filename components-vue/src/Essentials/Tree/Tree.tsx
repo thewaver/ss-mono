@@ -164,10 +164,11 @@ const TreeComposite = defineComponent(
 
         const branchDefs = computed(() => TreeUtils.createBranchDefs(props.nodes));
 
-        const getCheckedState = (nodeValue: T) =>
-            props.isMultiple
-                ? SelectionUtils.getBranchState(nodeValue, checked.value, branchDefs.value)
-                : nodeValue === value.value;
+        const branchJudge = computed(() =>
+            props.isMultiple ? SelectionUtils.createBranchJudge(checked.value, branchDefs.value) : undefined,
+        );
+
+        const getCheckedState = (nodeValue: T) => branchJudge.value?.(nodeValue) ?? nodeValue === value.value;
 
         const getFirstCheckedValue = () =>
             navigableRows.value.find((row) => getCheckedState(row.node.value) === true)?.node.value;

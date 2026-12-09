@@ -65,6 +65,7 @@ export const PATCH_BOARD_ANNOUNCEMENTS: PatchBoardAnnouncements = {
     nodeRestingKeyHint: "Press Enter to pick this up and move it.",
     socketRestingKeyHint: "Press Enter to pick a cable up from this socket.",
     nodeKeyHint: "Arrow keys move it, Enter drops, Escape cancels.",
+    nodeKeyHintAcrossZones: "Arrow keys move it, Tab changes board, Enter drops, Escape cancels.",
     plugKeyHint: "Arrow keys choose a socket, Enter connects, Escape cancels.",
     computeRegionLabel: (region) => `${region.vertical} ${region.horizontal}`,
     offBoardPlaceLabel: "off the board",

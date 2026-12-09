@@ -33,6 +33,7 @@ export const CurrencyInput = defineComponent(
         );
 
         const field = MaskedFieldVueUtils.useMaskedField<number>({
+            getIsReadOnly: () => props.isReadOnly ?? false,
             ...CurrencyInputUtils.createFieldRules({
                 getGroupDefs: () => groupDefs.value,
                 getDecimals,

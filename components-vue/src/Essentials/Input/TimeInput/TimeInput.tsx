@@ -34,6 +34,7 @@ export const TimeInput = defineComponent(
             setValue: (next) => {
                 value.value = next;
             },
+            getIsReadOnly: () => props.isReadOnly ?? false,
             formatDigits: (digits) => TextSyncUtils.formatWithMask(mask.value, digits),
             getDigitCount: () => getSegmentCount() * TimeInputUtils.SEGMENT_DIGITS,
             toDigits: (next) => TimeInputUtils.toDigits(next, getIsTwelveHour(), props.hasSeconds ?? false),

@@ -175,3 +175,22 @@ board being aimed at draws a preview of the arriving node where it would land** 
 `isCarried` set, `inert` and hidden from screen readers, so it is not a second control — **and the board it came from
 hides the node and its cables**, so it is never drawn twice; a drag that ends anywhere else brings it back. The user
 found the preview "not perfect, but much better" and chose to keep it simple for now.
+
+### `PatchBoard`: a carried node moves between grouped boards by Tab, and keeps focus on the way
+
+The pointer route between boards sharing a `groupId` had no keyboard counterpart (WCAG 2.1.1). **Tab and Shift+Tab,
+while a node is carried by key, aim it at the next or previous accepting board** through `CarrierUtils.aimAtNextZone`,
+the key `Sortable` and `SortableGrid` already use; a cable carry ignores Tab, since a cable cannot leave its board. The
+node enters the new board at the place it held, clamped to that board's height. `nodeKeyHintAcrossZones` joins the
+announcements, chosen by the carrier's `hasOtherZones` as `SortableGrid`'s `keyHintAcrossZones` is.
+
+**The board a node is carried away from hides it with `opacity: 0` and `pointer-events: none`, not `visibility:
+hidden`**, because hiding the focused element by visibility drops focus to the body, and the keys that drop or cancel the
+carry then reach nothing. **On landing in another board the node is focused there** (in `putAt`, on the next frame), but
+only when whatever held focus has left the document — the node's old element — so a pointer drop that left focus
+elsewhere keeps it there.
+
+**A tap carry aims at the tap that ends it.** The second tap of a two-tap move or wiring used to commit wherever the
+last pointer move had aimed, and a touchscreen sends no moves between two stationary taps, so the cable went nowhere
+(WCAG 2.5.7). `dropAtPointer` now aims at the click's own point for every carry but a drag; the moves in between still
+draw the preview.

@@ -238,3 +238,19 @@ from the value it holds"_.
 - **Not covered:** an amount with more decimals than the field keeps is still spelled rounded, though it is flagged as
   unheld and kept. Range draws an out-of-range value at its end, unchanged and unflagged; whether it should mark it
   is open.
+
+### A clear from outside empties the field, and a read-only field never settles
+
+- **An owner clearing a held value empties the text**, half-typed or not. The guard that keeps a half-typed entry
+  while the value is empty belongs to `refresh` — leaving the field, a change of format — and the owner-change path
+  used to go through it, so a form reset after `12.34` left `12.34` on screen, unflagged, while the hidden form field
+  submitted nothing. Typing never commits `undefined` except for an emptied field, so a value going from held to empty
+  is always the owner's doing; the owner-change path rewrites the text unconditionally, and treats held-to-empty as a
+  change even when the digits on screen read as no value.
+- **Settling on blur is skipped for a read-only field** (`MaskedFieldDefs.getIsReadOnly`, and `NumberInput`'s own
+  blur), since `TextField`'s `isReadOnly` promises focus and copying and nothing else: a read-only 120 with a maximum of
+  100 used to become 100 when tabbed through. An editable field still settles unedited, as above.
+- **`CurrencyInput` reads no amount from digits a double cannot hold exactly.** Its `getHasImpossibleDigits` already
+  flagged them, but `fromDigits` still returned the rounded number, so the entry was committed and the field went valid
+  on blur showing a penny nobody typed. `fromDigits` now answers `undefined` for them, so typing them commits nothing
+  and the last amount stays held, which is _"never approximate a value"_ applied at the field.

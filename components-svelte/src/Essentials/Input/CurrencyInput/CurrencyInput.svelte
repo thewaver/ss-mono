@@ -25,6 +25,7 @@
         setValue: (next) => {
             value = next;
         },
+        getIsReadOnly: () => props.isReadOnly ?? false,
         ...CurrencyInputUtils.createFieldRules({
             getGroupDefs: () => groupDefs,
             getDecimals: () => decimals,

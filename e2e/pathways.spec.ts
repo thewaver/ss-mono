@@ -383,7 +383,7 @@ test("a node that cannot be picked is not a tab stop, and only the rooms after t
 test("activating a room reports it in the readout, by click and by key", async ({ page }) => {
     const initial = await readout(page, "runMap");
     const first = await nodeAt(page, RUN_MAP, 0, 0);
-    const firstText = ((await first.textContent()) ?? "").trim();
+    const firstText = ((await first.locator(":scope > div").textContent()) ?? "").trim();
 
     await first.click();
 
@@ -393,7 +393,7 @@ test("activating a room reports it in the readout, by click and by key", async (
     expect(afterClick, "and it names the room picked").toContain(firstText);
 
     const next = await nodeAt(page, RUN_MAP, 1, 0);
-    const nextText = ((await next.textContent()) ?? "").trim();
+    const nextText = ((await next.locator(":scope > div").textContent()) ?? "").trim();
 
     await next.focus();
     await page.keyboard.press("Enter");
@@ -954,7 +954,9 @@ test("the badge sits centered on the edge where the lines arrive, in every layou
 
 const escapeRegExp = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
-test("the rule on a merging skill is read as part of its name, and a skill with no rule has none", async ({ page }) => {
+test("the rule on a merging skill is read as part of its name, and a skill with no rule has no badge", async ({
+    page,
+}) => {
     const rules: string[] = [];
 
     for (const name of ["Steam", "Storm"]) {
@@ -975,7 +977,10 @@ test("the rule on a merging skill is read as part of its name, and a skill with 
     }
 
     expect(rules[0], "the two rules say different things").not.toBe(rules[1]);
-    await expect(skill(page, "Fire").locator("span"), "a skill with no rule carries none").toHaveCount(0);
+    await expect(
+        skill(page, "Fire").locator('span[aria-hidden="true"]'),
+        "a skill with no rule carries no badge",
+    ).toHaveCount(0);
 });
 
 const numbersIn = (transform: string) => (transform.match(/-?\d+(?:\.\d+)?(?:e-?\d+)?/g) ?? []).map(Number);
@@ -1149,4 +1154,21 @@ test("starting the run map over clears the picks and returns the view to the fir
         "aria-disabled",
         "true",
     );
+});
+
+test("a room's name says where it leads, so two rooms of one kind can be told apart", async ({ page }) => {
+    const names = await Promise.all(
+        [0, 2, 4].map(async (col) =>
+            (await nodeAt(page, RUN_MAP, 0, col)).evaluate((element) => element.textContent ?? ""),
+        ),
+    );
+
+    expect(new Set(names).size, "each opening room is named apart from the others").toBe(names.length);
+
+    for (const name of names) expect(name, "and says where it leads").toMatch(/leads to/);
+});
+
+test("a skill's name says which skills it needs, joined the way its rule reads", async ({ page }) => {
+    await expect(skill(page, "Steam"), "every skill before it").toHaveAccessibleName(/needs Fire and Frost/);
+    await expect(skill(page, "Storm"), "one skill before it").toHaveAccessibleName(/needs Ember, Steam or Ice/);
 });

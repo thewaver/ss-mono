@@ -112,3 +112,14 @@ same way.
 **A criterion in a documentation block is written `{@link https://www.w3.org/WAI/WCAG22/Understanding/<slug>.html WCAG
 2.5.7}`, and the whole tag stays on one line**: TypeScript ends a link's text at the line break, so a wrapped link
 loses its closing words. Console warnings naming a criterion are left as plain text, as the item scoped them.
+
+### `RichText`: a closing tag pairs with the nearest opening of its name, and restored text is the source
+
+**A closing tag whose opening was printed as text is text too.** The parser kept only the tags it accepted, so in `[a
+href="/x"]out [a title="y"]in[/a] end[/a]`, with `title` not allowed, the first `[/a]` closed the outer link and the
+second was left over. It now records refused openings beside accepted ones, per name and in order, and a closing tag
+takes the most recent; the records are dropped with the tag they sat in, so the work stays linear.
+
+**Text restored from a skipped or unclosed tag is sliced from the input**, from where the tag opened, rather than
+rebuilt node by node at every level it is unwound through, which re-copied the same text once per level and could
+respell a closing tag's case.

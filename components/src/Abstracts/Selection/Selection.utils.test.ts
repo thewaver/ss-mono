@@ -66,6 +66,14 @@ describe("getMerged", () => {
     it("leaves what was already picked where it was and adds only what is new", () => {
         expect(SelectionUtils.getMerged([ROWS[0], ROWS[1]], [ROWS[1], ROWS[2]])).toEqual([ROWS[0], ROWS[1], ROWS[2]]);
     });
+
+    it("adds an item the run names twice only once, as a range over a parent and its child does", () => {
+        expect(SelectionUtils.getMerged([], [ROWS[0], ROWS[1], ROWS[1], ROWS[2], ROWS[0]])).toEqual([
+            ROWS[0],
+            ROWS[1],
+            ROWS[2],
+        ]);
+    });
 });
 
 describe("getRange", () => {
@@ -127,6 +135,39 @@ describe("getBranchState", () => {
 
     it("ignores a branch's own place in the selection and follows its children", () => {
         expect(SelectionUtils.getBranchState(TREE, [TREE], BRANCH_DEFS)).toBe(false);
+    });
+});
+
+describe("createBranchJudge", () => {
+    it("answers every node as getBranchState does", () => {
+        const selection = [findNode(TREE, "one.one"), findNode(TREE, "two")];
+        const judge = SelectionUtils.createBranchJudge(selection, BRANCH_DEFS);
+
+        for (const id of ["root", "one", "one.one", "one.two", "two"]) {
+            const node = findNode(TREE, id);
+
+            expect(judge(node), id).toBe(SelectionUtils.getBranchState(node, selection, BRANCH_DEFS));
+        }
+    });
+
+    it("asks for a node's children once however many times it is judged", () => {
+        let calls = 0;
+        const judge = SelectionUtils.createBranchJudge([], {
+            computeChildren: (node: Node) => {
+                calls++;
+
+                return node.children;
+            },
+        });
+
+        judge(TREE);
+
+        const firstCalls = calls;
+
+        judge(TREE);
+        judge(findNode(TREE, "one"));
+
+        expect(calls).toBe(firstCalls);
     });
 });
 

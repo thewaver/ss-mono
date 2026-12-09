@@ -52,6 +52,7 @@ export const DateInput = defineComponent(
             setValue: (next) => {
                 value.value = next;
             },
+            getIsReadOnly: () => props.isReadOnly ?? false,
             formatDigits: (digits) => TextSyncUtils.formatWithMask(mask.value, digits),
             getDigitCount: () => DateInputUtils.DIGIT_COUNT,
             toDigits: (next) => DateInputUtils.toDigits(next, getFormat()),

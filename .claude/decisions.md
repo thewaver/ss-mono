@@ -519,6 +519,7 @@ several — **and its heading is added here in the same edit.**
 - A masked field offers the placeholder that matches its own mask
 - `MaskedField`: the half every field over a typed value shares
 - The masked field commits only what the reader typed, flags a value it cannot read back, and settles on blur
+- A clear from outside empties the field, and a read-only field never settles
 
 **[`MediaQueryMonitor.md`](decisions/MediaQueryMonitor.md)**
 
@@ -542,6 +543,7 @@ several — **and its heading is added here in the same edit.**
 
 - `Modal` has to be named, and it seals the page behind it
 - `Modal`: Escape can be refused, and refusing both routes is the consumer's responsibility
+- The focus trap finds its ends the way the browser walks radio groups
 
 **[`MorphText.md`](decisions/MorphText.md)**
 
@@ -623,11 +625,13 @@ several — **and its heading is added here in the same edit.**
 - `PatchBoard`: snapping is a spot-to-spot function, and an arrow key goes to the next snapped spot
 - `PatchBoard`: refusing loops is a helper for `computeCanLink`, not a board rule
 - `PatchBoard`: boards that share a `groupId` pass nodes between them, landing where they were held
+- `PatchBoard`: a carried node moves between grouped boards by Tab, and keeps focus on the way
 
 **[`Pathways.md`](decisions/Pathways.md)**
 
 - `Pathways`: rows of nodes whose paths split and merge, as its own component rather than an extended `Bracket`
 - `Pathways`: what it shares with `Bracket`, and how the keyboard treats a node that turns disabled under focus
+- The examples name where a room leads and what a skill needs
 
 **[`Placement.md`](decisions/Placement.md)**
 
@@ -728,6 +732,7 @@ several — **and its heading is added here in the same edit.**
 - `RichText`: `renderTag` comes before the class map, and `undefined` is how it passes
 - `RichText`: the parser is linear and never recurses, and `maxDepth` guards the renderer
 - Docs prose: prop names and WCAG criteria are marked, through `RichText` tags and the API builder
+- `RichText`: a closing tag pairs with the nearest opening of its name, and restored text is the source
 
 **[`Roller.md`](decisions/Roller.md)**
 
@@ -737,6 +742,7 @@ several — **and its heading is added here in the same edit.**
 
 - `Rotator`: the behavior both wheels share, with no DOM of its own
 - `Rotator`, and the difference between where a wheel is and where it is going
+- A spin reports the step under the marker when it lands
 
 **[`Satellite.md`](decisions/Satellite.md)**
 
@@ -785,6 +791,7 @@ several — **and its heading is added here in the same edit.**
 **[`Selection.md`](decisions/Selection.md)**
 
 - `Abstracts/Selection`: the anchor is the abstract's, and the selection is the consumer's
+- A tree judges its rows with one `createBranchJudge` per selection
 
 **[`ShadowCaster.md`](decisions/ShadowCaster.md)**
 

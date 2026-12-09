@@ -3,13 +3,13 @@
     import type { PathwaysNode } from "@thewaver/ss-components-svelte";
     import {
         SKILL_NEEDS_BADGES,
-        SKILL_NEEDS_NAMES,
         SKILL_WEB_LABEL,
         SKILL_WEB_LINKS,
         SKILL_WEB_NEEDS,
         SKILL_WEB_NODES,
         SKILL_WEB_NODE_SIZE,
         computeNeedsEdge,
+        computeSkillNeedsText,
     } from "@thewaver/ss-playground/App/Pages/PathwaysPage/PathwaysPage.const";
     import * as styles from "@thewaver/ss-playground/App/Pages/PathwaysPage/PathwaysPage.css";
     import { CONTROL_GLYPHS } from "@thewaver/ss-playground/App/StyledComponents/ControlButtonContent/ControlButtonContent.const";
@@ -77,9 +77,9 @@
                     <span class={[styles.needsBadge, styles.needsBadgeEdge[needsEdge]]} aria-hidden="true">
                         {SKILL_NEEDS_BADGES[needs]}
                     </span>
-
-                    <span class={styles.hiddenText}>{SKILL_NEEDS_NAMES[needs]}</span>
                 {/if}
+
+                <span class={styles.hiddenText}>{computeSkillNeedsText(node.id)}</span>
             {/snippet}
         </Pathways>
     </div>

@@ -9,6 +9,7 @@ import {
     RUN_MAP_LINKS,
     RUN_MAP_NODES,
     RUN_MAP_NODE_SIZE,
+    computeRunMapRouteText,
 } from "@thewaver/ss-playground/App/Pages/PathwaysPage/PathwaysPage.const";
 import * as styles from "@thewaver/ss-playground/App/Pages/PathwaysPage/PathwaysPage.css";
 import { CONTROL_GLYPHS } from "@thewaver/ss-playground/App/StyledComponents/ControlButtonContent/ControlButtonContent.const";
@@ -81,7 +82,13 @@ export const RunMapExample = (props: Props) => {
                         }}
                         onMount={setController}
                         renderConnector={props.renderConnector}
-                        renderNode={renderPathwaysNode}
+                        renderNode={(getNode, getState) => (
+                            <>
+                                {renderPathwaysNode(getNode, getState)}
+
+                                <span class={styles.hiddenText}>{computeRunMapRouteText(getNode().id)}</span>
+                            </>
+                        )}
                     />
                 </div>
             </PageMeasureBox>

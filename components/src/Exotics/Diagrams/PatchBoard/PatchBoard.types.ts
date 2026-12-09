@@ -24,6 +24,11 @@ export type PatchBoardAnnouncements = CarrierAnnouncements & {
     socketRestingKeyHint: string;
     /** Tells a keyboard user which keys move, drop and cancel a node that has been picked up. */
     nodeKeyHint: string;
+    /**
+     * The same, on a board sharing its `groupId` with others, where Tab and Shift+Tab also move the node to the next
+     * or previous board.
+     */
+    nodeKeyHintAcrossZones: string;
     /** Tells a keyboard user which keys choose a socket, connect and cancel a cable that has been picked up. */
     plugKeyHint: string;
     /**

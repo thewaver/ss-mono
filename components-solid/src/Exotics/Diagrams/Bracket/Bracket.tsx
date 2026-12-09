@@ -33,7 +33,7 @@ import type { BracketProps } from "./BracketSolid.types";
 export const Bracket = <T,>(props: BracketProps<T>) => {
     const boardId = createUniqueId();
 
-    const [getNodeRefs, setNodeRefs] = createSignal<Record<string, HTMLElement | undefined>>({});
+    const nodeRefs = new Map<string, HTMLElement>();
     const [getLastFocusedId, setLastFocusedId] = createSignal<string>();
     const [getHasFocus, setHasFocus] = createSignal(false);
     const [getWindowRef, setWindowRef] = createSignal<HTMLElement>();
@@ -249,16 +249,15 @@ export const Bracket = <T,>(props: BracketProps<T>) => {
 
     const getRovingId = createMemo(() => BracketUtils.resolveRovingId(getStops(), getLastFocusedId()));
 
-    const findNodeId = (target: EventTarget | null) =>
-        Object.entries(getNodeRefs()).find(([, element]) => element !== undefined && element === target)?.[0];
+    const findNodeId = (target: EventTarget | null) => [...nodeRefs].find(([, element]) => element === target)?.[0];
 
     const getIsNode = (target: EventTarget | null) => findNodeId(target) !== undefined;
 
     const setNodeRef = (id: string, element: HTMLElement) => {
-        setNodeRefs((previous) => ({ ...previous, [id]: element }));
+        nodeRefs.set(id, element);
 
         onCleanup(() => {
-            setNodeRefs((previous) => ({ ...previous, [id]: undefined }));
+            if (nodeRefs.get(id) === element) nodeRefs.delete(id);
         });
     };
 
@@ -305,7 +304,7 @@ export const Bracket = <T,>(props: BracketProps<T>) => {
 
         e.preventDefault();
         setLastFocusedId(next);
-        getNodeRefs()[next]?.focus({ preventScroll: panZoom.getIsActive() });
+        nodeRefs.get(next)?.focus({ preventScroll: panZoom.getIsActive() });
     };
 
     const renderItem = (id: string) => {

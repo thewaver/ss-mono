@@ -226,8 +226,10 @@ text between tool calls being visible, so a question placed there is never seen.
 refuses to end a turn when text written before a tool call outweighs the text after the last one, and asks for the
 reply again. In the mark call, where the session id is the folder name inside this
 session's scratchpad path and the mode is `ask` when the reply needs their answer (three beeps), `announce` when it
-reports something finished (one beep), or `quiet` when it reports progress while work carries on (none). Left
-unmarked, a turn gets one beep. The hook stays silent within a minute of their last message, and an alert they do
+reports something finished (one beep), or `quiet` when it reports progress while work carries on (none). **A turn
+that performed no task since their last message is not marked at all** — the user's rule: an acknowledgement or a
+reply that only discusses runs no mark call. Left unmarked, a turn that made a tool call gets one beep, and one that
+made none stays silent. The hook stays silent within a minute of their last message, and an alert they do
 not answer repeats every three minutes, three alerts at most.
 
 **A long-running command never blocks the conversation**: specs, builds, installs and anything slower than a few

@@ -25,6 +25,7 @@ export const CurrencyInput = (props: CurrencyInputProps) => {
     const field = MaskedFieldSolidUtils.createField<number>({
         getValue: () => props.value[0](),
         setValue: (next) => props.value[1](next),
+        getIsReadOnly: () => access(props.isReadOnly) ?? false,
         ...CurrencyInputUtils.createFieldRules({
             getGroupDefs,
             getDecimals,

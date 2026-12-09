@@ -122,9 +122,22 @@ export const SKILL_NEEDS_BADGES: Record<SkillNeeds, string> = {
     any: "or",
 };
 
-export const SKILL_NEEDS_NAMES: Record<SkillNeeds, string> = {
-    all: "needs every skill before it",
-    any: "needs one skill before it",
+const SKILL_NEEDS_JOINERS: Record<SkillNeeds, string> = {
+    all: "and",
+    any: "or",
+};
+
+const joinNames = (names: string[], joiner: string) =>
+    names.length < 2 ? (names[0] ?? "") : `${names.slice(0, -1).join(", ")} ${joiner} ${names.at(-1)}`;
+
+const getNodeName = (nodes: PathwaysNode<string>[], id: string) => nodes.find((entry) => entry.id === id)?.value ?? id;
+
+export const computeRunMapRouteText = (id: string) => {
+    const names = RUN_MAP_LINKS.filter((entry) => entry.fromId === id).map((entry) =>
+        getNodeName(RUN_MAP_NODES, entry.toId),
+    );
+
+    return names.length === 0 ? "" : `, leads to ${joinNames(names, "or")}`;
 };
 
 export type SkillNeedsEdge = "top" | "bottom" | "left" | "right";
@@ -152,3 +165,11 @@ export const SKILL_WEB_LINKS: PathwaysLink[] = [
     link("steam", "storm"),
     link("ice", "storm"),
 ];
+
+export const computeSkillNeedsText = (id: string) => {
+    const names = SKILL_WEB_LINKS.filter((entry) => entry.toId === id).map((entry) =>
+        getNodeName(SKILL_WEB_NODES, entry.fromId),
+    );
+
+    return names.length === 0 ? "" : `, needs ${joinNames(names, SKILL_NEEDS_JOINERS[SKILL_WEB_NEEDS[id] ?? "all"])}`;
+};

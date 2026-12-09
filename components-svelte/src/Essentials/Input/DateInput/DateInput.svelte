@@ -47,6 +47,7 @@
         setValue: (next) => {
             value = next;
         },
+        getIsReadOnly: () => props.isReadOnly ?? false,
         formatDigits: (digits) => TextSyncUtils.formatWithMask(mask, digits),
         getDigitCount: () => DateInputUtils.DIGIT_COUNT,
         toDigits: (next) => DateInputUtils.toDigits(next, format),

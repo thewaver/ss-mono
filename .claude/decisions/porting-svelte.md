@@ -121,6 +121,10 @@ $props()`. Defaults are `$derived(props.x ?? DEFAULTS.x)`. A local is never name
   helper compares with `Object.is` rather than `===`, because a development build rewrites `===` in a Svelte module to
   warn whenever a copy meets its original, and that meeting is the helper's whole job. It mends only what the component
   reads: the consumer's own `$state` still holds the copy, which is why the charts' docs still ask for `$state.raw`.
+  **A copy is recognized by comparing it with what was written at every depth**, primitives by `Object.is`: Svelte
+  copies deeply, so a record inside the array comes back as a copy too, and comparing only the top level took an owner
+  that stored a _different_ record of the same shape for the copy of the one written, and answered the one written.
+  Two records equal at every depth are indistinguishable, and answering either is harmless.
 - **Where Svelte's accessibility checker objects only to where a handler sits, the handler is attached instead**, as
   `{@attach (element) => on(element, "click", handleClick)}`, and the markup stays React's. The checker reads handler
   attributes: a `click` on an element with no key handler, a `keydown` on an element with no role, an interactive role
