@@ -129,6 +129,13 @@ network; a package npm has never seen keeps its manifest version. Three scripts 
 `npm run x --minor` is read by npm as its own config, not passed to the script. Every package is stepped, not only
 changed ones, since at `0.0.x` a new core already forces new versions of the four framework packages.
 
+**`npm run release` is `pre-publish` plus the publishing** (`:minor`, `:major`), in `scripts/release.mjs`, for the user
+to run. It logs in through npm's own browser prompt before anything else, so a missing login costs no build; the user
+chose that over a stored access token and over publishing from GitHub Actions. It is not called `publish` because npm
+runs a root script of that name by itself after `npm publish`. **`release:resume` finishes a release that stopped
+partway**: it keeps the manifests' versions and publishes only those npm does not hold, where a plain `release` would
+bump all six again. It rebuilds first, since the stop may have been in the build and `dist` would be stale.
+
 **Npm workspaces and nothing else.** No pnpm, no Lerna, no Nx, no Turborepo: npm links each package into
 the root `node_modules` by itself, and the build order is one `&&` in one script. A task runner earns its
 place when the graph is too big to write down, and three packages in a line is not that.

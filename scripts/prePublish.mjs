@@ -1,22 +1,12 @@
-import { exec, execSync } from "node:child_process";
-import { readFileSync, writeFileSync } from "node:fs";
-import { fileURLToPath } from "node:url";
+import { exec } from "node:child_process";
+import { writeFileSync } from "node:fs";
 import { promisify } from "node:util";
 
-const REPO_ROOT = fileURLToPath(new URL("..", import.meta.url));
-const PUBLISH_ORDER = [
-    "utils",
-    "components",
-    "components-solid",
-    "components-react",
-    "components-vue",
-    "components-svelte",
-];
+import { PUBLISH_ORDER, REPO_ROOT, readManifest, run } from "./packages.mjs";
+
 const BUMP = process.argv.includes("--major") ? "major" : process.argv.includes("--minor") ? "minor" : "patch";
 
 const execAsync = promisify(exec);
-
-const readManifest = (dir) => readFileSync(`${REPO_ROOT}/${dir}/package.json`, "utf8");
 
 const writeManifest = (dir, text) => writeFileSync(`${REPO_ROOT}/${dir}/package.json`, text);
 
@@ -48,8 +38,6 @@ const fetchPublishedVersion = async (name) => {
         throw new Error(`Could not ask npm for ${name}'s version:\n${error.stderr}`);
     }
 };
-
-const run = (command) => execSync(command, { cwd: REPO_ROOT, stdio: "inherit" });
 
 const packages = PUBLISH_ORDER.map((dir) => {
     const manifest = JSON.parse(readManifest(dir));
